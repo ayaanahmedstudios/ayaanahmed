@@ -41,8 +41,7 @@
       --accent: rgb(36, 67, 67);
       --link-cursor: alias;
     }
-
-    /* Custom Text Highlight Matching Site Theme */
+    
     ::selection {
       background-color: var(--text);
       color: var(--bg);
@@ -162,7 +161,7 @@
       transition: filter 0.3s ease;
     }
 
-    /* Recolors the white PNG logo to exact teal rgb(36, 67, 67) in light mode */
+
     [data-theme="light"] .header-brand-img,
     [data-theme="light"] .footer-brand-img {
       filter: url(#teal-logo-filter);
@@ -213,11 +212,7 @@
       border-radius: 4px;
     }
 
-    /*
-     * Balanced desktop proportions:
-     * Slightly wider right column (580px) so the 3x2 Instagram card's natural height
-     * matches the left column height, eliminating any empty space underneath.
-     */
+  
     main {
       display: grid;
       grid-template-columns: minmax(320px, 460px) minmax(360px, 580px);
@@ -518,10 +513,7 @@
       color: var(--text);
     }
 
-    /*
-     * Stable 3x2 Instagram Grid Viewport:
-     * Overrides Instagram's hardcoded 326px min-width on mobile so it never glitches or overflows.
-     */
+    
     .ig-crop-viewport {
       width: 100%;
       aspect-ratio: 3 / 1.97;
@@ -758,7 +750,7 @@
   </style>
 </head>
 <body>
-  <!-- Hidden SVG Filter to tint white PNG logo to exact rgb(36, 67, 67) in Light Mode -->
+  
   <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
     <defs>
       <filter id="teal-logo-filter" color-interpolation-filters="sRGB">
@@ -959,7 +951,7 @@
       setTimeout(updateScrollProgress, 300);
       setTimeout(updateScrollProgress, 1500);
 
-      // Calibrates the Instagram embed crop across desktop and mobile widths so it never glitches
+      
       const igViewport = document.getElementById('ig-crop-viewport');
       const igShift = document.getElementById('ig-embed-shift');
 
@@ -978,7 +970,7 @@
         new ResizeObserver(calibrateInstagramCrop).observe(igViewport);
       }
 
-      // 12-hour clock with single-digit hour (no leading 0)
+      
       const clockValEl = document.getElementById('est-time-val');
       const timeFormatter = new Intl.DateTimeFormat('en-US', {
         timeZone: 'America/Toronto',
