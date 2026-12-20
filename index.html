@@ -6,11 +6,9 @@
   <title>Ayaan Ahmed</title>
   <meta name="description" content="Ayaan Ahmed — Graphic designer and photographer.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.png">
-  <link rel="preconnect" href="https://api.fontshare.com">
-  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Geist:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <style>
@@ -161,7 +159,6 @@
       transition: filter 0.3s ease;
     }
 
-
     [data-theme="light"] .header-brand-img,
     [data-theme="light"] .footer-brand-img {
       filter: url(#teal-logo-filter);
@@ -212,7 +209,6 @@
       border-radius: 4px;
     }
 
-  
     main {
       display: grid;
       grid-template-columns: minmax(320px, 460px) minmax(360px, 580px);
@@ -231,11 +227,11 @@
     }
 
     .hero-heading {
-      font-family: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Faculty Glyphic', serif;
       font-size: clamp(1.95rem, 3.1vw, 2.55rem);
-      font-weight: 500;
+      font-weight: 400;
       line-height: 1.32;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
       color: var(--text);
       margin-bottom: 18px;
       cursor: default;
@@ -513,7 +509,6 @@
       color: var(--text);
     }
 
-    
     .ig-crop-viewport {
       width: 100%;
       aspect-ratio: 3 / 1.97;
@@ -750,7 +745,6 @@
   </style>
 </head>
 <body>
-  
   <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
     <defs>
       <filter id="teal-logo-filter" color-interpolation-filters="sRGB">
@@ -951,7 +945,6 @@
       setTimeout(updateScrollProgress, 300);
       setTimeout(updateScrollProgress, 1500);
 
-      
       const igViewport = document.getElementById('ig-crop-viewport');
       const igShift = document.getElementById('ig-embed-shift');
 
@@ -970,7 +963,6 @@
         new ResizeObserver(calibrateInstagramCrop).observe(igViewport);
       }
 
-      
       const clockValEl = document.getElementById('est-time-val');
       const timeFormatter = new Intl.DateTimeFormat('en-US', {
         timeZone: 'America/Toronto',
