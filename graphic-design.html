@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Graphic Design</title>
-  <meta name="description" content="Selected graphic design, editorial, print, and web projects by Ayaan Ahmed.">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.png">
+  <title>Graphic Design — Ayaan Ahmed</title>
+  <meta name="description" content="Selected graphic design, brand identity, typography, editorial, and web work by Ayaan Ahmed.">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Geist:wght@400;500&display=swap" rel="stylesheet">
@@ -14,8 +14,8 @@
   <style>
     :root,
     [data-theme="dark"] {
+      --font-display: 'Faculty Glyphic', serif;
       --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Faculty Glyphic', serif;
       --bg: rgb(18, 36, 36);
       --text: #F6F8F8;
       --body: #DCE6E5;
@@ -23,10 +23,6 @@
       --muted: #8AA3A1;
       --border: rgb(36, 67, 67);
       --surface: rgb(13, 27, 27);
-      --surface-hover: rgb(26, 50, 50);
-      --overlay: rgba(8, 18, 18, 0.76);
-      --accent: #E2ECEB;
-      --link-cursor: alias;
     }
 
     [data-theme="light"] {
@@ -37,10 +33,6 @@
       --muted: rgb(104, 142, 142);
       --border: #CFDFDF;
       --surface: #E6EFEF;
-      --surface-hover: #D8E6E6;
-      --overlay: rgba(243, 246, 245, 0.82);
-      --accent: rgb(36, 67, 67);
-      --link-cursor: alias;
     }
 
     ::selection {
@@ -48,12 +40,9 @@
       color: var(--bg);
     }
 
-    ::-moz-selection {
-      background-color: var(--text);
-      color: var(--bg);
-    }
-
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -72,152 +61,120 @@
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 1rem;
-      line-height: 1.68;
+      line-height: 1.5;
       letter-spacing: -0.01em;
       min-height: 100vh;
       min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
       overflow-x: hidden;
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    body.modal-open {
+    body.is-exhibition {
+      height: 100vh;
+      height: 100dvh;
       overflow: hidden;
     }
 
-    .scroll-progress-track {
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .corner-top {
       position: fixed;
       top: 0;
       left: 0;
-      width: 100%;
-      height: 2px;
-      background: transparent;
-      z-index: 9999;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .scroll-progress-track.is-scrollable {
-      opacity: 1;
-    }
-
-    .scroll-progress-bar {
-      width: 100%;
-      height: 100%;
-      background-color: var(--text);
-      transform-origin: 0% 50%;
-      transform: scaleX(0);
-    }
-
-    .page-shell {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 48px 48px 36px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    header {
-      position: relative;
+      right: 0;
+      z-index: 100;
+      padding: 28px 44px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 20px;
-      margin-bottom: 44px;
+      gap: 20px;
+      pointer-events: none;
     }
 
-    .header-line {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 1px;
-      background-color: var(--border);
-      transform-origin: left center;
-      transition: background-color 0.3s ease;
+    .corner-top > * {
+      pointer-events: auto;
     }
 
-    .brand-logo-wrap {
+    .brand-link {
       display: inline-flex;
       align-items: center;
-      text-decoration: none;
-      user-select: none;
-      -webkit-user-select: none;
+      transition: opacity 0.2s ease;
     }
 
-    .header-brand-img {
-      height: 25px;
-      width: auto;
-      display: block;
-      transition: filter 0.3s ease;
+    .brand-link:hover {
+      opacity: 0.78;
     }
 
-    .footer-brand-img {
+    .brand-img {
       height: 21px;
       width: auto;
       display: block;
       transition: filter 0.3s ease;
     }
 
-    [data-theme="light"] .header-brand-img,
-    [data-theme="light"] .footer-brand-img {
+    [data-theme="light"] .brand-img {
       filter: url(#teal-logo-filter);
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .header-nav-link {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 400;
+    .top-right {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 28px;
+    }
+
+    .primary-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link,
+    .mode-btn {
+      position: relative;
+      font-size: 0.875rem;
+      color: var(--muted);
+      padding: 2px 0;
       transition: color 0.2s ease;
     }
 
-    .header-nav-link:hover,
-    .header-nav-link.is-active {
+    .nav-link:hover,
+    .nav-link.is-active,
+    .mode-btn:hover,
+    .mode-btn.is-active {
       color: var(--text);
     }
 
-    .header-clock {
-      font-family: var(--font-sans);
-      font-size: 0.875rem;
-      font-weight: 400;
-      font-variant-numeric: tabular-nums;
-      color: var(--muted);
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      transition: color 0.3s ease;
+    .nav-link.is-active::after,
+    .mode-btn.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 1px;
+      background-color: var(--text);
     }
 
     .theme-toggle {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--muted);
       padding: 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
+      color: var(--muted);
       font-size: 1.1rem;
       line-height: 1;
-      transition: color 0.2s ease, transform 0.2s ease;
+      transition: color 0.2s ease;
     }
 
     .theme-toggle:hover {
@@ -225,700 +182,370 @@
     }
 
     .theme-toggle:focus-visible,
-    .filter-btn:focus-visible,
-    .view-btn:focus-visible,
-    .modal-close:focus-visible,
-    .project-card:focus-visible,
-    .project-row:focus-visible {
+    .nav-link:focus-visible,
+    .mode-btn:focus-visible,
+    .plate:focus-visible,
+    .archive-row:focus-visible,
+    .active-project:focus-visible,
+    .scrubber:focus-visible {
       outline: 1.5px solid var(--text);
-      outline-offset: 3px;
+      outline-offset: 4px;
+      border-radius: 2px;
     }
 
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    .work-intro {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .hero-heading {
-      font-family: var(--font-serif);
-      font-size: clamp(1.95rem, 3.1vw, 2.55rem);
-      font-weight: 400;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .intro-sub {
-      font-size: 1rem;
-      color: var(--secondary);
-      max-width: 440px;
-      margin-top: 8px;
-      line-height: 1.6;
-    }
-
-    .controls-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      transition: border-color 0.3s ease;
-    }
-
-    .filter-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background-color: transparent;
-      color: var(--muted);
-      font-family: var(--font-sans);
-      font-size: 0.875rem;
-      font-weight: 400;
-      padding: 6px 14px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--text);
-      background-color: var(--surface);
-    }
-
-    .filter-btn.is-active {
-      background-color: var(--text);
-      border-color: var(--text);
-      color: var(--bg);
-      font-weight: 500;
-    }
-
-    .view-toggle {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 2px;
-      background-color: var(--surface);
-      gap: 2px;
-    }
-
-    .view-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      width: 30px;
-      height: 28px;
-      border-radius: 5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1rem;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .view-btn:hover {
-      color: var(--text);
-    }
-
-    .view-btn.is-active {
-      background-color: var(--surface-hover);
-      color: var(--text);
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px 24px;
-    }
-
-    .project-card {
-      appearance: none;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background-color: var(--surface);
-      overflow: hidden;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      color: inherit;
-      font-family: inherit;
-      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .project-card:hover {
-      background-color: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-
-    .card-media {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background-color: var(--bg);
+    .exhibition {
       position: relative;
-      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    .card-media img,
-    .card-media video {
+    .exhibition.is-dragging {
+      cursor: grabbing;
+    }
+
+    .exhibition.is-hidden,
+    .archive.is-hidden {
+      display: none;
+    }
+
+    .stage-viewport {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-bottom: 44px;
+    }
+
+    .stage-track {
+      display: flex;
+      align-items: center;
+      gap: clamp(28px, 3.6vw, 56px);
+      will-change: transform;
+    }
+
+    .plate {
+      flex-shrink: 0;
+      width: clamp(310px, 43vw, 600px);
+      aspect-ratio: 4 / 3;
+      border-radius: 3px;
+      background-color: var(--surface);
+      overflow: hidden;
+      position: relative;
+      opacity: 0.34;
+      transform: scale(0.92);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .plate.is-focused {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .plate:hover {
+      opacity: 0.8;
+    }
+
+    .plate.is-focused:hover {
+      opacity: 1;
+    }
+
+    .plate-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
     }
 
-    .project-card:hover .card-media img,
-    .project-card:hover .card-media video {
+    .plate.is-focused:hover .plate-img {
       transform: scale(1.03);
     }
 
-    .card-media-placeholder {
-      width: 100%;
-      height: 100%;
+    .corner-bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      padding: 0 44px 28px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-family: var(--font-serif);
-      font-size: 1.5rem;
-      letter-spacing: -0.02em;
-      padding: 24px;
-      text-align: center;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      pointer-events: none;
     }
 
-    .card-body {
-      padding: 18px 20px;
+    .corner-bottom > * {
+      pointer-events: auto;
+    }
+
+    .active-project {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
+      max-width: 72vw;
+      transition: opacity 0.2s ease;
     }
 
-    .card-top-row {
+    .active-project:hover {
+      opacity: 0.82;
+    }
+
+    .active-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.6vw, 3.35rem);
+      font-weight: 400;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      overflow: visible;
+      will-change: transform, opacity;
+    }
+
+    .active-subtitle {
+      font-size: 0.90625rem;
+      color: var(--muted);
+      will-change: opacity;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 4px;
+      flex-shrink: 0;
+    }
+
+    .scrubber {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 12px;
+      z-index: 110;
+      display: flex;
+      align-items: flex-end;
+      cursor: pointer;
+    }
+
+    .scrubber-rail {
+      position: relative;
+      width: 100%;
+      height: 2px;
+      background-color: var(--border);
+      transition: background-color 0.3s ease;
+    }
+
+    .scrubber-fill {
+      position: absolute;
+      inset: 0;
+      background-color: var(--text);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .archive {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 116px 44px 104px;
+    }
+
+    .archive-head {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .archive-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+      font-weight: 400;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      overflow: visible;
+    }
+
+    .archive-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      gap: 64px;
+      align-items: start;
+      padding-top: 8px;
+    }
+
+    .archive-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .archive-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-title {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      font-weight: 400;
-      color: var(--text);
-      line-height: 1.3;
-    }
-
-    .card-year {
-      font-size: 0.875rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .card-summary {
-      font-size: 0.9375rem;
-      color: var(--secondary);
-      line-height: 1.55;
-    }
-
-    .card-meta {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.8125rem;
-      color: var(--muted);
-    }
-
-    .card-tags {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .card-arrow {
-      font-size: 1rem;
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s ease;
-    }
-
-    .project-card:hover .card-arrow {
-      transform: translate(3px, -3px);
-      color: var(--text);
-    }
-
-    .projects-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-row {
-      appearance: none;
-      border: none;
+      gap: 24px;
+      padding: 18px 2px;
       border-bottom: 1px solid var(--border);
-      background: transparent;
-      width: 100%;
-      padding: 18px 4px;
-      display: grid;
-      grid-template-columns: minmax(180px, 1.4fr) minmax(140px, 1fr) 72px 24px;
-      align-items: center;
-      gap: 16px;
-      text-align: left;
-      color: var(--text);
-      font-family: var(--font-sans);
-      cursor: pointer;
-      transition: opacity 0.22s ease, background-color 0.2s ease;
+      transition: opacity 0.22s ease, border-color 0.3s ease;
     }
 
     @media (hover: hover) {
-      .projects-list:hover .project-row {
-        opacity: 0.42;
+      .archive-list:hover .archive-row {
+        opacity: 0.34;
       }
 
-      .projects-list .project-row:hover {
+      .archive-list .archive-row:hover {
         opacity: 1;
       }
     }
 
-    .row-title {
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
+    .archive-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 1.8vw, 1.65rem);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
       color: var(--text);
+      overflow: visible;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .row-cat {
-      font-size: 0.90625rem;
-      color: var(--muted);
+    .archive-row:hover .archive-title {
+      transform: translateX(6px);
     }
 
-    .row-year {
-      font-size: 0.90625rem;
+    .archive-sub {
+      font-size: 0.84375rem;
       color: var(--muted);
-      font-variant-numeric: tabular-nums;
       text-align: right;
-    }
-
-    .row-arrow {
-      color: var(--muted);
-      display: inline-flex;
-      justify-content: flex-end;
-      font-size: 1.0625rem;
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s ease;
-    }
-
-    .project-row:hover .row-arrow {
-      transform: translate(3px, -3px);
-      color: var(--text);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background-color: var(--overlay);
-      display: none;
-      align-items: flex-start;
-      justify-content: center;
-      overflow-y: auto;
-      padding: 40px 24px;
-    }
-
-    .modal-backdrop.is-open {
-      display: flex;
-    }
-
-    .modal-panel {
-      width: 100%;
-      max-width: 920px;
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      margin: auto 0;
-      position: relative;
-    }
-
-    .modal-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 16px 24px;
-      background-color: var(--bg);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .modal-topbar-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.875rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      min-width: 0;
-    }
-
-    .modal-topbar-title {
-      color: var(--text);
-      font-weight: 500;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .modal-close {
-      appearance: none;
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.1rem;
       flex-shrink: 0;
-      transition: background-color 0.2s ease;
     }
 
-    .modal-close:hover {
-      background-color: var(--surface-hover);
+    .archive-preview-col {
+      position: sticky;
+      top: 108px;
+      padding-top: 18px;
     }
 
-    .modal-content {
-      padding: 36px 32px 44px;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    .modal-header {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .modal-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-      font-weight: 400;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .modal-lead {
-      font-size: 1.09375rem;
-      color: var(--body);
-      line-height: 1.68;
-      max-width: 72ch;
-    }
-
-    .modal-links {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
-    .modal-ext-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: var(--link-cursor);
-      transition: background-color 0.2s ease;
-    }
-
-    .modal-ext-link:hover {
-      background-color: var(--surface-hover);
-    }
-
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 16px 24px;
-      padding: 20px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .spec-item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .spec-label {
-      font-size: 0.78125rem;
-      color: var(--muted);
-      letter-spacing: 0.01em;
-    }
-
-    .spec-value {
-      font-size: 0.9375rem;
-      color: var(--text);
-      line-height: 1.45;
-    }
-
-    .block-text {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 72ch;
-    }
-
-    .block-text h3 {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 400;
-      color: var(--text);
-    }
-
-    .block-text p {
-      font-size: 1rem;
-      color: var(--body);
-      line-height: 1.72;
-    }
-
-    .block-figure {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .block-media-frame {
+    .archive-preview-frame {
       width: 100%;
-      border-radius: 10px;
+      aspect-ratio: 4 / 3;
+      border-radius: 3px;
+      background-color: var(--surface);
       overflow: hidden;
-      border: 1px solid var(--border);
-      background-color: var(--surface);
     }
 
-    .block-media-frame img,
-    .block-media-frame video {
+    .archive-preview-img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
-    .block-iframe-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-    }
-
-    .block-iframe-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .block-caption {
-      font-size: 0.875rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .block-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .modal-footer-nav {
+    .archive-preview-caption {
+      margin-top: 14px;
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      padding: 20px 32px;
-      border-top: 1px solid var(--border);
-      background-color: var(--surface);
     }
 
-    .modal-nav-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: var(--font-sans);
-      font-size: 0.90625rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      padding: 6px 0;
-      transition: color 0.2s ease;
-    }
-
-    .modal-nav-btn:hover {
+    .archive-preview-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      line-height: 1.3;
       color: var(--text);
     }
 
-    footer.site-footer {
-      position: relative;
-      margin-top: 56px;
-      padding-top: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-family: var(--font-sans);
-      font-size: 0.90625rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--muted);
-      transition: color 0.3s ease;
-    }
-
-    .footer-line {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 1px;
-      background-color: var(--border);
-      transform-origin: left center;
-      transition: background-color 0.3s ease;
-    }
-
-    .footer-left {
-      display: inline-flex;
-      align-items: center;
-      white-space: nowrap;
+    .archive-preview-sub {
+      font-size: 0.84375rem;
       color: var(--muted);
     }
 
-    .footer-right {
-      display: inline-flex;
-      align-items: center;
+    body:not(.is-exhibition) .active-project,
+    body:not(.is-exhibition) .scrubber {
+      display: none;
+    }
+
+    body:not(.is-exhibition) .corner-bottom {
       justify-content: flex-end;
     }
 
-    .footer-logo-link {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 0;
-      opacity: 0.82;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .footer-logo-link:hover {
-      opacity: 1;
-      transform: translateY(-1px);
-    }
-
-    @media (max-width: 820px) {
-      .projects-grid {
+    @media (max-width: 900px) {
+      .archive-layout {
         grid-template-columns: 1fr;
       }
 
-      .project-row {
-        grid-template-columns: 1fr auto;
-        gap: 4px 12px;
-      }
-
-      .row-cat {
-        grid-column: 1;
-        font-size: 0.84375rem;
-      }
-
-      .row-year {
-        grid-column: 2;
-        grid-row: 1;
-      }
-
-      .row-arrow {
-        grid-column: 2;
-        grid-row: 2;
-      }
-
-      .block-grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .page-shell {
-        padding: 28px 20px 28px;
-      }
-
-      header {
-        margin-bottom: 32px;
-        padding-bottom: 16px;
-      }
-
-      .header-brand-img {
-        height: 21px;
-      }
-
-      .header-clock {
+      .archive-preview-col {
         display: none;
       }
+    }
 
-      .modal-backdrop {
-        padding: 0;
+    @media (max-width: 780px) {
+      .corner-top {
+        padding: 20px 22px;
       }
 
-      .modal-panel {
-        border-radius: 0;
-        border: none;
-        min-height: 100dvh;
+      .brand-img {
+        height: 19px;
       }
 
-      .modal-content {
-        padding: 24px 20px 36px;
+      .top-right {
+        gap: 16px;
       }
 
-      .modal-footer-nav {
-        padding: 18px 20px;
+      .primary-nav {
+        gap: 14px;
+      }
+
+      .nav-link,
+      .mode-btn {
+        font-size: 0.8125rem;
+      }
+
+      .plate {
+        width: 82vw;
+      }
+
+      .corner-bottom {
+        padding: 0 22px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .active-project {
+        max-width: 100%;
+      }
+
+      .archive {
+        padding: 96px 22px 84px;
+      }
+
+      .archive-row {
+        flex-direction: column;
+        gap: 4px;
+        padding: 16px 0;
+      }
+
+      .archive-sub {
+        text-align: left;
       }
     }
   </style>
 </head>
-<body>
+<body class="is-exhibition">
   <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
     <defs>
       <filter id="teal-logo-filter" color-interpolation-filters="sRGB">
@@ -931,1979 +558,396 @@
     </defs>
   </svg>
 
-  <div class="scroll-progress-track" id="scroll-progress-track" aria-hidden="true">
-    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  <header class="corner-top">
+    <a class="brand-link" href="/" aria-label="Ayaan Ahmed home">
+      <img
+        class="brand-img"
+        src="https://res.cloudinary.com/df3r2ffqp/image/upload/v1774636264/white_logo_transparent_background_limz7z.png"
+        alt="Ayaan Ahmed"
+        onerror="this.onerror=null;this.src='https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg';"
+      >
+    </a>
+
+    <div class="top-right">
+      <nav class="primary-nav" aria-label="Portfolio sections">
+        <a class="nav-link is-active" href="/graphic-design" aria-current="page">Graphic Design</a>
+        <a class="nav-link" href="/photography">Photography</a>
+        <a class="nav-link" href="/videography">Videography</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
+        <i class="ph ph-sun" id="theme-icon" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="exhibition" id="exhibition" aria-label="Graphic design exhibition">
+      <div class="stage-viewport">
+        <div class="stage-track" id="stage-track"></div>
+      </div>
+    </section>
+
+    <section class="archive is-hidden" id="archive" aria-label="Graphic design archive">
+      <div class="archive-head">
+        <h1 class="archive-heading">Graphic Design</h1>
+      </div>
+
+      <div class="archive-layout">
+        <div class="archive-list" id="archive-list"></div>
+
+        <aside class="archive-preview-col" aria-label="Selected project preview">
+          <div class="archive-preview-frame">
+            <img class="archive-preview-img" id="archive-preview-img" src="" alt="">
+          </div>
+          <div class="archive-preview-caption">
+            <span class="archive-preview-title" id="archive-preview-title"></span>
+            <span class="archive-preview-sub" id="archive-preview-sub"></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="corner-bottom">
+    <a class="active-project" id="active-project" href="/graphic-design/ayaan-ahmed">
+      <h1 class="active-title" id="active-title">Ayaan Ahmed</h1>
+      <p class="active-subtitle" id="active-subtitle">Brand Identity</p>
+    </a>
+
+    <div class="mode-switcher" role="group" aria-label="Layout mode">
+      <button type="button" class="mode-btn is-active" data-mode="exhibition" aria-pressed="true">Exhibition</button>
+      <button type="button" class="mode-btn" data-mode="archive" aria-pressed="false">Archive</button>
+    </div>
   </div>
 
-  <div class="page-shell">
-    <header>
-      <a class="brand-logo-wrap" id="header-brand" href="/" aria-label="Home">
-        <img
-          class="header-brand-img"
-          src="https://res.cloudinary.com/df3r2ffqp/image/upload/v1774636264/white_logo_transparent_background_limz7z.png"
-          alt="Ayaan Ahmed logo"
-          onerror="this.onerror=null;this.src='https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg';"
-        >
-      </a>
-      <div class="header-right" id="header-right">
-        <a class="header-nav-link" href="/">Home</a>
-        <a class="header-nav-link is-active" href="/work">Work</a>
-        <span class="header-clock" id="live-clock" aria-label="Current EST time">
-          <span id="est-time-val">EST --:--:--</span>
-        </span>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
-          <i class="ph ph-sun" id="theme-icon" aria-hidden="true"></i>
-        </button>
-      </div>
-      <div class="header-line"></div>
-    </header>
-
-    <main>
-      <section class="work-intro" id="work-intro">
-        <div>
-          <h1 class="hero-heading">Selected Work</h1>
-          <p class="intro-sub">Branding, print-based, editorial, narrative, and web design projects. Select any project to view images, video, and notes.</p>
-        </div>
-      </section>
-
-      <section class="controls-bar" id="controls-bar" aria-label="Filter projects">
-        <div class="filter-group" id="filter-group"></div>
-        <div class="view-toggle" role="group" aria-label="Layout view">
-          <button type="button" class="view-btn is-active" id="view-grid-btn" aria-label="Grid view" aria-pressed="true">
-            <i class="ph ph-squares-four" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="view-btn" id="view-list-btn" aria-label="List view" aria-pressed="false">
-            <i class="ph ph-list" aria-hidden="true"></i>
-          </button>
-        </div>
-      </section>
-
-      <section id="projects-container" aria-label="Projects"></section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-line"></div>
-      <div class="footer-left">
-        <span>&copy; <span id="year"></span> Ayaan Ahmed</span>
-      </div>
-      <div class="footer-right">
-        <a class="footer-logo-link" href="https://www.instagram.com/bluetigerincstudios/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (@bluetigerincstudios)">
-          <img
-            class="footer-brand-img"
-            src="https://res.cloudinary.com/df3r2ffqp/image/upload/v1774636264/white_logo_transparent_background_limz7z.png"
-            alt="Ayaan Ahmed logo"
-            onerror="this.onerror=null;this.src='https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg';"
-          >
-        </a>
-      </div>
-    </footer>
-  </div>
-
-  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-panel" id="modal-panel">
-      <div class="modal-topbar">
-        <div class="modal-topbar-meta">
-          <span class="modal-topbar-title" id="modal-topbar-title"></span>
-          <span>&middot;</span>
-          <span id="modal-topbar-order"></span>
-        </div>
-        <button type="button" class="modal-close" id="modal-close" aria-label="Close project">
-          <i class="ph ph-x" aria-hidden="true"></i>
-        </button>
-      </div>
-      <div class="modal-content" id="modal-content"></div>
-      <div class="modal-footer-nav">
-        <button type="button" class="modal-nav-btn" id="modal-prev">
-          <i class="ph ph-arrow-left" aria-hidden="true"></i>
-          <span>Previous</span>
-        </button>
-        <button type="button" class="modal-nav-btn" id="modal-next">
-          <span>Next</span>
-          <i class="ph ph-arrow-right" aria-hidden="true"></i>
-        </button>
-      </div>
+  <div class="scrubber" id="scrubber" role="slider" aria-label="Scroll through projects" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+    <div class="scrubber-rail">
+      <div class="scrubber-fill" id="scrubber-fill"></div>
     </div>
   </div>
 
   <script>
-    const PROJECTS = [
-  {
-    "id": "ayaan-ahmed",
-    "order": 1,
-    "title": "Ayaan Ahmed",
-    "subtitle": "Brand Identity",
-    "categories": [
-      "Branding"
-    ],
-    "summary": "Brand Identity",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_3_ggabfb.webp",
-      "alt": "Ayaan Ahmed",
-      "label": "Ayaan Ahmed"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Brand Identity"
-      },
-      {
-        "label": "Archive",
-        "value": "#1"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_3_ggabfb.webp",
-        "alt": "Ayaan Ahmed",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "I started developing this brand in the first few days I began learning how to use Illustrator, to reflect my personal identity and the modern, minimal style I often use in my design work. The brand has since been used on projects, videos, assignments and social media.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "The main logo incorporates multiple concepts and elements, like utilizing the modern Lemon/Milk font, combining the left strokes of the As in my first and last name, and a hidden emoticon within the E and D in my last name."
-      }
-    ]
-  },
-  {
-    "id": "blue-tiger-inc-studios",
-    "order": 2,
-    "title": "Blue Tiger Inc Studios",
-    "subtitle": "Brand Identity",
-    "categories": [
-      "Branding"
-    ],
-    "summary": "Brand Identity",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403661/Ayaan_Ahmed_Graphic_Design_Portfolio_6_qg5shm.webp",
-      "alt": "Blue Tiger Inc Studios",
-      "label": "Blue Tiger Inc Studios"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Brand Identity"
-      },
-      {
-        "label": "Archive",
-        "value": "#2"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403661/Ayaan_Ahmed_Graphic_Design_Portfolio_6_qg5shm.webp",
-        "alt": "Blue Tiger Inc Studios",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "In 2017, I started writing a book: half fiction, and half autobiography. Its title became my primary online persona, and my outlet for my creative projects. The main character was me, and it made me the Blue Tiger.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "Under the brand and persona of Blue Tiger Inc Studios, I created hundreds of videos since its inception, and gained thousands of subscribers on its main outlet on YouTube. The original book is still ongoing in writing."
-      }
-    ]
-  },
-  {
-    "id": "ayaan-was-here",
-    "order": 3,
-    "title": "Ayaan Was Here",
-    "subtitle": "Brand Identity",
-    "categories": [
-      "Branding"
-    ],
-    "summary": "Brand Identity",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_4_ak2i6o.webp",
-      "alt": "Ayaan Was Here",
-      "label": "Ayaan Was Here"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Brand Identity"
-      },
-      {
-        "label": "Archive",
-        "value": "#3"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_4_ak2i6o.webp",
-        "alt": "Ayaan Was Here",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "Life is a series of events, certain events shine out. I wanted to archive mine, in my own creative way. What resulted was Ayaan Was Here, a digital archive of key accomplishments, dates and moments that show that: I was here.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "Ayaan Was Here primarily exists as a unified designed system on Instagram with ongoing posts from the key dates across my life and more to come in the future."
-      }
-    ]
-  },
-  {
-    "id": "finite-grids",
-    "order": 4,
-    "title": "Finite Grids",
-    "subtitle": "Web Design",
-    "categories": [
-      "Web & Data"
-    ],
-    "summary": "Web Design",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403664/Ayaan_Ahmed_Graphic_Design_Portfolio_15_zoyikw.webp",
-      "alt": "Finite Grids",
-      "label": "Finite Grids"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Web Design"
-      },
-      {
-        "label": "Archive",
-        "value": "#4"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403664/Ayaan_Ahmed_Graphic_Design_Portfolio_15_zoyikw.webp",
-        "alt": "Finite Grids",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "small-world",
-    "order": 5,
-    "title": "It's a Small World",
-    "subtitle": "Web Design + Data Visualization",
-    "categories": [
-      "Web & Data"
-    ],
-    "summary": "Web Design + Data Visualization",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_31_mwws3b.webp",
-      "alt": "It's a Small World",
-      "label": "It's a Small World"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Web Design + Data Visualization"
-      },
-      {
-        "label": "Archive",
-        "value": "#5"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_31_mwws3b.webp",
-        "alt": "It's a Small World",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "film-by-adnan",
-    "order": 6,
-    "title": "Film By Adnan",
-    "subtitle": "Rebrand",
-    "categories": [
-      "Branding"
-    ],
-    "summary": "Rebrand",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_14_phg21l.webp",
-      "alt": "Film By Adnan",
-      "label": "Film By Adnan"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Rebrand"
-      },
-      {
-        "label": "Archive",
-        "value": "#6"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_14_phg21l.webp",
-        "alt": "Film By Adnan",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "As a brand-development intern at the Toronto-based video strategy agency Film By Adnan, I helped revamp their identity to a more modern and professional brand to reflect their increasing scale and growth.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "The resulting brand identity, inspired by the previous logo, and curated for specific use cases like social media marketing is used throughout the company’s workflow now: On all their social platforms, their website, as well as all documentation."
-      }
-    ]
-  },
-  {
-    "id": "bhopali-bold",
-    "order": 7,
-    "title": "Bhopali Bold",
-    "subtitle": "Typeface Design",
-    "categories": [
-      "Print & Type"
-    ],
-    "summary": "Typeface Design",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_5_vyzlsn.webp",
-      "alt": "Bhopali Bold",
-      "label": "Bhopali Bold"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Typeface Design"
-      },
-      {
-        "label": "Archive",
-        "value": "#7"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_5_vyzlsn.webp",
-        "alt": "Bhopali Bold",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "typography-along-yonge",
-    "order": 8,
-    "title": "Typography Along Yonge",
-    "subtitle": "Typography + Book",
-    "categories": [
-      "Print & Type"
-    ],
-    "summary": "Typography + Book",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403670/Ayaan_Ahmed_Graphic_Design_Portfolio_36_ehmntk.webp",
-      "alt": "Typography Along Yonge",
-      "label": "Typography Along Yonge"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Typography + Book"
-      },
-      {
-        "label": "Archive",
-        "value": "#8"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403670/Ayaan_Ahmed_Graphic_Design_Portfolio_36_ehmntk.webp",
-        "alt": "Typography Along Yonge",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "japan-by-ayaan",
-    "order": 9,
-    "title": "Japan by Ayaan",
-    "subtitle": "Web Design - HTML/CSS",
-    "categories": [
-      "Web & Data"
-    ],
-    "summary": "Web Design - HTML/CSS",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_20_jdrtd1.webp",
-      "alt": "Japan by Ayaan",
-      "label": "Japan by Ayaan"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Web Design - HTML/CSS"
-      },
-      {
-        "label": "Archive",
-        "value": "#9"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_20_jdrtd1.webp",
-        "alt": "Japan by Ayaan",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "footnotes-for-the-toronto-sky",
-    "order": 10,
-    "title": "Footnotes for the Toronto Sky",
-    "subtitle": "Video + Animation",
-    "categories": [
-      "Motion & Photo"
-    ],
-    "summary": "Video + Animation",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_17_wvn04y.webp",
-      "alt": "Footnotes for the Toronto Sky",
-      "label": "Footnotes for the Toronto Sky"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Video + Animation"
-      },
-      {
-        "label": "Archive",
-        "value": "#10"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_17_wvn04y.webp",
-        "alt": "Footnotes for the Toronto Sky",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "rhymes-with-video",
-    "order": 11,
-    "title": "Rhymes with Video",
-    "subtitle": "Augmented Reality Poster",
-    "categories": [
-      "Print & Type",
-      "Motion & Photo"
-    ],
-    "summary": "Augmented Reality Poster",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403667/Ayaan_Ahmed_Graphic_Design_Portfolio_29_qwjtdw.webp",
-      "alt": "Rhymes with Video",
-      "label": "Rhymes with Video"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Augmented Reality Poster"
-      },
-      {
-        "label": "Archive",
-        "value": "#11"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403667/Ayaan_Ahmed_Graphic_Design_Portfolio_29_qwjtdw.webp",
-        "alt": "Rhymes with Video",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "confounding-tools",
-    "order": 12,
-    "title": "Confounding Tools",
-    "subtitle": "Poster Design",
-    "categories": [
-      "Print & Type"
-    ],
-    "summary": "Poster Design",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_9_dy4f0p.webp",
-      "alt": "Confounding Tools",
-      "label": "Confounding Tools"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Poster Design"
-      },
-      {
-        "label": "Archive",
-        "value": "#12"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_9_dy4f0p.webp",
-        "alt": "Confounding Tools",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "As the first assignment for a second-year Graphic Design class, I was tasked with developing a cohesive, well designed poster WITHOUT the usage of any design-specific software, which spiralled into an in-depth production of variations across multiple platforms and software.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "The final poster came about from the usage of multiple of my own photographs, using the video editing software Final Cut Pro as the main canvas instead of design software, and some additional touch up on some assets with Krita."
-      }
-    ]
-  },
-  {
-    "id": "flying-colors",
-    "order": 13,
-    "title": "Flying Colors",
-    "subtitle": "Poster Design",
-    "categories": [
-      "Print & Type"
-    ],
-    "summary": "Poster Design",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403664/Ayaan_Ahmed_Graphic_Design_Portfolio_16_ktgxf7.webp",
-      "alt": "Flying Colors",
-      "label": "Flying Colors"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Poster Design"
-      },
-      {
-        "label": "Archive",
-        "value": "#13"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403664/Ayaan_Ahmed_Graphic_Design_Portfolio_16_ktgxf7.webp",
-        "alt": "Flying Colors",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "Flying Colors is a research-backed poster for a fictional exhibition about the design of airplane liveries. The poster development underwent about a month of peer research, enhancement and development, and printing.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "The final poster is a thoroughly thought-out poster utilizing some of the many images compiled for the project along with typography and colors tested multiple times for printing until finalized to this version."
-      }
-    ]
-  },
-  {
-    "id": "id-of-the-future",
-    "order": 14,
-    "title": "ID of the Future",
-    "subtitle": "Speculative Design",
-    "categories": [
-      "Other"
-    ],
-    "summary": "Speculative Design",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_19_jct49w.webp",
-      "alt": "ID of the Future",
-      "label": "ID of the Future"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Speculative Design"
-      },
-      {
-        "label": "Archive",
-        "value": "#14"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_19_jct49w.webp",
-        "alt": "ID of the Future",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "designed-for-good",
-    "order": 15,
-    "title": "Designed for Good",
-    "subtitle": "Print Design",
-    "categories": [
-      "Print & Type"
-    ],
-    "summary": "Print Design",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_13_mazzyu.webp",
-      "alt": "Designed for Good",
-      "label": "Designed for Good"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Print Design"
-      },
-      {
-        "label": "Archive",
-        "value": "#15"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_13_mazzyu.webp",
-        "alt": "Designed for Good",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "Designed for Good is a small collection of print design elements based on a research question I posed about the effectiveness of accessible design to individuals with visual impairments, specifically fonts designed for visual accessibility.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "The collection is a group of two postcards and a brochure, purposely designed without completion in mind, as more revolved around the process of finding a research topic to develop design from."
-      }
-    ]
-  },
-  {
-    "id": "cinema-vs-streaming",
-    "order": 16,
-    "title": "Cinema VS Streaming",
-    "subtitle": "Data Visualization",
-    "categories": [
-      "Web & Data"
-    ],
-    "summary": "Data Visualization",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403662/Ayaan_Ahmed_Graphic_Design_Portfolio_8_eat5nd.webp",
-      "alt": "Cinema VS Streaming",
-      "label": "Cinema VS Streaming"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Data Visualization"
-      },
-      {
-        "label": "Archive",
-        "value": "#16"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403662/Ayaan_Ahmed_Graphic_Design_Portfolio_8_eat5nd.webp",
-        "alt": "Cinema VS Streaming",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "As the final assignment for a third-year Graphic Design class revolving around Data Visualization, I took the topic I had been building up in prior assignments to create an informative data-driven video deciphering the growing battle between Streaming Services and the Cinema industry.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "I created the final video along with my filming partner Phi Nguyen across multiple days in many interesting locations, and we used our filming skills, data visualizations with animations and my editing to create our final video: Cinema VS Streaming."
-      }
-    ]
-  },
-  {
-    "id": "book-of-designer-quotes",
-    "order": 17,
-    "title": "Book of Designer Quotes",
-    "subtitle": "Book Design",
-    "categories": [
-      "Print & Type"
-    ],
-    "summary": "Book Design",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_7_u5hudc.webp",
-      "alt": "Book of Designer Quotes",
-      "label": "Book of Designer Quotes"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Book Design"
-      },
-      {
-        "label": "Archive",
-        "value": "#17"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_7_u5hudc.webp",
-        "alt": "Book of Designer Quotes",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "As the final assignment for one of my first-year Typography classes, I was tasked with designing a book using quotes from designers and their descriptions in a comprehensive, well-designed, typographically-sound book layout.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "The final book designed on InDesign, became an array of colors, varying typographic elements, multiple iterations of process and printed for display."
-      }
-    ]
-  },
-  {
-    "id": "design-process-book",
-    "order": 18,
-    "title": "Design Process Book",
-    "subtitle": "Physical Book Design",
-    "categories": [
-      "Print & Type"
-    ],
-    "summary": "Physical Book Design",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_12_ezq4jv.webp",
-      "alt": "Design Process Book",
-      "label": "Design Process Book"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Physical Book Design"
-      },
-      {
-        "label": "Archive",
-        "value": "#18"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_12_ezq4jv.webp",
-        "alt": "Design Process Book",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "As the final assignment for a first-year design process class, I was tasked with designing a book with the narrative choice of my experience with all the assignments within the two design process classes I had taken up till that point. The catch being the book had to be designed physically on printed and hand-drawn paper rather than any design software.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "The final book was made up of collaging, printing hundreds of words, letters and paragraphs, finding images from old assignments, creating a narrative chapter setup describing my frustrations across the assignments and finally compiled, scanned and printed in a final form."
-      }
-    ]
-  },
-  {
-    "id": "jrews-creations",
-    "order": 19,
-    "title": "Jrew's Creations",
-    "subtitle": "Brand Identity",
-    "categories": [
-      "Branding"
-    ],
-    "summary": "Brand Identity",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_22_igqt4v.webp",
-      "alt": "Jrew's Creations",
-      "label": "Jrew's Creations"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Brand Identity"
-      },
-      {
-        "label": "Archive",
-        "value": "#19"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_22_igqt4v.webp",
-        "alt": "Jrew's Creations",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "kinetic-typography",
-    "order": 20,
-    "title": "Kinetic Typography",
-    "subtitle": "Text Animation",
-    "categories": [
-      "Motion & Photo"
-    ],
-    "summary": "Text Animation",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403666/Ayaan_Ahmed_Graphic_Design_Portfolio_23_stcjv9.webp",
-      "alt": "Kinetic Typography",
-      "label": "Kinetic Typography"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Text Animation"
-      },
-      {
-        "label": "Archive",
-        "value": "#20"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403666/Ayaan_Ahmed_Graphic_Design_Portfolio_23_stcjv9.webp",
-        "alt": "Kinetic Typography",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "magazines-and-posters",
-    "order": 21,
-    "title": "Magazines & Posters",
-    "subtitle": "Print Layout Designs",
-    "categories": [
-      "Print & Type"
-    ],
-    "summary": "Print Layout Designs",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403666/Ayaan_Ahmed_Graphic_Design_Portfolio_24_q6xrjo.webp",
-      "alt": "Magazines & Posters",
-      "label": "Magazines & Posters"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Print Layout Designs"
-      },
-      {
-        "label": "Archive",
-        "value": "#21"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403666/Ayaan_Ahmed_Graphic_Design_Portfolio_24_q6xrjo.webp",
-        "alt": "Magazines & Posters",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "the-backyard-boys",
-    "order": 22,
-    "title": "The Backyard Boys",
-    "subtitle": "Series Logo & Posters",
-    "categories": [
-      "Branding",
-      "Print & Type"
-    ],
-    "summary": "Series Logo & Posters",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403670/Ayaan_Ahmed_Graphic_Design_Portfolio_33_ojtibt.webp",
-      "alt": "The Backyard Boys",
-      "label": "The Backyard Boys"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Series Logo & Posters"
-      },
-      {
-        "label": "Archive",
-        "value": "#22"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403670/Ayaan_Ahmed_Graphic_Design_Portfolio_33_ojtibt.webp",
-        "alt": "The Backyard Boys",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "mesh-bag-system",
-    "order": 23,
-    "title": "Mesh Bag System",
-    "subtitle": "Bag Brand",
-    "categories": [
-      "Branding"
-    ],
-    "summary": "Bag Brand",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403666/Ayaan_Ahmed_Graphic_Design_Portfolio_25_m3icfs.webp",
-      "alt": "Mesh Bag System",
-      "label": "Mesh Bag System"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Bag Brand"
-      },
-      {
-        "label": "Archive",
-        "value": "#23"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403666/Ayaan_Ahmed_Graphic_Design_Portfolio_25_m3icfs.webp",
-        "alt": "Mesh Bag System",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "motion-studies",
-    "order": 24,
-    "title": "Motion Studies",
-    "subtitle": "Narrative + Animation",
-    "categories": [
-      "Motion & Photo"
-    ],
-    "summary": "Narrative + Animation",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_26_knvm9l.webp",
-      "alt": "Motion Studies",
-      "label": "Motion Studies"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Narrative + Animation"
-      },
-      {
-        "label": "Archive",
-        "value": "#24"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_26_knvm9l.webp",
-        "alt": "Motion Studies",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "paper-superstructures",
-    "order": 25,
-    "title": "Paper Superstructures",
-    "subtitle": "Physical Design",
-    "categories": [
-      "Print & Type"
-    ],
-    "summary": "Physical Design",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403667/Ayaan_Ahmed_Graphic_Design_Portfolio_28_tejjkh.webp",
-      "alt": "Paper Superstructures",
-      "label": "Paper Superstructures"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Physical Design"
-      },
-      {
-        "label": "Archive",
-        "value": "#25"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403667/Ayaan_Ahmed_Graphic_Design_Portfolio_28_tejjkh.webp",
-        "alt": "Paper Superstructures",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "crafted-from-natures-blueprints",
-    "order": 26,
-    "title": "Crafted from Nature's Blueprints",
-    "subtitle": "Speculative Design",
-    "categories": [
-      "Other"
-    ],
-    "summary": "Speculative Design",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403662/Ayaan_Ahmed_Graphic_Design_Portfolio_10_twbvsk.webp",
-      "alt": "Crafted from Nature's Blueprints",
-      "label": "Crafted from Nature's Blueprints"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Speculative Design"
-      },
-      {
-        "label": "Archive",
-        "value": "#26"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403662/Ayaan_Ahmed_Graphic_Design_Portfolio_10_twbvsk.webp",
-        "alt": "Crafted from Nature's Blueprints",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "Through the development of a semester-long study in Contemporary Design Theories and Practices, I created a thought-provoking study in the duality of everyday objects and how the slight development between them affects more than we realize.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "The project became a weekly dive into a specific object through theoretical lenses, deeper analysis using research and taught topics, as well as some enhanced perception through the use of Artificial Intelligence."
-      }
-    ]
-  },
-  {
-    "id": "art-journal",
-    "order": 27,
-    "title": "Art Journal",
-    "subtitle": "Poster Design",
-    "categories": [
-      "Print & Type"
-    ],
-    "summary": "Poster Design",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_2_m4vhfp.webp",
-      "alt": "Art Journal",
-      "label": "Art Journal"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Poster Design"
-      },
-      {
-        "label": "Archive",
-        "value": "#27"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_2_m4vhfp.webp",
-        "alt": "Art Journal",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "As an ice-breaking assignment for one of my first-year courses, I was tasked with writing and designing something that illustrated my answer to the question: “Why do you make art?”, which was then answered through this poster I designed.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "The poster is primarily separated into 3 sections for a few of my art mediums across my life, those being Drawing and Design, and Filming and Photography. All the illustrations on the poster were designed by me over the years prior, and the photographs were taken by me as well."
-      }
-    ]
-  },
-  {
-    "id": "ambassadors-secret-sauce",
-    "order": 28,
-    "title": "Ambassador's Secret Sauce",
-    "subtitle": "Series Logo",
-    "categories": [
-      "Branding"
-    ],
-    "summary": "Series Logo",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_1_y9hoke.webp",
-      "alt": "Ambassador's Secret Sauce",
-      "label": "Ambassador's Secret Sauce"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Series Logo"
-      },
-      {
-        "label": "Archive",
-        "value": "#28"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_1_y9hoke.webp",
-        "alt": "Ambassador's Secret Sauce",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "Under my internship with Film By Adnan, I had the opportunity to design the logo for a limited run web-series in which Ambassador AI collaborated with multiple restaurants within their circle of users.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "I created two different logos in varying styles, one as ‘Behind the Counter’ originally, and ‘The Secret Sauce’ which was selected as the final logo for the series, then mostly used on their Instagram reels."
-      }
-    ]
-  },
-  {
-    "id": "cycle-the-city",
-    "order": 29,
-    "title": "Cycle the City",
-    "subtitle": "Photography",
-    "categories": [
-      "Motion & Photo"
-    ],
-    "summary": "Photography",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_11_n6s4ax.webp",
-      "alt": "Cycle the City",
-      "label": "Cycle the City"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Photography"
-      },
-      {
-        "label": "Archive",
-        "value": "#29"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_11_n6s4ax.webp",
-        "alt": "Cycle the City",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "body": "As the final assignment in a second-year photography class surrounding the power photography has to communicate to audiences, I created a photographic series showcasing the point-of-view of me as a cyclist in Downtown Toronto.",
-        "heading": "Overview"
-      },
-      {
-        "type": "text",
-        "body": "The final series is an edited video utilizing over a hundred photographs I took while cycling around the bustling city at all times of the day with sound effects I recorded separately to create ambience."
-      }
-    ]
-  },
-  {
-    "id": "jeromes-favorite-spots",
-    "order": 30,
-    "title": "Jerome's Favorite Spots",
-    "subtitle": "Series Logo",
-    "categories": [
-      "Branding"
-    ],
-    "summary": "Series Logo",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_21_blc3i3.webp",
-      "alt": "Jerome's Favorite Spots",
-      "label": "Jerome's Favorite Spots"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Series Logo"
-      },
-      {
-        "label": "Archive",
-        "value": "#30"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_21_blc3i3.webp",
-        "alt": "Jerome's Favorite Spots",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "objects-and-patterns",
-    "order": 31,
-    "title": "Objects & Patterns",
-    "subtitle": "Design + Narrative",
-    "categories": [
-      "Motion & Photo"
-    ],
-    "summary": "Design + Narrative",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_27_rwbvpt.webp",
-      "alt": "Objects & Patterns",
-      "label": "Objects & Patterns"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Design + Narrative"
-      },
-      {
-        "label": "Archive",
-        "value": "#31"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_27_rwbvpt.webp",
-        "alt": "Objects & Patterns",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "streaming-services-dashboard",
-    "order": 32,
-    "title": "Streaming Services Dashboard",
-    "subtitle": "Data Visualization",
-    "categories": [
-      "Web & Data"
-    ],
-    "summary": "Data Visualization",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_32_c787z5.webp",
-      "alt": "Streaming Services Dashboard",
-      "label": "Streaming Services Dashboard"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Data Visualization"
-      },
-      {
-        "label": "Archive",
-        "value": "#32"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_32_c787z5.webp",
-        "alt": "Streaming Services Dashboard",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "toxic-fandoms",
-    "order": 33,
-    "title": "Toxic Fandoms",
-    "subtitle": "Narrative Video",
-    "categories": [
-      "Motion & Photo"
-    ],
-    "summary": "Narrative Video",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403672/Ayaan_Ahmed_Graphic_Design_Portfolio_35_sb28hh.webp",
-      "alt": "Toxic Fandoms",
-      "label": "Toxic Fandoms"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Narrative Video"
-      },
-      {
-        "label": "Archive",
-        "value": "#33"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403672/Ayaan_Ahmed_Graphic_Design_Portfolio_35_sb28hh.webp",
-        "alt": "Toxic Fandoms",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "scholars-blockbusters",
-    "order": 34,
-    "title": "Scholars' Blockbusters",
-    "subtitle": "Event Identity",
-    "categories": [
-      "Branding"
-    ],
-    "summary": "Event Identity",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403667/Ayaan_Ahmed_Graphic_Design_Portfolio_30_p6qbgi.webp",
-      "alt": "Scholars' Blockbusters",
-      "label": "Scholars' Blockbusters"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Event Identity"
-      },
-      {
-        "label": "Archive",
-        "value": "#34"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403667/Ayaan_Ahmed_Graphic_Design_Portfolio_30_p6qbgi.webp",
-        "alt": "Scholars' Blockbusters",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "the-jeff-gang",
-    "order": 35,
-    "title": "The Jeff Gang",
-    "subtitle": "Brand Identity",
-    "categories": [
-      "Branding"
-    ],
-    "summary": "Brand Identity",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_34_rk5ujq.webp",
-      "alt": "The Jeff Gang",
-      "label": "The Jeff Gang"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "Brand Identity"
-      },
-      {
-        "label": "Archive",
-        "value": "#35"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_34_rk5ujq.webp",
-        "alt": "The Jeff Gang",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "high-school-work",
-    "order": 36,
-    "title": "High School Work",
-    "subtitle": "High School Work",
-    "categories": [
-      "Other"
-    ],
-    "summary": "High School Work",
-    "cover": {
-      "type": "image",
-      "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403664/Ayaan_Ahmed_Graphic_Design_Portfolio_18_l9mweq.webp",
-      "alt": "High School Work",
-      "label": "High School Work"
-    },
-    "links": [],
-    "specs": [
-      {
-        "label": "Discipline",
-        "value": "High School Work"
-      },
-      {
-        "label": "Archive",
-        "value": "#36"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "image",
-        "src": "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403664/Ayaan_Ahmed_Graphic_Design_Portfolio_18_l9mweq.webp",
-        "alt": "High School Work",
-        "caption": ""
-      }
-    ]
-  }
-];
-
     (function () {
-      document.getElementById('year').textContent = new Date().getFullYear();
+      const PROJECTS = [
+        { title: "Ayaan Ahmed", slug: "ayaan-ahmed", subtitle: "Brand Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_3_ggabfb.webp" },
+        { title: "Blue Tiger Inc Studios", slug: "blue-tiger-inc-studios", subtitle: "Brand Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403661/Ayaan_Ahmed_Graphic_Design_Portfolio_6_qg5shm.webp" },
+        { title: "Ayaan Was Here", slug: "ayaan-was-here", subtitle: "Brand Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_4_ak2i6o.webp" },
+        { title: "Finite Grids", slug: "finite-grids", subtitle: "Web Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403664/Ayaan_Ahmed_Graphic_Design_Portfolio_15_zoyikw.webp" },
+        { title: "It's a Small World", slug: "small-world", subtitle: "Web Design + Data Visualization", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_31_mwws3b.webp" },
+        { title: "Film By Adnan", slug: "film-by-adnan", subtitle: "Rebrand", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_14_phg21l.webp" },
+        { title: "Bhopali Bold", slug: "bhopali-bold", subtitle: "Typeface Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_5_vyzlsn.webp" },
+        { title: "Typography Along Yonge", slug: "typography-along-yonge", subtitle: "Typography + Book", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403670/Ayaan_Ahmed_Graphic_Design_Portfolio_36_ehmntk.webp" },
+        { title: "Japan by Ayaan", slug: "japan-by-ayaan", subtitle: "Web Design - HTML/CSS", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_20_jdrtd1.webp" },
+        { title: "Footnotes for the Toronto Sky", slug: "footnotes-for-the-toronto-sky", subtitle: "Video + Animation", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_17_wvn04y.webp" },
+        { title: "Rhymes with Video", slug: "rhymes-with-video", subtitle: "Augmented Reality Poster", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403667/Ayaan_Ahmed_Graphic_Design_Portfolio_29_qwjtdw.webp" },
+        { title: "Confounding Tools", slug: "confounding-tools", subtitle: "Poster Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_9_dy4f0p.webp" },
+        { title: "Flying Colors", slug: "flying-colors", subtitle: "Poster Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403664/Ayaan_Ahmed_Graphic_Design_Portfolio_16_ktgxf7.webp" },
+        { title: "ID of the Future", slug: "id-of-the-future", subtitle: "Speculative Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_19_jct49w.webp" },
+        { title: "Designed for Good", slug: "designed-for-good", subtitle: "Print Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_13_mazzyu.webp" },
+        { title: "Cinema VS Streaming", slug: "cinema-vs-streaming", subtitle: "Data Visualization", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403662/Ayaan_Ahmed_Graphic_Design_Portfolio_8_eat5nd.webp" },
+        { title: "Book of Designer Quotes", slug: "book-of-designer-quotes", subtitle: "Book Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_7_u5hudc.webp" },
+        { title: "Design Process Book", slug: "design-process-book", subtitle: "Physical Book Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_12_ezq4jv.webp" },
+        { title: "Jrew's Creations", slug: "jrews-creations", subtitle: "Brand Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_22_igqt4v.webp" },
+        { title: "Kinetic Typography", slug: "kinetic-typography", subtitle: "Text Animation", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403666/Ayaan_Ahmed_Graphic_Design_Portfolio_23_stcjv9.webp" },
+        { title: "Magazines & Posters", slug: "magazines-and-posters", subtitle: "Print Layout Designs", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403666/Ayaan_Ahmed_Graphic_Design_Portfolio_24_q6xrjo.webp" },
+        { title: "The Backyard Boys", slug: "the-backyard-boys", subtitle: "Series Logo & Posters", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403670/Ayaan_Ahmed_Graphic_Design_Portfolio_33_ojtibt.webp" },
+        { title: "Mesh Bag System", slug: "mesh-bag-system", subtitle: "Bag Brand", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403666/Ayaan_Ahmed_Graphic_Design_Portfolio_25_m3icfs.webp" },
+        { title: "Motion Studies", slug: "motion-studies", subtitle: "Narrative + Animation", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_26_knvm9l.webp" },
+        { title: "Paper Superstructures", slug: "paper-superstructures", subtitle: "Physical Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403667/Ayaan_Ahmed_Graphic_Design_Portfolio_28_tejjkh.webp" },
+        { title: "Crafted from Nature's Blueprints", slug: "crafted-from-natures-blueprints", subtitle: "Speculative Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403662/Ayaan_Ahmed_Graphic_Design_Portfolio_10_twbvsk.webp" },
+        { title: "Art Journal", slug: "art-journal", subtitle: "Poster Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_2_m4vhfp.webp" },
+        { title: "Ambassador's Secret Sauce", slug: "ambassadors-secret-sauce", subtitle: "Series Logo", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_1_y9hoke.webp" },
+        { title: "Cycle the City", slug: "cycle-the-city", subtitle: "Photography", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_11_n6s4ax.webp" },
+        { title: "Jerome's Favorite Spots", slug: "jeromes-favorite-spots", subtitle: "Series Logo", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_21_blc3i3.webp" },
+        { title: "Objects & Patterns", slug: "objects-and-patterns", subtitle: "Design + Narrative", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_27_rwbvpt.webp" },
+        { title: "Streaming Services Dashboard", slug: "streaming-services-dashboard", subtitle: "Data Visualization", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_32_c787z5.webp" },
+        { title: "Toxic Fandoms", slug: "toxic-fandoms", subtitle: "Narrative Video", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403672/Ayaan_Ahmed_Graphic_Design_Portfolio_35_sb28hh.webp" },
+        { title: "Scholars' Blockbusters", slug: "scholars-blockbusters", subtitle: "Event Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403667/Ayaan_Ahmed_Graphic_Design_Portfolio_30_p6qbgi.webp" },
+        { title: "The Jeff Gang", slug: "the-jeff-gang", subtitle: "Brand Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_34_rk5ujq.webp" },
+        { title: "High School Work", slug: "high-school-work", subtitle: "High School Work", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403664/Ayaan_Ahmed_Graphic_Design_Portfolio_18_l9mweq.webp" }
+      ];
 
       const rootHtml = document.documentElement;
+      const body = document.body;
       const themeToggleBtn = document.getElementById('theme-toggle');
       const themeIcon = document.getElementById('theme-icon');
+      const exhibition = document.getElementById('exhibition');
+      const stageTrack = document.getElementById('stage-track');
+      const activeProjectLink = document.getElementById('active-project');
+      const activeTitleEl = document.getElementById('active-title');
+      const activeSubtitleEl = document.getElementById('active-subtitle');
+      const scrubber = document.getElementById('scrubber');
+      const scrubberFill = document.getElementById('scrubber-fill');
+      const archive = document.getElementById('archive');
+      const archiveList = document.getElementById('archive-list');
+      const archivePreviewImg = document.getElementById('archive-preview-img');
+      const archivePreviewTitle = document.getElementById('archive-preview-title');
+      const archivePreviewSub = document.getElementById('archive-preview-sub');
 
       function applyTheme(theme) {
         rootHtml.setAttribute('data-theme', theme);
         themeIcon.className = theme === 'dark' ? 'ph ph-sun' : 'ph ph-moon';
+        try {
+          localStorage.setItem('ayaan-theme', theme);
+        } catch (err) {}
       }
 
-      applyTheme('dark');
+      const savedTheme = (function () {
+        try {
+          return localStorage.getItem('ayaan-theme');
+        } catch (err) {
+          return null;
+        }
+      })();
+      applyTheme(savedTheme === 'light' ? 'light' : 'dark');
 
       themeToggleBtn.addEventListener('click', function () {
-        const nextTheme = rootHtml.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        applyTheme(nextTheme);
+        const next = rootHtml.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
         if (window.gsap) {
-          gsap.fromTo(themeIcon, { rotate: -90, scale: 0.7 }, { rotate: 0, scale: 1, duration: 0.4, ease: 'back.out(2)' });
+          gsap.fromTo(themeIcon, { rotate: -90, scale: 0.75 }, { rotate: 0, scale: 1, duration: 0.35, ease: 'power3.out' });
         }
       });
 
-      const progressTrack = document.getElementById('scroll-progress-track');
-      const progressBar = document.getElementById('scroll-progress-bar');
+      stageTrack.innerHTML = PROJECTS.map(function (project, i) {
+        return (
+          '<a class="plate" href="/graphic-design/' + project.slug + '" data-idx="' + i + '" aria-label="' + project.title + ' — ' + project.subtitle + '">' +
+            '<img class="plate-img" src="' + project.image + '" alt="' + project.title + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async">' +
+          '</a>'
+        );
+      }).join('');
 
-      function updateScrollProgress() {
-        const docEl = document.documentElement;
-        const maxScroll = docEl.scrollHeight - docEl.clientHeight;
-        if (maxScroll > 8) {
-          progressTrack.classList.add('is-scrollable');
-          const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-          progressBar.style.transform = 'scaleX(' + ratio + ')';
-        } else {
-          progressTrack.classList.remove('is-scrollable');
-          progressBar.style.transform = 'scaleX(0)';
-        }
+      const plates = Array.from(stageTrack.querySelectorAll('.plate'));
+
+      archiveList.innerHTML = PROJECTS.map(function (project, i) {
+        return (
+          '<a class="archive-row" href="/graphic-design/' + project.slug + '" data-idx="' + i + '">' +
+            '<span class="archive-title">' + project.title + '</span>' +
+            '<span class="archive-sub">' + project.subtitle + '</span>' +
+          '</a>'
+        );
+      }).join('');
+
+      function setArchivePreview(idx) {
+        const p = PROJECTS[idx];
+        if (!p) return;
+        archivePreviewImg.src = p.image;
+        archivePreviewImg.alt = p.title;
+        archivePreviewTitle.textContent = p.title;
+        archivePreviewSub.textContent = p.subtitle;
       }
+      setArchivePreview(0);
 
-      window.addEventListener('scroll', updateScrollProgress, { passive: true });
-      window.addEventListener('resize', updateScrollProgress);
-
-      const clockValEl = document.getElementById('est-time-val');
-      const timeFormatter = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/Toronto',
-        hour: 'numeric',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true
-      });
-
-      function updateClock() {
-        clockValEl.textContent = 'EST ' + timeFormatter.format(new Date());
-      }
-
-      updateClock();
-      setInterval(updateClock, 1000);
-
-      let activeCategory = 'All';
-      let activeView = 'grid';
-      let activeProjectIndex = -1;
-
-      const filterGroup = document.getElementById('filter-group');
-      const container = document.getElementById('projects-container');
-      const viewGridBtn = document.getElementById('view-grid-btn');
-      const viewListBtn = document.getElementById('view-list-btn');
-
-      const allCategories = ['All'];
-      PROJECTS.forEach(function (project) {
-        project.categories.forEach(function (cat) {
-          if (!allCategories.includes(cat)) allCategories.push(cat);
+      archiveList.querySelectorAll('.archive-row').forEach(function (row) {
+        row.addEventListener('mouseenter', function () {
+          setArchivePreview(Number(row.getAttribute('data-idx')));
+        });
+        row.addEventListener('focus', function () {
+          setArchivePreview(Number(row.getAttribute('data-idx')));
         });
       });
 
-      function renderFilters() {
-        filterGroup.innerHTML = '';
-        allCategories.forEach(function (cat) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'filter-btn' + (activeCategory === cat ? ' is-active' : '');
-          btn.textContent = cat;
-          btn.addEventListener('click', function () {
-            activeCategory = cat;
-            renderFilters();
-            renderProjects(true);
-          });
-          filterGroup.appendChild(btn);
-        });
+      let mode = 'exhibition';
+      let currentX = 0;
+      let targetX = 0;
+      let maxX = 0;
+      let stepSize = 500;
+      let focusedIdx = -1;
+      let rafId = null;
+      let isDragging = false;
+      let dragMoved = false;
+      let dragStartX = 0;
+      let dragOriginTarget = 0;
+      let isScrubbing = false;
+
+      function measureStage() {
+        if (!plates.length) return;
+        const firstW = plates[0].offsetWidth;
+        const sidePad = Math.max(24, (window.innerWidth - firstW) / 2);
+        stageTrack.style.paddingLeft = sidePad + 'px';
+        stageTrack.style.paddingRight = sidePad + 'px';
+
+        const gap = parseFloat(getComputedStyle(stageTrack).gap) || 40;
+        stepSize = firstW + gap;
+        maxX = Math.max(0, stepSize * (PROJECTS.length - 1));
+        targetX = Math.min(maxX, Math.max(0, targetX));
+        currentX = Math.min(maxX, Math.max(0, currentX));
+        renderFrame();
       }
 
-      function getFilteredProjects() {
-        if (activeCategory === 'All') return PROJECTS;
-        return PROJECTS.filter(function (p) {
-          return p.categories.includes(activeCategory);
-        });
-      }
-
-      function createCoverElement(cover, title) {
-        const wrap = document.createElement('div');
-        wrap.className = 'card-media';
-        if (cover && cover.type === 'image' && cover.src) {
-          const img = document.createElement('img');
-          img.src = cover.src;
-          img.alt = cover.alt || title;
-          img.loading = 'lazy';
-          wrap.appendChild(img);
-        } else if (cover && cover.type === 'video' && cover.src) {
-          const video = document.createElement('video');
-          video.src = cover.src;
-          video.muted = true;
-          video.loop = true;
-          video.playsInline = true;
-          video.autoplay = true;
-          wrap.appendChild(video);
-        } else {
-          const placeholder = document.createElement('div');
-          placeholder.className = 'card-media-placeholder';
-          placeholder.textContent = (cover && cover.label) || title;
-          wrap.appendChild(placeholder);
+      function setFocusedProject(idx, animate) {
+        if (idx === focusedIdx) return;
+        if (focusedIdx >= 0 && plates[focusedIdx]) {
+          plates[focusedIdx].classList.remove('is-focused');
         }
-        return wrap;
-      }
-
-      function renderProjects(animate) {
-        const items = getFilteredProjects();
-        container.innerHTML = '';
-
-        if (activeView === 'grid') {
-          const grid = document.createElement('div');
-          grid.className = 'projects-grid';
-          items.forEach(function (project) {
-            const card = document.createElement('button');
-            card.type = 'button';
-            card.className = 'project-card';
-            card.addEventListener('click', function () {
-              openProjectModal(project.id);
-            });
-
-            card.appendChild(createCoverElement(project.cover, project.title));
-
-            const body = document.createElement('div');
-            body.className = 'card-body';
-
-            const topRow = document.createElement('div');
-            topRow.className = 'card-top-row';
-
-            const titleEl = document.createElement('span');
-            titleEl.className = 'card-title';
-            titleEl.textContent = project.title;
-
-            const orderEl = document.createElement('span');
-            orderEl.className = 'card-year';
-            orderEl.textContent = '#' + project.order;
-
-            topRow.appendChild(titleEl);
-            topRow.appendChild(orderEl);
-
-            const summaryEl = document.createElement('p');
-            summaryEl.className = 'card-summary';
-            summaryEl.textContent = project.subtitle || project.summary;
-
-            const metaEl = document.createElement('div');
-            metaEl.className = 'card-meta';
-
-            const tagsEl = document.createElement('span');
-            tagsEl.className = 'card-tags';
-            tagsEl.textContent = project.categories.join(' · ');
-
-            const arrow = document.createElement('i');
-            arrow.className = 'ph ph-arrow-up-right card-arrow';
-            arrow.setAttribute('aria-hidden', 'true');
-
-            metaEl.appendChild(tagsEl);
-            metaEl.appendChild(arrow);
-
-            body.appendChild(topRow);
-            body.appendChild(summaryEl);
-            body.appendChild(metaEl);
-
-            card.appendChild(body);
-            grid.appendChild(card);
-          });
-          container.appendChild(grid);
-        } else {
-          const list = document.createElement('div');
-          list.className = 'projects-list';
-          items.forEach(function (project) {
-            const row = document.createElement('button');
-            row.type = 'button';
-            row.className = 'project-row';
-            row.addEventListener('click', function () {
-              openProjectModal(project.id);
-            });
-
-            const titleEl = document.createElement('span');
-            titleEl.className = 'row-title';
-            titleEl.textContent = project.title;
-
-            const catEl = document.createElement('span');
-            catEl.className = 'row-cat';
-            catEl.textContent = project.subtitle || project.categories.join(', ');
-
-            const orderEl = document.createElement('span');
-            orderEl.className = 'row-year';
-            orderEl.textContent = '#' + project.order;
-
-            const arrowWrap = document.createElement('span');
-            arrowWrap.className = 'row-arrow';
-            const arrow = document.createElement('i');
-            arrow.className = 'ph ph-arrow-up-right';
-            arrow.setAttribute('aria-hidden', 'true');
-            arrowWrap.appendChild(arrow);
-
-            row.appendChild(titleEl);
-            row.appendChild(catEl);
-            row.appendChild(orderEl);
-            row.appendChild(arrowWrap);
-            list.appendChild(row);
-          });
-          container.appendChild(list);
+        focusedIdx = idx;
+        if (plates[focusedIdx]) {
+          plates[focusedIdx].classList.add('is-focused');
         }
+
+        const p = PROJECTS[focusedIdx];
+        if (!p) return;
+        activeProjectLink.href = '/graphic-design/' + p.slug;
 
         if (animate && window.gsap) {
-          const targets = container.querySelectorAll('.project-card, .project-row');
-          gsap.fromTo(targets, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.03, ease: 'power3.out' });
+          gsap.killTweensOf([activeTitleEl, activeSubtitleEl]);
+          activeTitleEl.textContent = p.title;
+          activeSubtitleEl.textContent = p.subtitle;
+          gsap.fromTo(activeTitleEl, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: 'power3.out' });
+          gsap.fromTo(activeSubtitleEl, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+        } else {
+          activeTitleEl.textContent = p.title;
+          activeSubtitleEl.textContent = p.subtitle;
         }
-
-        setTimeout(updateScrollProgress, 60);
       }
 
-      viewGridBtn.addEventListener('click', function () {
-        if (activeView === 'grid') return;
-        activeView = 'grid';
-        viewGridBtn.classList.add('is-active');
-        viewGridBtn.setAttribute('aria-pressed', 'true');
-        viewListBtn.classList.remove('is-active');
-        viewListBtn.setAttribute('aria-pressed', 'false');
-        renderProjects(true);
+      function renderFrame() {
+        stageTrack.style.transform = 'translate3d(' + (-currentX).toFixed(2) + 'px, 0, 0)';
+        const ratio = maxX > 0 ? currentX / maxX : 0;
+        scrubberFill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        scrubber.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+
+        const nearest = Math.min(PROJECTS.length - 1, Math.max(0, Math.round(currentX / stepSize)));
+        setFocusedProject(nearest, focusedIdx !== -1);
+      }
+
+      function startLoop() {
+        if (rafId !== null) return;
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function loop() {
+        rafId = null;
+        if (mode !== 'exhibition') return;
+        const diff = targetX - currentX;
+        if (Math.abs(diff) > 0.15) {
+          currentX += diff * 0.12;
+          renderFrame();
+          rafId = requestAnimationFrame(loop);
+        } else {
+          currentX = targetX;
+          renderFrame();
+        }
+      }
+
+      function goToIndex(idx) {
+        const clamped = Math.min(PROJECTS.length - 1, Math.max(0, idx));
+        targetX = clamped * stepSize;
+        startLoop();
+      }
+
+      window.addEventListener('wheel', function (e) {
+        if (mode !== 'exhibition') return;
+        e.preventDefault();
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        targetX = Math.min(maxX, Math.max(0, targetX + delta * 1.15));
+        startLoop();
+      }, { passive: false });
+
+      exhibition.addEventListener('pointerdown', function (e) {
+        if (mode !== 'exhibition') return;
+        isDragging = true;
+        dragMoved = false;
+        dragStartX = e.clientX;
+        dragOriginTarget = targetX;
+        exhibition.classList.add('is-dragging');
       });
 
-      viewListBtn.addEventListener('click', function () {
-        if (activeView === 'list') return;
-        activeView = 'list';
-        viewListBtn.classList.add('is-active');
-        viewListBtn.setAttribute('aria-pressed', 'true');
-        viewGridBtn.classList.remove('is-active');
-        viewGridBtn.setAttribute('aria-pressed', 'false');
-        renderProjects(true);
+      window.addEventListener('pointermove', function (e) {
+        if (isDragging) {
+          const dx = e.clientX - dragStartX;
+          if (Math.abs(dx) > 6) dragMoved = true;
+          targetX = Math.min(maxX, Math.max(0, dragOriginTarget - dx * 1.35));
+          startLoop();
+        }
+        if (isScrubbing) {
+          scrubToClientX(e.clientX);
+        }
       });
 
-      const modal = document.getElementById('project-modal');
-      const modalPanel = document.getElementById('modal-panel');
-      const modalContent = document.getElementById('modal-content');
-      const modalTopTitle = document.getElementById('modal-topbar-title');
-      const modalTopOrder = document.getElementById('modal-topbar-order');
-      const modalCloseBtn = document.getElementById('modal-close');
-      const modalPrevBtn = document.getElementById('modal-prev');
-      const modalNextBtn = document.getElementById('modal-next');
+      window.addEventListener('pointerup', function () {
+        isDragging = false;
+        isScrubbing = false;
+        exhibition.classList.remove('is-dragging');
+      });
 
-      function renderBlock(block) {
-        if (block.type === 'text') {
-          const wrap = document.createElement('div');
-          wrap.className = 'block-text';
-          if (block.heading) {
-            const h3 = document.createElement('h3');
-            h3.textContent = block.heading;
-            wrap.appendChild(h3);
-          }
-          const p = document.createElement('p');
-          p.textContent = block.body || '';
-          wrap.appendChild(p);
-          return wrap;
+      stageTrack.addEventListener('click', function (e) {
+        if (dragMoved) {
+          e.preventDefault();
+          dragMoved = false;
+          return;
         }
-
-        if (block.type === 'image') {
-          const fig = document.createElement('figure');
-          fig.className = 'block-figure';
-          const frame = document.createElement('div');
-          frame.className = 'block-media-frame';
-          if (block.src) {
-            const img = document.createElement('img');
-            img.src = block.src;
-            img.alt = block.alt || '';
-            img.loading = 'lazy';
-            frame.appendChild(img);
-          } else {
-            const placeholder = document.createElement('div');
-            placeholder.className = 'card-media-placeholder';
-            placeholder.style.aspectRatio = '16 / 9';
-            placeholder.textContent = block.label || block.alt || 'Image placeholder';
-            frame.appendChild(placeholder);
-          }
-          fig.appendChild(frame);
-          if (block.caption) {
-            const cap = document.createElement('figcaption');
-            cap.className = 'block-caption';
-            cap.textContent = block.caption;
-            fig.appendChild(cap);
-          }
-          return fig;
+        const plate = e.target.closest('.plate');
+        if (!plate) return;
+        const idx = Number(plate.getAttribute('data-idx'));
+        if (idx !== focusedIdx) {
+          e.preventDefault();
+          goToIndex(idx);
         }
+      });
 
-        if (block.type === 'video') {
-          const fig = document.createElement('figure');
-          fig.className = 'block-figure';
-          if (block.embedUrl) {
-            const wrap = document.createElement('div');
-            wrap.className = 'block-iframe-wrap';
-            const iframe = document.createElement('iframe');
-            iframe.src = block.embedUrl;
-            iframe.allowFullscreen = true;
-            iframe.loading = 'lazy';
-            wrap.appendChild(iframe);
-            fig.appendChild(wrap);
-          } else if (block.src) {
-            const frame = document.createElement('div');
-            frame.className = 'block-media-frame';
-            const video = document.createElement('video');
-            video.src = block.src;
-            video.controls = true;
-            video.playsInline = true;
-            if (block.poster) video.poster = block.poster;
-            frame.appendChild(video);
-            fig.appendChild(frame);
-          }
-          if (block.caption) {
-            const cap = document.createElement('figcaption');
-            cap.className = 'block-caption';
-            cap.textContent = block.caption;
-            fig.appendChild(cap);
-          }
-          return fig;
+      function scrubToClientX(clientX) {
+        const rect = scrubber.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        targetX = ratio * maxX;
+        startLoop();
+      }
+
+      scrubber.addEventListener('pointerdown', function (e) {
+        isScrubbing = true;
+        scrubToClientX(e.clientX);
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (mode !== 'exhibition') return;
+        if (e.key === 'ArrowRight') {
+          goToIndex(focusedIdx + 1);
+        } else if (e.key === 'ArrowLeft') {
+          goToIndex(focusedIdx - 1);
+        } else if (e.key === 'Enter' && document.activeElement === document.body) {
+          window.location.href = '/graphic-design/' + PROJECTS[focusedIdx].slug;
         }
+      });
 
-        if (block.type === 'grid-2' && Array.isArray(block.items)) {
-          const grid = document.createElement('div');
-          grid.className = 'block-grid-2';
-          block.items.forEach(function (item) {
-            grid.appendChild(renderBlock(Object.assign({ type: item.type === 'video' ? 'video' : 'image' }, item)));
+      document.querySelectorAll('.mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const next = btn.getAttribute('data-mode');
+          if (next === mode) return;
+          mode = next;
+          document.querySelectorAll('.mode-btn').forEach(function (b) {
+            const active = b.getAttribute('data-mode') === next;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
           });
-          return grid;
-        }
+          body.classList.toggle('is-exhibition', next === 'exhibition');
+          exhibition.classList.toggle('is-hidden', next !== 'exhibition');
+          archive.classList.toggle('is-hidden', next !== 'archive');
 
-        return document.createElement('div');
-      }
-
-      function openProjectModal(projectId) {
-        const idx = PROJECTS.findIndex(function (p) { return p.id === projectId; });
-        if (idx === -1) return;
-        activeProjectIndex = idx;
-        const project = PROJECTS[idx];
-
-        modalTopTitle.textContent = project.title;
-        modalTopOrder.textContent = '#' + project.order;
-        modalContent.innerHTML = '';
-
-        const header = document.createElement('div');
-        header.className = 'modal-header';
-
-        const titleEl = document.createElement('h2');
-        titleEl.className = 'modal-title';
-        titleEl.id = 'modal-title';
-        titleEl.textContent = project.title;
-
-        const leadEl = document.createElement('p');
-        leadEl.className = 'modal-lead';
-        leadEl.textContent = project.subtitle || project.summary;
-
-        header.appendChild(titleEl);
-        header.appendChild(leadEl);
-
-        if (Array.isArray(project.links) && project.links.length > 0) {
-          const linksWrap = document.createElement('div');
-          linksWrap.className = 'modal-links';
-          project.links.forEach(function (link) {
-            const a = document.createElement('a');
-            a.className = 'modal-ext-link';
-            a.href = link.url;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            const span = document.createElement('span');
-            span.textContent = link.label;
-            const icon = document.createElement('i');
-            icon.className = 'ph ph-arrow-up-right';
-            icon.setAttribute('aria-hidden', 'true');
-            a.appendChild(span);
-            a.appendChild(icon);
-            linksWrap.appendChild(a);
-          });
-          header.appendChild(linksWrap);
-        }
-
-        modalContent.appendChild(header);
-
-        if (Array.isArray(project.specs) && project.specs.length > 0) {
-          const specs = document.createElement('div');
-          specs.className = 'specs-grid';
-          project.specs.forEach(function (spec) {
-            const item = document.createElement('div');
-            item.className = 'spec-item';
-            const label = document.createElement('span');
-            label.className = 'spec-label';
-            label.textContent = spec.label;
-            const val = document.createElement('span');
-            val.className = 'spec-value';
-            val.textContent = spec.value;
-            item.appendChild(label);
-            item.appendChild(val);
-            specs.appendChild(item);
-          });
-          modalContent.appendChild(specs);
-        }
-
-        if (Array.isArray(project.blocks)) {
-          project.blocks.forEach(function (block) {
-            modalContent.appendChild(renderBlock(block));
-          });
-        }
-
-        modal.classList.add('is-open');
-        modal.scrollTop = 0;
-        document.body.classList.add('modal-open');
-        history.replaceState(null, '', '#' + project.id);
-
-        if (window.gsap) {
-          gsap.fromTo(modalPanel, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' });
-        }
-      }
-
-      function closeProjectModal() {
-        modal.classList.remove('is-open');
-        document.body.classList.remove('modal-open');
-        activeProjectIndex = -1;
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-
-      modalCloseBtn.addEventListener('click', closeProjectModal);
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) closeProjectModal();
+          if (next === 'exhibition') {
+            window.scrollTo(0, 0);
+            measureStage();
+          } else if (window.gsap) {
+            gsap.fromTo('.archive-row', { opacity: 0, y: 10 }, {
+              opacity: 1,
+              y: 0,
+              duration: 0.4,
+              stagger: 0.015,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity'
+            });
+          }
+        });
       });
 
-      modalPrevBtn.addEventListener('click', function () {
-        if (activeProjectIndex === -1) return;
-        const prevIdx = (activeProjectIndex - 1 + PROJECTS.length) % PROJECTS.length;
-        openProjectModal(PROJECTS[prevIdx].id);
-      });
-
-      modalNextBtn.addEventListener('click', function () {
-        if (activeProjectIndex === -1) return;
-        const nextIdx = (activeProjectIndex + 1) % PROJECTS.length;
-        openProjectModal(PROJECTS[nextIdx].id);
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (!modal.classList.contains('is-open')) return;
-        if (e.key === 'Escape') closeProjectModal();
-        if (e.key === 'ArrowLeft') modalPrevBtn.click();
-        if (e.key === 'ArrowRight') modalNextBtn.click();
-      });
-
-      renderFilters();
-      renderProjects(false);
-
-      if (window.location.hash) {
-        const hashId = window.location.hash.slice(1);
-        if (PROJECTS.some(function (p) { return p.id === hashId; })) {
-          openProjectModal(hashId);
-        }
-      }
+      window.addEventListener('resize', measureStage);
+      measureStage();
 
       if (window.gsap) {
         gsap.config({ force3D: true });
-        gsap.set(['.header-line', '.footer-line'], { scaleX: 0 });
-        gsap.set(['#header-brand', '#header-right', '#work-intro', '#controls-bar'], { opacity: 0, y: 10 });
-
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out', force3D: true } });
-        tl
-          .to('.header-line', { scaleX: 1, duration: 0.85, ease: 'expo.out' }, 0)
-          .to(['#header-brand', '#header-right'], { opacity: 1, y: 0, duration: 0.65, stagger: 0.06 }, 0.06)
-          .to('#work-intro', { opacity: 1, y: 0, duration: 0.7 }, 0.14)
-          .to('#controls-bar', { opacity: 1, y: 0, duration: 0.6 }, 0.22)
-          .fromTo(container.querySelectorAll('.project-card, .project-row'),
-            { opacity: 0, y: 14 },
-            { opacity: 1, y: 0, duration: 0.55, stagger: 0.025 }, 0.28)
-          .to('.footer-line', { scaleX: 1, duration: 0.8, ease: 'expo.out' }, 0.42);
+        gsap.fromTo('.active-title', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' });
+        gsap.fromTo(['.active-subtitle', '.mode-switcher'], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.1, ease: 'power3.out' });
       }
     })();
   </script>
 </body>
 </html>
-```[cite: 2]
