@@ -1,349 +1,948 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F7F6F2">
-  <title>Ayaan Ahmed</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.png">
+  <title>Photography — Ayaan Ahmed</title>
+  <meta name="description" content="Photography by Ayaan Ahmed — landscapes, cities, architecture, and studies.">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Pixel:ELSH@0..100&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/SplitText.min.js"></script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <style>
-    * {
+    :root,
+    [data-theme="dark"] {
+      --font-display: 'Faculty Glyphic', serif;
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      --bg: rgb(18, 36, 36);
+      --text: #F6F8F8;
+      --body: #DCE6E5;
+      --secondary: #B5C7C5;
+      --muted: #8AA3A1;
+      --border: rgb(36, 67, 67);
+      --surface: rgb(13, 27, 27);
+      --backdrop: rgba(11, 23, 23, 0.94);
+    }
+
+    [data-theme="light"] {
+      --bg: #F3F6F5;
+      --text: rgb(36, 67, 67);
+      --body: rgb(48, 86, 86);
+      --secondary: rgb(72, 112, 112);
+      --muted: rgb(104, 142, 142);
+      --border: #CFDFDF;
+      --surface: #E6EFEF;
+      --backdrop: rgba(243, 246, 245, 0.96);
+    }
+
+    ::selection {
+      background-color: var(--text);
+      color: var(--bg);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      background: #F7F6F2;
-    }
-
-    body {
-      background: #F7F6F2;
-      color: #171717;
-      overflow-x: hidden;
-    }
-
-    .scroll-stage {
-      position: relative;
-      height: 210svh;
-    }
-
-    .hero {
-      position: sticky;
-      top: 0;
-      height: 100svh;
-      width: 100%;
-      display: grid;
-      place-items: center;
-    }
-
-    .composition {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-decoration: none;
-      color: inherit;
-      cursor: crosshair;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .name {
-      display: inline-block;
-      white-space: nowrap;
-      font-family: 'Geist', sans-serif;
-      font-size: clamp(3rem, 8.5vw, 8rem);
-      font-weight: 500;
-      letter-spacing: -0.055em;
-      line-height: 1.2;
-      font-kerning: normal;
-      font-variant-ligatures: none;
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body.menu-open,
+    body.lightbox-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .scroll-hairline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 220;
+      pointer-events: none;
+    }
+
+    .scroll-hairline-fill {
+      width: 100%;
+      height: 100%;
+      background-color: var(--text);
+      transform-origin: 0% 50%;
+      transform: scaleX(0);
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background-color: var(--bg);
+      transition: background-color 0.3s ease;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      color: var(--text);
+      transition: color 0.3s ease;
+    }
+
+    .brand-link svg {
+      height: 22px;
+      width: auto;
+      display: block;
       overflow: visible;
     }
 
-    .char {
-      display: inline-block;
-      vertical-align: baseline;
+    .brand-img {
+      height: 22px;
+      width: auto;
+      display: block;
+      transition: filter 0.3s ease;
+    }
+
+    [data-theme="light"] .brand-img {
+      filter: url(#teal-logo-filter);
+    }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .menu-trigger {
+      font-size: 0.875rem;
+      color: var(--muted);
+      padding: 4px 2px;
+      transition: color 0.2s ease;
+    }
+
+    .menu-trigger:hover,
+    body.menu-open .menu-trigger {
+      color: var(--text);
+    }
+
+    .theme-toggle {
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 1.125rem;
+      line-height: 1;
+      transition: color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      color: var(--text);
+    }
+
+    .theme-toggle:focus-visible,
+    .menu-trigger:focus-visible,
+    .brand-link:focus-visible,
+    .menu-link:focus-visible,
+    .photo-plate:focus-visible,
+    .lb-btn:focus-visible {
+      outline: 1.5px solid var(--text);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 96px 48px 48px;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: background-color 0.3s ease;
+    }
+
+    .menu-overlay.is-open {
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .menu-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 720px;
+    }
+
+    .menu-link {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5.5vw, 4.6rem);
+      font-weight: 400;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--muted);
+      width: fit-content;
+      transition: color 0.22s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform, opacity;
     }
 
-    .subtitle {
-      margin-top: 26px;
-      color: #77746F;
-      font-family: 'Geist Pixel', sans-serif;
-      font-size: 12px;
+    .menu-link:hover,
+    .menu-link.is-active {
+      color: var(--text);
+    }
+
+    .menu-link:hover {
+      transform: translateX(10px);
+    }
+
+    .photo-main {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .photo-opener {
+      min-height: calc(100vh - 80px);
+      min-height: calc(100dvh - 80px);
+      padding-top: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .photo-heading {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 8.8vw, 7.6rem);
       font-weight: 400;
-      letter-spacing: 0.08em;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      overflow: visible;
+      will-change: transform, opacity;
+    }
+
+    .photo-lead {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 44ch;
+      will-change: transform, opacity;
+    }
+
+    .gallery-stream {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 32px;
+      row-gap: clamp(72px, 11vh, 140px);
+      padding: 24px 0 120px;
+      align-items: start;
+    }
+
+    .photo-item {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: zoom-in;
+    }
+
+    .photo-item.span-wide {
+      grid-column: 1 / -1;
+    }
+
+    .photo-item.span-left {
+      grid-column: 1 / span 7;
+    }
+
+    .photo-item.span-right {
+      grid-column: 6 / span 7;
+      margin-top: clamp(24px, 7vh, 84px);
+    }
+
+    .photo-item.span-portrait-left {
+      grid-column: 2 / span 4;
+    }
+
+    .photo-item.span-portrait-right {
+      grid-column: 7 / span 5;
+      margin-top: clamp(36px, 9vh, 110px);
+    }
+
+    .photo-plate {
+      position: relative;
+      width: 100%;
+      background-color: var(--surface);
+      border-radius: 3px;
+      overflow: hidden;
+      will-change: clip-path, transform;
+    }
+
+    .photo-plate.ratio-wide {
+      aspect-ratio: 16 / 9;
+    }
+
+    .photo-plate.ratio-landscape {
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-plate.ratio-portrait {
+      aspect-ratio: 3 / 4;
+    }
+
+    .photo-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: transform;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .photo-item:hover .photo-media {
+      transform: scale(1.03);
+    }
+
+    .photo-caption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      will-change: opacity, transform;
+    }
+
+    .photo-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 1.55vw, 1.45rem);
+      font-weight: 400;
+      line-height: 1.28;
+      color: var(--text);
+      overflow: visible;
+    }
+
+    .photo-meta {
+      font-size: 0.84375rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .photo-footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 0 64px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-note {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .footer-next {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      line-height: 1.25;
+      color: var(--text);
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-next:hover {
+      opacity: 0.72;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background-color: var(--backdrop);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 48px 36px;
       opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    @media (max-width: 600px) {
-      .name {
-        font-size: clamp(2.7rem, 10.5vw, 4.5rem);
-      }
-
-      .subtitle {
-        margin-top: 22px;
-        font-size: 10px;
-      }
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .scroll-stage {
-        height: 100svh;
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .lb-counter {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lb-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lb-btn {
+      font-size: 0.875rem;
+      color: var(--muted);
+      padding: 4px 2px;
+      transition: color 0.2s ease;
+    }
+
+    .lb-btn:hover {
+      color: var(--text);
+    }
+
+    .lb-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0;
+    }
+
+    .lb-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 3px;
+      display: block;
+    }
+
+    .lb-caption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .lb-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.4vw, 2rem);
+      line-height: 1.26;
+      color: var(--text);
+    }
+
+    .lb-meta {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .site-header {
+        padding: 20px 22px;
       }
 
-      .char {
-        opacity: 1 !important;
-        transform: none !important;
+      .brand-link svg,
+      .brand-img {
+        height: 19px;
       }
 
-      .subtitle {
-        opacity: 1;
+      .menu-overlay {
+        padding: 88px 22px 40px;
+      }
+
+      .photo-main {
+        padding: 0 22px;
+      }
+
+      .photo-opener {
+        min-height: auto;
+        padding: 120px 0 64px;
+      }
+
+      .gallery-stream {
+        grid-template-columns: 1fr;
+        row-gap: 52px;
+        padding-bottom: 84px;
+      }
+
+      .photo-item.span-wide,
+      .photo-item.span-left,
+      .photo-item.span-right,
+      .photo-item.span-portrait-left,
+      .photo-item.span-portrait-right {
+        grid-column: 1 / -1;
+        margin-top: 0;
+      }
+
+      .photo-plate.ratio-wide,
+      .photo-plate.ratio-landscape {
+        aspect-ratio: 4 / 3;
+      }
+
+      .photo-caption {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .lightbox {
+        padding: 22px;
       }
     }
   </style>
 </head>
-
 <body>
-  <section class="scroll-stage">
-    <main class="hero">
-      <a
-        class="composition"
-        href="https://www.instagram.com/bluetigerincstudios/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Visit Ayaan Ahmed on Instagram"
+  <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
+    <defs>
+      <filter id="teal-logo-filter" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          0 0 0 0 0.141
+          0 0 0 0 0.263
+          0 0 0 0 0.263
+          0 0 0 1 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="scroll-hairline" aria-hidden="true">
+    <div class="scroll-hairline-fill" id="scroll-hairline-fill"></div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand-link" id="brand-link" href="/" aria-label="Ayaan Ahmed home">
+      <img
+        class="brand-img"
+        src="https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg"
+        alt="Ayaan Ahmed"
       >
-        <h1 class="name" aria-label="Ayaan Ahmed">Ayaan Ahmed</h1>
-        <p class="subtitle">THIS PAGE IS BEING DESIGNED</p>
-      </a>
-    </main>
-  </section>
+    </a>
+
+    <div class="header-actions">
+      <button type="button" class="menu-trigger" id="menu-trigger" aria-expanded="false" aria-controls="menu-overlay">Menu</button>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+        <i class="ph ph-sun" id="theme-icon" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <nav class="menu-nav" aria-label="Primary navigation">
+      <a class="menu-link" href="/">Home</a>
+      <a class="menu-link" href="/graphic-design">Graphic Design</a>
+      <a class="menu-link is-active" href="/photography" aria-current="page">Photography</a>
+      <a class="menu-link" href="/videography">Videography</a>
+    </nav>
+  </div>
+
+  <main class="photo-main">
+    <section class="photo-opener">
+      <h1 class="photo-heading" id="photo-heading">Photography</h1>
+      <p class="photo-lead" id="photo-lead">
+        Landscapes, cities, architecture, and quiet studies—emerging into view as you move down the page.
+      </p>
+    </section>
+
+    <section class="gallery-stream" id="gallery-stream" aria-label="Photography gallery"></section>
+
+    <footer class="photo-footer">
+      <span class="footer-note">Selected frames &middot; Ayaan Ahmed</span>
+      <a class="footer-next" href="/graphic-design">Graphic Design</a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer">
+    <div class="lb-top">
+      <span class="lb-counter" id="lb-counter">01 / 06</span>
+      <div class="lb-controls">
+        <button type="button" class="lb-btn" id="lb-prev" aria-label="Previous photograph">Prev</button>
+        <button type="button" class="lb-btn" id="lb-next" aria-label="Next photograph">Next</button>
+        <button type="button" class="lb-btn" id="lb-close" aria-label="Close viewer">Close</button>
+      </div>
+    </div>
+
+    <div class="lb-stage">
+      <img class="lb-img" id="lb-img" src="" alt="">
+    </div>
+
+    <div class="lb-caption">
+      <span class="lb-title" id="lb-title"></span>
+      <span class="lb-meta" id="lb-meta"></span>
+    </div>
+  </div>
 
   <script>
-    gsap.registerPlugin(ScrollTrigger, SplitText);
+    (function () {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.config({ force3D: true });
 
-    const name = document.querySelector('.name');
-    const subtitle = document.querySelector('.subtitle');
-    const stage = document.querySelector('.scroll-stage');
+      const PHOTOS = [
+        { title: 'Endless Ocean', meta: 'Abu Dhabi', layout: 'span-wide', ratio: 'ratio-wide', image: '' },
+        { title: 'Queen Street Dusk', meta: 'Toronto', layout: 'span-left', ratio: 'ratio-landscape', image: '' },
+        { title: 'Glass & Brass', meta: 'Study', layout: 'span-portrait-right', ratio: 'ratio-portrait', image: '' },
+        { title: 'Coastal Ridge', meta: 'Field Notes', layout: 'span-right', ratio: 'ratio-landscape', image: '' },
+        { title: 'Overhead Transit', meta: 'Tokyo', layout: 'span-portrait-left', ratio: 'ratio-portrait', image: '' },
+        { title: 'Last Light Over the Basin', meta: 'Archive', layout: 'span-wide', ratio: 'ratio-wide', image: '' }
+      ];
 
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
+      const SVG_LOGO_URL = 'https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg';
 
-    const canHover = window.matchMedia(
-      '(hover: hover) and (pointer: fine)'
-    ).matches;
+      const rootHtml = document.documentElement;
+      const body = document.body;
+      const brandLink = document.getElementById('brand-link');
+      const menuTrigger = document.getElementById('menu-trigger');
+      const menuOverlay = document.getElementById('menu-overlay');
+      const menuLinks = Array.from(menuOverlay.querySelectorAll('.menu-link'));
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const streamEl = document.getElementById('gallery-stream');
+      const hairlineFill = document.getElementById('scroll-hairline-fill');
 
-    let chars = [];
-    let motion = [];
-    let renderers = [];
-    let hoverSetters = [];
-
-    let ambientAnimation;
-    let scrollAnimation;
-
-    const ambient = { phase: 0 };
-    const scroll = { progress: 0 };
-
-    function render() {
-      motion.forEach((item, index) => {
-        const total =
-          item.intro +
-          item.ambient +
-          item.scroll +
-          item.hover;
-
-        renderers[index](total);
-      });
-    }
-
-    function renderAmbient() {
-      motion.forEach((item, index) => {
-        item.ambient = Math.sin(
-          ambient.phase - index * 0.65
-        ) * 2;
-      });
-
-      render();
-    }
-
-    function renderScroll() {
-      const progress = scroll.progress;
-      const amplitude = Math.sin(progress * Math.PI) * 6;
-      const phase = progress * Math.PI * 3;
-
-      motion.forEach((item, index) => {
-        const position = index / Math.max(chars.length - 1, 1);
-
-        item.scroll = Math.sin(
-          position * Math.PI * 4 - phase
-        ) * amplitude;
-      });
-
-      render();
-    }
-
-    function renderHover(pointerX) {
-      chars.forEach((char, index) => {
-        const rect = char.getBoundingClientRect();
-        const center = rect.left + rect.width / 2;
-        const distance = center - pointerX;
-
-        const influence = Math.exp(
-          -Math.abs(distance) / 65
-        );
-
-        const wave = Math.cos(distance / 19);
-
-        hoverSetters[index](
-          -wave * influence * 12
-        );
-      });
-    }
-
-    function initialiseHover() {
-      hoverSetters = motion.map(item =>
-        gsap.quickTo(item, 'hover', {
-          duration: 0.35,
-          ease: 'power3.out',
-          onUpdate: render
-        })
-      );
-
-      name.addEventListener('pointerenter', event => {
-        renderHover(event.clientX);
-      });
-
-      name.addEventListener('pointermove', event => {
-        renderHover(event.clientX);
-      });
-
-      name.addEventListener('pointerleave', () => {
-        hoverSetters.forEach(setter => setter(0));
-      });
-    }
-
-    function initialiseAmbient() {
-      ambientAnimation = gsap.to(ambient, {
-        phase: Math.PI * 2,
-        duration: 9,
-        ease: 'none',
-        repeat: -1,
-        onUpdate: renderAmbient
-      });
-    }
-
-    function initialiseScroll() {
-      scrollAnimation = gsap.to(scroll, {
-        progress: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: stage,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.8
-        },
-        onUpdate: renderScroll
-      });
-    }
-
-    async function initialise() {
-      await document.fonts.ready;
-
-      if (reducedMotion) {
-        gsap.set(subtitle, { opacity: 1 });
-        return;
+      function applyTheme(theme) {
+        rootHtml.setAttribute('data-theme', theme);
+        themeIcon.className = theme === 'dark' ? 'ph ph-sun' : 'ph ph-moon';
+        try {
+          localStorage.setItem('ayaan-theme', theme);
+        } catch (err) {}
       }
 
-      const split = SplitText.create(name, {
-        type: 'chars',
-        charsClass: 'char',
-        tag: 'span'
+      const savedTheme = (function () {
+        try {
+          return localStorage.getItem('ayaan-theme');
+        } catch (err) {
+          return null;
+        }
+      })();
+      applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+      themeToggleBtn.addEventListener('click', function () {
+        const next = rootHtml.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        gsap.fromTo(themeIcon, { rotate: -90, scale: 0.72 }, { rotate: 0, scale: 1, duration: 0.38, ease: 'power3.out' });
       });
 
-      chars = split.chars.filter(char =>
-        char.textContent.trim() !== ''
-      );
+      function initSVGLogo() {
+        fetch(SVG_LOGO_URL)
+          .then(function (res) {
+            if (!res.ok) throw new Error('logo fetch failed');
+            return res.text();
+          })
+          .then(function (svgText) {
+            const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+            const svg = doc.querySelector('svg');
+            if (!svg) return;
 
-      motion = chars.map(() => ({
-        intro: 0,
-        ambient: 0,
-        scroll: 0,
-        hover: 0
-      }));
+            svg.removeAttribute('width');
+            svg.removeAttribute('height');
+            svg.setAttribute('aria-hidden', 'true');
+            const shapes = Array.from(svg.querySelectorAll('path, rect, circle, polygon, polyline, ellipse, line'));
+            shapes.forEach(function (el) {
+              el.setAttribute('fill', 'currentColor');
+              el.setAttribute('stroke', 'currentColor');
+              el.setAttribute('stroke-width', '0');
+            });
 
-      renderers = chars.map(char =>
-        gsap.quickSetter(char, 'y', 'px')
-      );
+            brandLink.innerHTML = '';
+            brandLink.appendChild(svg);
 
-      gsap.set(chars, {
-        autoAlpha: 0
+            if (!shapes.length) return;
+            shapes.forEach(function (el) {
+              if (typeof el.getTotalLength === 'function') {
+                const len = el.getTotalLength();
+                gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, strokeWidth: 1.5, fillOpacity: 0 });
+              }
+            });
+
+            gsap.timeline({ delay: 0.08 })
+              .to(shapes, { strokeDashoffset: 0, duration: 0.75, stagger: 0.03, ease: 'power2.inOut' })
+              .to(shapes, { fillOpacity: 1, strokeWidth: 0, duration: 0.35, stagger: 0.02, ease: 'power2.out' }, '-=0.35');
+
+            let hoverTl = null;
+            brandLink.addEventListener('mouseenter', function () {
+              if (hoverTl) hoverTl.kill();
+              hoverTl = gsap.timeline()
+                .to(shapes, { y: -3, opacity: 0.42, duration: 0.22, stagger: 0.02, ease: 'power2.out' })
+                .to(shapes, { y: 0, opacity: 1, duration: 0.36, stagger: 0.02, ease: 'expo.out' }, 0.12);
+            });
+
+            brandLink.addEventListener('click', function (e) {
+              e.preventDefault();
+              const dest = brandLink.getAttribute('href');
+              if (hoverTl) hoverTl.kill();
+              gsap.to(shapes, {
+                y: -6,
+                opacity: 0,
+                duration: 0.26,
+                stagger: 0.015,
+                ease: 'power2.in',
+                onComplete: function () { window.location.href = dest; }
+              });
+            });
+          })
+          .catch(function () {});
+      }
+      initSVGLogo();
+
+      let menuOpen = false;
+      function toggleMenu(forceState) {
+        const next = typeof forceState === 'boolean' ? forceState : !menuOpen;
+        if (next === menuOpen) return;
+        menuOpen = next;
+        body.classList.toggle('menu-open', menuOpen);
+        menuTrigger.textContent = menuOpen ? 'Close' : 'Menu';
+        menuTrigger.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
+        menuOverlay.setAttribute('aria-hidden', menuOpen ? 'false' : 'true');
+
+        gsap.killTweensOf([menuOverlay, menuLinks]);
+        if (menuOpen) {
+          menuOverlay.classList.add('is-open');
+          gsap.to(menuOverlay, { opacity: 1, duration: 0.32, ease: 'power2.out' });
+          gsap.fromTo(menuLinks, { y: 18, opacity: 0 }, {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.055,
+            delay: 0.06,
+            ease: 'expo.out',
+            clearProps: 'transform'
+          });
+        } else {
+          gsap.to(menuLinks, { y: -10, opacity: 0, duration: 0.2, stagger: 0.02, ease: 'power2.in' });
+          gsap.to(menuOverlay, {
+            opacity: 0,
+            duration: 0.26,
+            delay: 0.06,
+            ease: 'power2.inOut',
+            onComplete: function () { menuOverlay.classList.remove('is-open'); }
+          });
+        }
+      }
+      menuTrigger.addEventListener('click', function () { toggleMenu(); });
+
+      function buildPlateDataURI(index, ratioClass) {
+        const w = ratioClass === 'ratio-portrait' ? 900 : 1400;
+        const h = ratioClass === 'ratio-portrait' ? 1200 : ratioClass === 'ratio-wide' ? 788 : 1050;
+        const shadeA = index % 2 === 0 ? '142c2c' : '102424';
+        const shadeB = index % 3 === 0 ? '254949' : '1c3a3a';
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0%" stop-color="#' + shadeA + '"/>' +
+              '<stop offset="100%" stop-color="#' + shadeB + '"/>' +
+            '</linearGradient></defs>' +
+            '<rect width="' + w + '" height="' + h + '" fill="url(#g)"/>' +
+            '<line x1="0" y1="' + Math.round(h * 0.62) + '" x2="' + w + '" y2="' + Math.round(h * 0.58) + '" stroke="#8AA3A1" stroke-opacity="0.22" stroke-width="1.5"/>' +
+            '<circle cx="' + Math.round(w * 0.68) + '" cy="' + Math.round(h * 0.34) + '" r="' + Math.round(Math.min(w, h) * 0.09) + '" fill="none" stroke="#DCE6E5" stroke-opacity="0.25" stroke-width="1.5"/>' +
+          '</svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      const resolvedPhotos = PHOTOS.map(function (item, idx) {
+        return {
+          title: item.title,
+          meta: item.meta,
+          layout: item.layout,
+          ratio: item.ratio,
+          src: item.image || buildPlateDataURI(idx, item.ratio)
+        };
       });
 
-      gsap.set(subtitle, {
-        autoAlpha: 0,
-        y: 7
+      streamEl.innerHTML = resolvedPhotos.map(function (item, idx) {
+        return (
+          '<article class="photo-item ' + item.layout + '" data-idx="' + idx + '" tabindex="0" role="button" aria-label="Open ' + item.title + '">' +
+            '<div class="photo-plate ' + item.ratio + '">' +
+              '<img class="photo-media" src="' + item.src + '" alt="' + item.title + '" loading="' + (idx < 2 ? 'eager' : 'lazy') + '" decoding="async">' +
+            '</div>' +
+            '<div class="photo-caption">' +
+              '<h2 class="photo-title">' + item.title + '</h2>' +
+              '<span class="photo-meta">' + item.meta + '</span>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      gsap.fromTo(['#photo-heading', '#photo-lead'], { y: 18, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
+        duration: 0.95,
+        stagger: 0.1,
+        ease: 'expo.out'
       });
 
-      const entrance = gsap.timeline({
-        onComplete: () => {
-          initialiseAmbient();
+      gsap.to(hairlineFill, {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true
         }
       });
 
-      entrance.to(chars, {
-        autoAlpha: 1,
-        duration: 0.5,
-        stagger: {
-          each: 0.045,
-          from: 'center'
-        },
-        ease: 'power2.out'
-      }, 0);
+      streamEl.querySelectorAll('.photo-item').forEach(function (item) {
+        const plate = item.querySelector('.photo-plate');
+        const img = item.querySelector('.photo-media');
+        const caption = item.querySelector('.photo-caption');
 
-      entrance.fromTo(
-        motion,
-        {
-          intro: index => index % 2 === 0 ? 18 : -18
-        },
-        {
-          intro: 0,
-          duration: 1.15,
-          stagger: {
-            each: 0.045,
-            from: 'center'
-          },
-          ease: 'power4.out',
-          onUpdate: render
-        },
-        0
-      );
+        gsap.fromTo(plate, { clipPath: 'inset(14% 0% 0% 0%)', y: 28 }, {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          y: 0,
+          duration: 1.05,
+          ease: 'expo.out',
+          clearProps: 'clipPath',
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 86%',
+            once: true
+          }
+        });
 
-      entrance.to(subtitle, {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'power3.out'
-      }, 0.7);
+        gsap.fromTo(img, { scale: 1.09 }, {
+          scale: 1,
+          duration: 1.25,
+          ease: 'expo.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 86%',
+            once: true
+          }
+        });
 
-      initialiseScroll();
+        gsap.fromTo(caption, { opacity: 0, y: 10 }, {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          delay: 0.14,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 86%',
+            once: true
+          }
+        });
+      });
 
-      if (canHover) {
-        initialiseHover();
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCounter = document.getElementById('lb-counter');
+      const lbTitle = document.getElementById('lb-title');
+      const lbMeta = document.getElementById('lb-meta');
+      let currentLbIdx = 0;
+
+      function renderLightbox(idx) {
+        currentLbIdx = (idx + resolvedPhotos.length) % resolvedPhotos.length;
+        const item = resolvedPhotos[currentLbIdx];
+        lbCounter.textContent = String(currentLbIdx + 1).padStart(2, '0') + ' / ' + String(resolvedPhotos.length).padStart(2, '0');
+        lbTitle.textContent = item.title;
+        lbMeta.textContent = item.meta;
+        gsap.fromTo(lbImg, { opacity: 0.35, scale: 0.985 }, {
+          opacity: 1,
+          scale: 1,
+          duration: 0.35,
+          ease: 'power3.out',
+          onStart: function () {
+            lbImg.src = item.src;
+            lbImg.alt = item.title;
+          }
+        });
       }
-    }
 
-    initialise();
+      function openLightbox(idx) {
+        renderLightbox(idx);
+        body.classList.add('lightbox-open');
+        lightbox.classList.add('is-open');
+        gsap.fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: 'power2.out' });
+      }
+
+      function closeLightbox() {
+        gsap.to(lightbox, {
+          opacity: 0,
+          duration: 0.22,
+          ease: 'power2.in',
+          onComplete: function () {
+            lightbox.classList.remove('is-open');
+            body.classList.remove('lightbox-open');
+          }
+        });
+      }
+
+      streamEl.querySelectorAll('.photo-item').forEach(function (item) {
+        const idx = Number(item.getAttribute('data-idx'));
+        item.addEventListener('click', function () { openLightbox(idx); });
+        item.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(idx);
+          }
+        });
+      });
+
+      document.getElementById('lb-prev').addEventListener('click', function () { renderLightbox(currentLbIdx - 1); });
+      document.getElementById('lb-next').addEventListener('click', function () { renderLightbox(currentLbIdx + 1); });
+      document.getElementById('lb-close').addEventListener('click', closeLightbox);
+
+      window.addEventListener('keydown', function (e) {
+        if (menuOpen && e.key === 'Escape') {
+          toggleMenu(false);
+          return;
+        }
+        if (lightbox.classList.contains('is-open')) {
+          if (e.key === 'Escape') closeLightbox();
+          else if (e.key === 'ArrowRight') renderLightbox(currentLbIdx + 1);
+          else if (e.key === 'ArrowLeft') renderLightbox(currentLbIdx - 1);
+        }
+      });
+    })();
   </script>
 </body>
 </html>
