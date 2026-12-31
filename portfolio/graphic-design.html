@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Graphic Design / Ayaan Ahmed</title>
-  <meta name="description" content="Selected graphic design, brand identity, typography, editorial, and web work by Ayaan Ahmed.">
+  <meta name="robots" content="noimageindex">
+  <title>Photography / Ayaan Ahmed</title>
+  <meta name="description" content="Photography archive by Ayaan Ahmed — landscapes, cities, architecture, and studies.">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link rel="preconnect" href="https://picsum.photos" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Geist:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
   <style>
     :root {
       --font-display: 'Faculty Glyphic', serif;
@@ -23,6 +27,7 @@
       --muted: #8AA3A1;
       --border: rgb(36, 67, 67);
       --surface: rgb(13, 27, 27);
+      --backdrop: rgba(8, 18, 18, 0.92);
       --header-h: 72px;
     }
 
@@ -55,12 +60,13 @@
       font-size: 1rem;
       line-height: 1.5;
       letter-spacing: -0.01em;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
     }
 
-    body.menu-open {
+    body.menu-open,
+    body.modal-open {
       overflow: hidden;
     }
 
@@ -75,6 +81,13 @@
       background: transparent;
       border: 0;
       cursor: pointer;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .site-header {
@@ -152,12 +165,10 @@
     .menu-trigger:focus-visible,
     .menu-link:focus-visible,
     .scroll-cue:focus-visible,
-    .fan-plate:focus-visible,
-    .fan-nav-arrow:focus-visible,
-    .active-project:focus-visible,
-    .mobile-title-link:focus-visible,
+    .grid-cell:focus-visible,
+    .modal-close:focus-visible,
     .social-link:focus-visible,
-    .scrubber-hit:focus-visible {
+    .back-top-float:focus-visible {
       outline: 1.5px solid var(--text);
       outline-offset: 4px;
       border-radius: 2px;
@@ -210,35 +221,32 @@
       transform: translateX(8px);
     }
 
-    .gallery-shell {
+    .bento-wrap {
+      position: relative;
       width: 100%;
       height: 100vh;
       height: 100dvh;
       padding-top: var(--header-h);
-      display: grid;
-      grid-template-rows: 1fr auto auto;
       overflow: hidden;
+      background-color: var(--bg);
     }
 
-    .fan-viewport {
+    .bento-clip {
       position: relative;
       width: 100%;
-      min-height: 0;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1400px;
-      perspective-origin: 50% 50%;
       overflow: hidden;
-      cursor: default;
-      user-select: none;
-      -webkit-user-select: none;
+      clip-path: inset(0px 0px 0px 0px round 0px);
+      will-change: clip-path;
     }
 
     .stage-scrim {
       position: absolute;
       inset: 0;
-      z-index: 140;
+      z-index: 10;
       background-color: var(--bg);
       opacity: 0.78;
       pointer-events: none;
@@ -248,7 +256,7 @@
     .hero-title-layer {
       position: absolute;
       inset: 0;
-      z-index: 150;
+      z-index: 15;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -277,11 +285,6 @@
       will-change: transform, opacity;
     }
 
-    .hero-heading .char-space {
-      display: inline-block;
-      width: 0.26em;
-    }
-
     .scroll-cue {
       margin-top: 28px;
       padding: 6px;
@@ -298,244 +301,280 @@
       color: var(--text);
     }
 
-    .fan-stage {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-    }
-
-    .fan-plate {
+    .bento-gallery {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: clamp(340px, 44vw, 620px);
-      aspect-ratio: 4 / 3;
-      max-height: 54vh;
-      margin-left: calc(clamp(340px, 44vw, 620px) / -2);
-      border-radius: 10px;
-      background-color: var(--surface);
-      overflow: hidden;
-      border: 1px solid rgba(246, 248, 248, 0.1);
+      width: 300%;
+      height: 300%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      gap: 24px;
       transform-origin: center center;
-      cursor: pointer;
-      visibility: hidden;
-      pointer-events: none;
-      transition: border-color 0.22s ease, box-shadow 0.28s ease;
+      transform: scale(0.3334);
+      will-change: transform;
     }
 
-    .fan-plate.is-focused {
-      border-color: rgba(246, 248, 248, 0.28);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+    .bento-item {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--surface);
+      border-radius: 24px;
     }
 
-    .fan-plate.is-focused:hover {
-      border-color: rgba(246, 248, 248, 0.65);
-      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.44);
-    }
-
-    .fan-img {
+    .bento-item img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      pointer-events: none;
-      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .fan-plate.is-focused:hover .fan-img {
+    .bento-item:nth-child(1) { grid-area: 1 / 1 / 3 / 2; }
+    .bento-item:nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
+    .bento-item:nth-child(3) { grid-area: 3 / 2 / 5 / 3; }
+    .bento-item:nth-child(4) { grid-area: 1 / 3 / 4 / 4; }
+    .bento-item:nth-child(5) { grid-area: 3 / 1 / 5 / 2; }
+    .bento-item:nth-child(6) { grid-area: 4 / 3 / 7 / 4; }
+    .bento-item:nth-child(7) { grid-area: 5 / 1 / 7 / 2; }
+    .bento-item:nth-child(8) { grid-area: 5 / 2 / 7 / 3; }
+
+    .hero-caption-bar {
+      position: absolute;
+      left: 44px;
+      right: 44px;
+      bottom: 8vh;
+      z-index: 12;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 28px 20px 14px;
+      background: linear-gradient(to top, rgba(8, 18, 18, 0.78), transparent);
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(8px);
+      color: #F6F8F8;
+      will-change: transform, opacity;
+    }
+
+    .hero-caption-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+      line-height: 1.24;
+      pointer-events: auto;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .hero-caption-meta {
+      font-size: 0.84375rem;
+      color: rgba(246, 248, 248, 0.82);
+    }
+
+    .archive-section {
+      width: 100%;
+      margin-top: calc(-8vh + 10px);
+      padding: 0 44px;
+      position: relative;
+      z-index: 30;
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-cell {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background-color: var(--surface);
+      border-radius: 10px;
+      contain: layout style;
+    }
+
+    .grid-cell.span-6 { grid-column: span 6; }
+    .grid-cell.span-3 { grid-column: span 3; }
+    .grid-cell.span-2 { grid-column: span 2; }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      background-color: var(--surface);
+    }
+
+    .flip-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .img-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: transparent;
+    }
+
+    .grid-cell:hover .flip-card img {
       transform: scale(1.035);
     }
 
-    .plate-open-hint {
+    .flip-card-meta {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 4;
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      background-color: rgba(18, 36, 36, 0.72);
-      border: 1px solid rgba(246, 248, 248, 0.16);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      line-height: 1;
-      opacity: 0;
-      transform: translate(-2px, 2px);
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .fan-stage.is-interactive .fan-plate.is-focused .plate-open-hint {
-      opacity: 0.68;
-      transform: translate(0, 0);
-    }
-
-    .fan-stage.is-interactive .fan-plate.is-focused:hover .plate-open-hint,
-    .fan-stage.is-interactive .fan-plate.is-focused:focus-visible .plate-open-hint {
-      opacity: 1;
-      transform: translate(1px, -1px);
-      background-color: rgba(18, 36, 36, 0.92);
-      border-color: rgba(246, 248, 248, 0.45);
-    }
-
-    .fan-nav-arrow {
-      position: absolute;
-      top: 50%;
-      z-index: 160;
-      width: 44px;
-      height: 44px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background-color: rgba(18, 36, 36, 0.78);
-      color: var(--secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transform: translateY(-50%);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease, color 0.2s ease, border-color 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .fan-nav-arrow.is-prev {
-      left: 28px;
-    }
-
-    .fan-nav-arrow.is-next {
-      right: 28px;
-    }
-
-    .fan-nav-arrow.is-visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .fan-nav-arrow:hover {
-      color: var(--text);
-      border-color: var(--secondary);
-    }
-
-    .fan-nav-arrow.is-prev:hover {
-      transform: translate(-2px, -50%);
-    }
-
-    .fan-nav-arrow.is-next:hover {
-      transform: translate(2px, -50%);
-    }
-
-    .mobile-title-wrap {
-      display: none;
-    }
-
-    .stage-bottom {
-      padding: 6px 44px 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: 24px 16px 13px;
+      background: linear-gradient(to top, rgba(8, 18, 18, 0.84), transparent);
+      color: #F6F8F8;
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      will-change: opacity, transform;
-    }
-
-    .stage-bottom.is-revealed {
-      pointer-events: auto;
-    }
-
-    .bottom-row {
-      display: flex;
-      align-items: flex-end;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 28px;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
     }
 
-    .active-project {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      max-width: min(740px, 74vw);
-      cursor: pointer;
-      transition: opacity 0.2s ease;
+    .grid-cell:hover .flip-card-meta,
+    .grid-cell:focus-visible .flip-card-meta {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .active-project:hover {
-      opacity: 0.8;
-    }
-
-    .active-title {
+    .flip-card-title {
       font-family: var(--font-display);
-      font-size: clamp(1.55rem, 2.7vw, 2.55rem);
-      font-weight: 400;
+      font-size: 1.05rem;
       line-height: 1.24;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      overflow: visible;
+      color: #F6F8F8;
     }
 
-    .title-word {
-      display: inline-block;
-      margin-right: 0.26em;
-      will-change: transform, opacity;
-    }
-
-    .title-word:last-child {
-      margin-right: 0;
-    }
-
-    .active-subtitle {
-      font-size: 0.84375rem;
-      color: var(--muted);
-      will-change: transform, opacity;
-    }
-
-    .stage-counter {
-      font-size: 0.8125rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--muted);
-      padding-bottom: 4px;
+    .flip-card-loc {
+      font-size: 0.78125rem;
+      color: rgba(246, 248, 248, 0.72);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .stage-counter strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .scrubber-hit {
-      width: 100%;
-      height: 18px;
+    .flip-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
       display: flex;
       align-items: center;
-      cursor: pointer;
+      justify-content: center;
+      padding: 48px;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    .scrubber-rail {
-      position: relative;
-      width: 100%;
-      height: 1px;
-      background-color: var(--border);
-      transition: height 0.2s ease;
+    .flip-modal.is-active {
+      visibility: visible;
+      pointer-events: auto;
     }
 
-    .scrubber-hit:hover .scrubber-rail {
-      height: 2px;
-    }
-
-    .scrubber-fill {
+    .flip-overlay {
       position: absolute;
       inset: 0;
-      background-color: var(--text);
-      transform-origin: left center;
-      transform: scaleX(0);
+      background-color: var(--backdrop);
+      opacity: 0;
     }
 
-    .stage-footer {
-      padding: 12px 44px 20px;
+    .flip-target {
+      position: relative;
+      z-index: 2;
+      width: min(1160px, 90vw);
+      aspect-ratio: 16 / 9;
+      max-height: 82vh;
+    }
+
+    .flip-target .flip-card {
+      cursor: zoom-out;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .flip-target .flip-card img {
+      transform: none !important;
+    }
+
+    .flip-target .flip-card-meta {
+      opacity: 1;
+      transform: none;
+      padding: 32px 22px 16px;
+    }
+
+    .flip-target .flip-card-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+    }
+
+    .flip-target .flip-card-loc {
+      font-size: 0.875rem;
+    }
+
+    .modal-close {
+      position: fixed;
+      top: 24px;
+      right: 44px;
+      z-index: 1010;
+      font-size: 0.875rem;
+      color: #F6F8F8;
+      opacity: 0;
+      padding: 6px 2px;
+    }
+
+    .modal-close:hover {
+      opacity: 1 !important;
+    }
+
+    .back-top-float {
+      position: fixed;
+      right: 32px;
+      bottom: 28px;
+      z-index: 160;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: rgba(13, 27, 27, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+    }
+
+    .back-top-float.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-top-float:hover {
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+    }
+
+    .site-footer {
+      margin-top: 64px;
+      padding: 20px 0 24px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -569,6 +608,13 @@
       display: block;
     }
 
+    @media (hover: none) {
+      .flip-card-meta {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
     @media (max-width: 768px) {
       :root {
         --header-h: 60px;
@@ -591,15 +637,6 @@
         display: inline-flex;
       }
 
-      .gallery-shell {
-        grid-template-rows: 1fr;
-      }
-
-      .fan-viewport {
-        perspective: 1100px;
-        touch-action: none;
-      }
-
       .hero-heading {
         font-size: clamp(2.55rem, 12vw, 3.8rem);
       }
@@ -608,60 +645,61 @@
         margin-top: 22px;
       }
 
-      .fan-plate {
-        top: 44%;
-        width: min(86vw, 420px);
-        max-height: 44vh;
-        margin-left: calc(min(86vw, 420px) / -2);
-        border-radius: 10px;
-        box-shadow: none;
+      .bento-gallery {
+        gap: 16px;
       }
 
-      .fan-plate.is-focused {
-        box-shadow: none;
+      .bento-item {
+        border-radius: 18px;
       }
 
-      .plate-open-hint,
-      .fan-nav-arrow,
-      .stage-bottom,
-      .stage-footer {
-        display: none;
+      .hero-caption-bar {
+        left: 18px;
+        right: 18px;
+        bottom: 6vh;
+        padding: 20px 14px 11px;
       }
 
-      .mobile-title-wrap {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 155;
-        display: flex;
-        justify-content: center;
-        text-align: center;
-        padding: 64px 24px max(34px, env(safe-area-inset-bottom, 24px));
-        background: linear-gradient(to top, rgb(18, 36, 36) 0%, rgba(18, 36, 36, 0.88) 46%, rgba(18, 36, 36, 0.45) 74%, transparent 100%);
-        opacity: 0;
-        transform: translateY(10px);
-        pointer-events: none;
-        will-change: opacity, transform;
+      .archive-section {
+        margin-top: calc(-6vh + 10px);
+        padding: 0 18px;
       }
 
-      .mobile-title-wrap.is-revealed {
-        pointer-events: none;
+      .flip-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
       }
 
-      .mobile-title-wrap.is-revealed .mobile-title-link {
-        pointer-events: auto;
+      .grid-cell.span-6,
+      .grid-cell.span-3,
+      .grid-cell.span-2 {
+        grid-column: span 1;
       }
 
-      .mobile-title-link {
-        font-family: var(--font-display);
-        font-size: clamp(1.45rem, 6vw, 1.95rem);
-        font-weight: 400;
-        line-height: 1.24;
-        letter-spacing: -0.02em;
-        color: var(--text);
-        max-width: 24ch;
-        padding: 6px 10px;
+      .flip-modal {
+        padding: 16px;
+      }
+
+      .flip-target {
+        width: 100%;
+      }
+
+      .modal-close {
+        top: 18px;
+        right: 18px;
+      }
+
+      .back-top-float {
+        right: 18px;
+        bottom: 18px;
+        width: 38px;
+        height: 38px;
+      }
+
+      .site-footer {
+        margin-top: 44px;
+        padding: 18px 0 22px;
+        gap: 12px;
       }
     }
   </style>
@@ -678,8 +716,8 @@
     </a>
 
     <nav class="desktop-nav" aria-label="Portfolio sections">
-      <a class="nav-link is-active" href="/portfolio/graphic-design" aria-current="page">Graphic Design</a>
-      <a class="nav-link" href="/portfolio/photography">Photography</a>
+      <a class="nav-link" href="/portfolio/graphic-design">Graphic Design</a>
+      <a class="nav-link is-active" href="/portfolio/photography" aria-current="page">Photography</a>
       <a class="nav-link" href="/portfolio/videography">Videography</a>
     </nav>
 
@@ -691,20 +729,20 @@
   <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
     <nav class="menu-nav" aria-label="Mobile navigation">
       <a class="menu-link" href="/">Home</a>
-      <a class="menu-link is-active" href="/portfolio/graphic-design" aria-current="page">Graphic Design</a>
-      <a class="menu-link" href="/portfolio/photography">Photography</a>
+      <a class="menu-link" href="/portfolio/graphic-design">Graphic Design</a>
+      <a class="menu-link is-active" href="/portfolio/photography" aria-current="page">Photography</a>
       <a class="menu-link" href="/portfolio/videography">Videography</a>
     </nav>
   </div>
 
   <main>
-    <div class="gallery-shell">
-      <div class="fan-viewport" id="fan-viewport">
+    <div class="bento-wrap" id="bento-wrap">
+      <div class="bento-clip" id="bento-clip">
         <div class="stage-scrim" id="stage-scrim" aria-hidden="true"></div>
 
         <div class="hero-title-layer" id="hero-title-layer">
-          <h1 class="hero-heading" id="hero-heading">Graphic Design</h1>
-          <button type="button" class="scroll-cue" id="scroll-cue" aria-label="Enter gallery">
+          <h1 class="hero-heading" id="hero-heading">Photography</h1>
+          <button type="button" class="scroll-cue" id="scroll-cue" aria-label="Scroll into photography gallery">
             <svg width="22" height="34" viewBox="0 0 22 34" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3.5" y="1.5" width="15" height="23" rx="7.5"></rect>
               <line id="scroll-wheel-dot" x1="11" y1="7" x2="11" y2="11.5"></line>
@@ -713,45 +751,19 @@
           </button>
         </div>
 
-        <button type="button" class="fan-nav-arrow is-prev" id="nav-prev" aria-label="Previous project">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="11.5 3.5 6 9 11.5 14.5"></polyline>
-          </svg>
-        </button>
-
-        <div class="fan-stage" id="fan-stage"></div>
-
-        <button type="button" class="fan-nav-arrow is-next" id="nav-next" aria-label="Next project">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6.5 3.5 12 9 6.5 14.5"></polyline>
-          </svg>
-        </button>
-
-        <div class="mobile-title-wrap" id="mobile-title-wrap">
-          <a class="mobile-title-link" id="mobile-title-link" href="/portfolio/projects/ayaan-ahmed">Ayaan Ahmed</a>
-        </div>
+        <div class="bento-gallery" id="bento-gallery"></div>
       </div>
 
-      <div class="stage-bottom" id="stage-bottom">
-        <div class="bottom-row">
-          <a class="active-project" id="active-project" href="/portfolio/projects/ayaan-ahmed">
-            <h2 class="active-title" id="active-title">Ayaan Ahmed</h2>
-            <p class="active-subtitle" id="active-subtitle">Brand Identity</p>
-          </a>
-
-          <span class="stage-counter" aria-live="polite">
-            <strong id="counter-current">01</strong> / <span id="counter-total">25</span>
-          </span>
-        </div>
-
-        <div class="scrubber-hit" id="scrubber-hit" role="slider" aria-label="Scroll through projects" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-          <div class="scrubber-rail">
-            <div class="scrubber-fill" id="scrubber-fill"></div>
-          </div>
-        </div>
+      <div class="hero-caption-bar" id="hero-caption-bar">
+        <span class="hero-caption-title">Endless Ocean</span>
+        <span class="hero-caption-meta">Abu Dhabi</span>
       </div>
+    </div>
 
-      <footer class="stage-footer">
+    <section class="archive-section" aria-label="Photography gallery">
+      <div class="flip-grid" id="flip-grid"></div>
+
+      <footer class="site-footer">
         <div>&copy; <span id="year-val"></span> Ayaan Ahmed</div>
         <div class="footer-right">
           <a class="social-link" href="https://www.linkedin.com/in/ayaanahmedstudios/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
@@ -766,57 +778,62 @@
           </a>
         </div>
       </footer>
-    </div>
+    </section>
   </main>
+
+  <button type="button" class="back-top-float" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="8" y1="13" x2="8" y2="3"></line>
+      <polyline points="3.5 7.5 8 3 12.5 7.5"></polyline>
+    </svg>
+  </button>
+
+  <div class="flip-modal" id="flip-modal" role="dialog" aria-modal="true" aria-label="Photograph view">
+    <div class="flip-overlay" id="flip-overlay"></div>
+    <button type="button" class="modal-close" id="modal-close">Close</button>
+    <div class="flip-target" id="flip-target"></div>
+  </div>
 
   <script>
     window.addEventListener('DOMContentLoaded', function () {
+      gsap.registerPlugin(ScrollTrigger, Flip);
       gsap.config({ force3D: true });
+      ScrollTrigger.config({ ignoreMobileResize: true });
 
       document.getElementById('year-val').textContent = String(new Date().getFullYear());
 
-      function optimizeThumb(url) {
-        return url.replace('/upload/', '/upload/f_auto,q_auto,w_1200/');
-      }
-
-      const PROJECTS = [
-        { title: "Ayaan Ahmed", slug: "ayaan-ahmed", subtitle: "Brand Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705888/ayaan-ahmed_n7d7ln.webp" },
-        { title: "Blue Tiger Inc Studios", slug: "blue-tiger-inc-studios", subtitle: "Brand Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705889/blue-tiger-inc-studios-1_x0alfv.webp" },
-        { title: "Ayaan Was Here", slug: "ayaan-was-here", subtitle: "Brand Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705889/ayaan-was-here_sirloz.webp" },
-        { title: "Finite Grids", slug: "finite-grids", subtitle: "Web Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705893/finite-grids-1_kfjdxf.webp" },
-        { title: "It's a Small World", slug: "small-world", subtitle: "Web Design + Data Visualization", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705900/small-world_zye7zi.webp" },
-        { title: "Film By Adnan", slug: "film-by-adnan", subtitle: "Rebrand", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705892/film-by-adnan_lkgomb.webp" },
-        { title: "Bhopali Bold", slug: "bhopali-bold", subtitle: "Typeface Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705889/bhopali_fsptvz.webp" },
-        { title: "Typography Along Yonge", slug: "typography-along-yonge", subtitle: "Typography + Book", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705900/type-along-yonge_wlha9g.webp" },
-        { title: "Japan by Ayaan", slug: "japan-by-ayaan", subtitle: "Web Design - HTML/CSS", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705896/japan-by-ayaan_apaw2v.webp" },
-        { title: "Footnotes for the Toronto Sky", slug: "footnotes-for-the-toronto-sky", subtitle: "Video + Animation", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705896/foonotes-for-the-toronto-sky_bp6qhi.webp" },
-        { title: "Rhymes with Video", slug: "rhymes-with-video", subtitle: "Augmented Reality Poster", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705898/rhymes-with-video_sxpebu.webp" },
-        { title: "Confounding Tools", slug: "confounding-tools", subtitle: "Poster Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705891/confounding-tools_sqqdj1.webp" },
-        { title: "Flying Colors", slug: "flying-colors", subtitle: "Poster Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705895/flying-colors_mg1qtl.webp" },
-        { title: "ID of the Future", slug: "id-of-the-future", subtitle: "Speculative Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705901/id-card-of-the-future_wxkuvf.webp" },
-        { title: "Designed for Good", slug: "designed-for-good", subtitle: "Print Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705892/designed-for-good_ohjdqo.webp" },
-        { title: "Book of Designer Quotes", slug: "book-of-designer-quotes", subtitle: "Book Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705891/book-of-designer-quotes_ynw65e.webp" },
-        { title: "Jrew's Creations", slug: "jrews-creations", subtitle: "Brand Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1798705898/jrews-creations_aqlzux.webp" },
-        { title: "Kinetic Typography", slug: "kinetic-typography", subtitle: "Text Animation", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403666/Ayaan_Ahmed_Graphic_Design_Portfolio_23_stcjv9.webp" },
-        { title: "Magazines & Posters", slug: "magazines-and-posters", subtitle: "Print Layout Designs", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403666/Ayaan_Ahmed_Graphic_Design_Portfolio_24_q6xrjo.webp" },
-        { title: "The Backyard Boys", slug: "the-backyard-boys", subtitle: "Series Logo & Posters", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403670/Ayaan_Ahmed_Graphic_Design_Portfolio_33_ojtibt.webp" },
-        { title: "Mesh Bag System", slug: "mesh-bag-system", subtitle: "Bag Brand", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403666/Ayaan_Ahmed_Graphic_Design_Portfolio_25_m3icfs.webp" },
-        { title: "Motion Studies", slug: "motion-studies", subtitle: "Narrative + Animation", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_26_knvm9l.webp" },
-        { title: "Paper Superstructures", slug: "paper-superstructures", subtitle: "Physical Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403667/Ayaan_Ahmed_Graphic_Design_Portfolio_28_tejjkh.webp" },
-        { title: "Clients on behalf of Film by Adnan", slug: "ambassadors-secret-sauce", subtitle: "Series Logos", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_1_y9hoke.webp" },
-        { title: "High School Work", slug: "high-school-work", subtitle: "Early Work & Event Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403664/Ayaan_Ahmed_Graphic_Design_Portfolio_18_l9mweq.webp" }
+      const BENTO_SEEDS = [
+        'ayaan-bento-01',
+        'ayaan-bento-02',
+        'ayaan-bento-03',
+        'ayaan-bento-04',
+        'ayaan-bento-05',
+        'ayaan-bento-06',
+        'ayaan-bento-07',
+        'ayaan-bento-08'
       ];
 
-      const N = PROJECTS.length;
-      const SVG_LOGO_URL = 'https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg';
+      const PHOTOS = [
+        { title: 'Queen Street Dusk', meta: 'Toronto', span: 'span-3', seed: 'ayaan-photo-02' },
+        { title: 'Glass & Brass', meta: 'Study', span: 'span-3', seed: 'ayaan-photo-03' },
+        { title: 'Coastal Ridge', meta: 'Field Notes', span: 'span-2', seed: 'ayaan-photo-04' },
+        { title: 'Overhead Transit', meta: 'Tokyo', span: 'span-2', seed: 'ayaan-photo-05' },
+        { title: 'Basin Light', meta: 'Archive', span: 'span-2', seed: 'ayaan-photo-06' },
+        { title: 'McCaul Facade', meta: 'Toronto', span: 'span-6', seed: 'ayaan-photo-07' },
+        { title: 'Salt Horizon', meta: 'Gulf', span: 'span-3', seed: 'ayaan-photo-08' },
+        { title: 'Signal Tower', meta: 'Shinjuku', span: 'span-3', seed: 'ayaan-photo-09' },
+        { title: 'Paper & Shadow', meta: 'Studio', span: 'span-2', seed: 'ayaan-photo-10' },
+        { title: 'Dune Crest', meta: 'Liwa', span: 'span-2', seed: 'ayaan-photo-11' },
+        { title: 'Pier Reflection', meta: 'Harbourfront', span: 'span-2', seed: 'ayaan-photo-12' },
+        { title: 'Yonge Corridors', meta: 'Toronto', span: 'span-3', seed: 'ayaan-photo-14' },
+        { title: 'Tide Line', meta: 'Coast', span: 'span-3', seed: 'ayaan-photo-15' },
+        { title: 'Concrete Chord', meta: 'Study', span: 'span-6', seed: 'ayaan-photo-16' },
+        { title: 'Night Overpass', meta: 'Dubai', span: 'span-2', seed: 'ayaan-photo-17' },
+        { title: 'High Ridge', meta: 'Travel', span: 'span-2', seed: 'ayaan-photo-18' },
+        { title: 'Spadina Tram', meta: 'Toronto', span: 'span-2', seed: 'ayaan-photo-20' }
+      ];
 
-      const ringSlotForProject = new Array(N);
-      const projectForRingSlot = new Array(N);
-      for (let i = 0; i < N; i++) {
-        const slot = i === 0 ? 0 : (i % 2 === 1 ? (i + 1) / 2 : N - i / 2);
-        ringSlotForProject[i] = slot;
-        projectForRingSlot[slot] = i;
-      }
+      const SVG_LOGO_URL = 'https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg';
 
       const body = document.body;
       const brandLink = document.getElementById('brand-link');
@@ -824,35 +841,42 @@
       const menuIcon = document.getElementById('menu-icon');
       const menuOverlay = document.getElementById('menu-overlay');
       const menuLinks = Array.from(menuOverlay.querySelectorAll('.menu-link'));
-      const fanViewport = document.getElementById('fan-viewport');
+      const bentoWrap = document.getElementById('bento-wrap');
+      const bentoClip = document.getElementById('bento-clip');
+      const bentoGallery = document.getElementById('bento-gallery');
       const stageScrim = document.getElementById('stage-scrim');
       const heroTitleLayer = document.getElementById('hero-title-layer');
       const heroHeading = document.getElementById('hero-heading');
       const scrollCue = document.getElementById('scroll-cue');
       const scrollWheelDot = document.getElementById('scroll-wheel-dot');
       const scrollChevron = document.getElementById('scroll-chevron');
-      const fanStage = document.getElementById('fan-stage');
-      const navPrev = document.getElementById('nav-prev');
-      const navNext = document.getElementById('nav-next');
-      const stageBottom = document.getElementById('stage-bottom');
-      const activeProjectLink = document.getElementById('active-project');
-      const activeTitleEl = document.getElementById('active-title');
-      const activeSubtitleEl = document.getElementById('active-subtitle');
-      const counterCurrent = document.getElementById('counter-current');
-      const counterTotal = document.getElementById('counter-total');
-      const scrubberHit = document.getElementById('scrubber-hit');
-      const scrubberFill = document.getElementById('scrubber-fill');
-      const mobileTitleWrap = document.getElementById('mobile-title-wrap');
-      const mobileTitleLink = document.getElementById('mobile-title-link');
+      const heroCaptionBar = document.getElementById('hero-caption-bar');
+      const flipGrid = document.getElementById('flip-grid');
+      const flipModal = document.getElementById('flip-modal');
+      const flipOverlay = document.getElementById('flip-overlay');
+      const flipTarget = document.getElementById('flip-target');
+      const modalClose = document.getElementById('modal-close');
+      const backToTopBtn = document.getElementById('back-to-top');
 
-      counterTotal.textContent = String(N).padStart(2, '0');
+      document.addEventListener('contextmenu', function (e) {
+        if (e.target.closest('.bento-item, .flip-card, .flip-modal, img')) {
+          e.preventDefault();
+        }
+      });
 
-      function isMobileView() {
-        return window.innerWidth <= 768;
-      }
+      document.addEventListener('dragstart', function (e) {
+        if (e.target.tagName === 'IMG' || e.target.closest('.flip-card, .bento-item')) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && (e.key.toLowerCase() === 's' || e.key.toLowerCase() === 'u')) {
+          e.preventDefault();
+        }
+      });
 
       heroHeading.innerHTML = heroHeading.textContent.split('').map(function (ch) {
-        if (ch === ' ') return '<span class="char-space">&nbsp;</span>';
         return '<span class="char">' + ch + '</span>';
       }).join('');
 
@@ -862,74 +886,21 @@
         { y: 0, opacity: 1, duration: 0.85, stagger: 0.026, delay: 0.08, ease: 'expo.out' }
       );
 
-      let cueTl = null;
       gsap.to(scrollCue, {
         opacity: 0.88,
         duration: 0.65,
         delay: 0.55,
         ease: 'power2.out',
         onComplete: function () {
-          cueTl = gsap.timeline({ repeat: -1, repeatDelay: 0.35 })
+          gsap.timeline({ repeat: -1, repeatDelay: 0.35 })
             .fromTo(scrollWheelDot, { y: 0, opacity: 1 }, { y: 6.5, opacity: 0.15, duration: 1.05, ease: 'power2.inOut' }, 0)
             .fromTo(scrollChevron, { y: 0, opacity: 0.85 }, { y: 2.5, opacity: 0.3, duration: 0.7, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0.15);
         }
       });
 
-      let heroDismissed = false;
-      let heroDismissTime = 0;
-
-      function dismissHeroTitle() {
-        if (heroDismissed) return;
-        heroDismissed = true;
-        heroDismissTime = performance.now();
-        if (cueTl) cueTl.kill();
-        fanStage.classList.add('is-interactive');
-
-        gsap.to(stageScrim, {
-          opacity: 0,
-          duration: 0.5,
-          ease: 'power2.out',
-          onComplete: function () {
-            stageScrim.style.display = 'none';
-          }
-        });
-
-        gsap.to(heroTitleLayer, {
-          opacity: 0,
-          y: -18,
-          duration: 0.4,
-          ease: 'power2.out',
-          onComplete: function () {
-            heroTitleLayer.style.display = 'none';
-          }
-        });
-
-        if (!isMobileView()) {
-          navPrev.classList.add('is-visible');
-          navNext.classList.add('is-visible');
-          stageBottom.classList.add('is-revealed');
-          gsap.to(stageBottom, {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            delay: 0.06,
-            ease: 'expo.out'
-          });
-        } else {
-          mobileTitleWrap.classList.add('is-revealed');
-          gsap.to(mobileTitleWrap, {
-            opacity: 1,
-            y: 0,
-            duration: 0.46,
-            delay: 0.06,
-            ease: 'expo.out'
-          });
-        }
-      }
-
-      scrollCue.addEventListener('click', function (e) {
-        e.stopPropagation();
-        dismissHeroTitle();
+      scrollCue.addEventListener('click', function () {
+        const targetY = window.innerHeight * 1.55;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
       });
 
       function initSVGLogo() {
@@ -1009,513 +980,185 @@
       }
       menuTrigger.addEventListener('click', function () { toggleMenu(); });
 
-      fanStage.innerHTML = PROJECTS.map(function (project, i) {
-        const src = optimizeThumb(project.image);
+      bentoGallery.innerHTML = BENTO_SEEDS.map(function (seed, i) {
+        const size = i === 2 ? '1600/900' : '960/640';
         return (
-          '<a class="fan-plate" href="/portfolio/projects/' + project.slug + '" data-idx="' + i + '" draggable="false" aria-label="' + project.title + ' — ' + project.subtitle + '">' +
-            '<img class="fan-img" src="' + src + '" alt="' + project.title + '" draggable="false" loading="' + (i < 5 ? 'eager' : 'lazy') + '" decoding="async">' +
-            '<span class="plate-open-hint" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>' +
-          '</a>'
+          '<div class="bento-item">' +
+            '<img src="https://picsum.photos/seed/' + seed + '/' + size + '" alt="Featured frame ' + (i + 1) + '" draggable="false" loading="eager" decoding="async">' +
+            '<div class="img-shield" aria-hidden="true"></div>' +
+          '</div>'
         );
       }).join('');
 
-      const plates = Array.from(fanStage.querySelectorAll('.fan-plate'));
+      const mm = gsap.matchMedia();
 
-      function wrapSlot(v) {
-        return ((v % N) + N) % N;
+      function createBentoTimeline(sideInset, topInset, bottomInset) {
+        gsap.set(bentoGallery, { scale: 0.3334 });
+        gsap.set(bentoClip, { clipPath: 'inset(0px 0px 0px 0px round 0px)' });
+        gsap.set(stageScrim, { opacity: 0.78 });
+        gsap.set(heroTitleLayer, { opacity: 1, y: 0 });
+        gsap.set(heroCaptionBar, { opacity: 0, y: 8 });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: bentoWrap,
+            start: 'top top',
+            end: '+=155%',
+            scrub: 0.5,
+            pin: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true
+          }
+        });
+
+        tl.to(stageScrim, { opacity: 0, duration: 0.34, ease: 'power2.out' }, 0);
+        tl.to(heroTitleLayer, { opacity: 0, y: -22, duration: 0.3, ease: 'power2.in' }, 0);
+        tl.to(bentoGallery, { scale: 1.03, duration: 1, ease: 'power2.inOut' }, 0);
+        tl.to(bentoClip, {
+          clipPath: 'inset(' + topInset + ' ' + sideInset + ' ' + bottomInset + ' ' + sideInset + ' round 10px)',
+          duration: 0.55,
+          ease: 'power2.inOut'
+        }, 1.02);
+        tl.to(heroCaptionBar, {
+          opacity: 1,
+          y: 0,
+          duration: 0.32,
+          ease: 'power2.out'
+        }, 1.24);
+
+        return tl;
       }
 
-      function circularDelta(fromSlot, toPos) {
-        let d = (fromSlot - toPos) % N;
-        if (d > N / 2) d -= N;
-        if (d < -N / 2) d += N;
-        return d;
-      }
-
-      let currentPos = 0;
-      let targetPos = 0;
-      let focusedProjIdx = -1;
-      let focusedSlot = -1;
-      let hoveredProjIdx = -1;
-      let rafId = null;
-      let snapTimer = null;
-      let isDragging = false;
-      let dragMoved = false;
-      let dragStartX = 0;
-      let dragStartY = 0;
-      let dragOriginPos = 0;
-      let dragStartTarget = null;
-      let lastDragVal = 0;
-      let lastDragTime = 0;
-      let dragVelocity = 0;
-      let suppressNextClickUntil = 0;
-      let isScrubbing = false;
-      let plateW = 500;
-      let plateH = 375;
-      let lastWheelEvent = 0;
-
-      const plateStates = plates.map(function () {
-        return { x: 0, y: 0, z: 0, rotX: 0, rotY: 0, scale: 1, visible: false };
+      mm.add('(min-width: 769px)', function () {
+        createBentoTimeline('44px', '14px', '8vh');
       });
 
-      function renderSplitTitle(text) {
-        activeTitleEl.innerHTML = text.split(' ').map(function (word) {
-          return '<span class="title-word">' + word + '</span>';
-        }).join('');
-        return activeTitleEl.querySelectorAll('.title-word');
-      }
+      mm.add('(max-width: 768px)', function () {
+        createBentoTimeline('18px', '10px', '6vh');
+      });
 
-      function setFocusedProject(projIdx, slot, animate, dirHint) {
-        if (projIdx === focusedProjIdx && slot === focusedSlot) return;
-        const prevSlot = focusedSlot >= 0 ? focusedSlot : 0;
-        if (focusedProjIdx >= 0 && plates[focusedProjIdx]) {
-          plates[focusedProjIdx].classList.remove('is-focused');
-        }
-        focusedProjIdx = projIdx;
-        focusedSlot = slot;
-        if (plates[focusedProjIdx]) {
-          plates[focusedProjIdx].classList.add('is-focused');
-        }
+      let activeCard = null;
+      let activeParent = null;
+      let isFlipping = false;
 
-        const p = PROJECTS[focusedProjIdx];
-        if (!p) return;
+      function openFlipModal(card) {
+        if (isFlipping || activeCard) return;
+        isFlipping = true;
+        activeCard = card;
+        activeParent = card.parentElement;
 
-        const href = '/portfolio/projects/' + p.slug;
-        activeProjectLink.href = href;
-        mobileTitleLink.href = href;
-        counterCurrent.textContent = String(slot + 1).padStart(2, '0');
-
-        const words = renderSplitTitle(p.title);
-        activeSubtitleEl.textContent = p.subtitle;
-
-        if (animate) {
-          const d = dirHint || (circularDelta(slot, prevSlot) >= 0 ? 1 : -1);
-          gsap.killTweensOf([words, activeSubtitleEl, mobileTitleLink]);
-          gsap.fromTo(
-            words,
-            { x: d * 14, y: 5, opacity: 0 },
-            { x: 0, y: 0, opacity: 1, duration: 0.38, stagger: 0.022, ease: 'expo.out' }
-          );
-          gsap.fromTo(
-            activeSubtitleEl,
-            { x: d * 8, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.3, delay: 0.03, ease: 'power3.out' }
-          );
-          mobileTitleLink.textContent = p.title;
-          gsap.fromTo(
-            mobileTitleLink,
-            { y: d * 10, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.32, ease: 'expo.out' }
-          );
+        const img = card.querySelector('img');
+        if (img && img.naturalWidth && img.naturalHeight) {
+          flipTarget.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
         } else {
-          mobileTitleLink.textContent = p.title;
+          flipTarget.style.aspectRatio = '16 / 9';
         }
+
+        const state = Flip.getState(card);
+        flipTarget.appendChild(card);
+
+        body.classList.add('modal-open');
+        flipModal.classList.add('is-active');
+        gsap.to(flipOverlay, { opacity: 1, duration: 0.32, ease: 'power2.out' });
+        gsap.to(modalClose, { opacity: 0.85, duration: 0.3, ease: 'power2.out' });
+
+        Flip.from(state, {
+          duration: 0.58,
+          ease: 'power2.inOut',
+          absolute: true,
+          onComplete: function () {
+            isFlipping = false;
+          }
+        });
       }
 
-      function measureFan() {
-        plateW = plates[0].offsetWidth || (isMobileView() ? 320 : 500);
-        plateH = plates[0].offsetHeight || (isMobileView() ? 240 : 375);
-        plates.forEach(function (el) {
-          el.style.marginTop = (-plateH / 2) + 'px';
+      function closeFlipModal() {
+        if (isFlipping || !activeCard || !activeParent) return;
+        isFlipping = true;
+        const card = activeCard;
+        const parent = activeParent;
+        activeCard = null;
+        activeParent = null;
+
+        const state = Flip.getState(card);
+        parent.appendChild(card);
+        gsap.set(card, { zIndex: 1002 });
+
+        gsap.to([flipOverlay, modalClose], {
+          opacity: 0,
+          duration: 0.3,
+          ease: 'power2.inOut'
         });
 
-        if (heroDismissed) {
-          if (isMobileView()) {
-            mobileTitleWrap.classList.add('is-revealed');
-            gsap.set(mobileTitleWrap, { opacity: 1, y: 0 });
+        Flip.from(state, {
+          duration: 0.55,
+          ease: 'power2.inOut',
+          absolute: true,
+          onComplete: function () {
+            gsap.set(card, { clearProps: 'zIndex' });
+            flipModal.classList.remove('is-active');
+            body.classList.remove('modal-open');
+            isFlipping = false;
+          }
+        });
+      }
+
+      flipOverlay.addEventListener('click', closeFlipModal);
+      modalClose.addEventListener('click', closeFlipModal);
+
+      flipGrid.innerHTML = PHOTOS.map(function (p, i) {
+        return (
+          '<div class="grid-cell ' + p.span + '" tabindex="0" role="button" aria-label="Open ' + p.title + '">' +
+            '<div class="flip-card">' +
+              '<img src="https://picsum.photos/seed/' + p.seed + '/1280/720" alt="' + p.title + '" draggable="false" loading="' + (i < 3 ? 'eager' : 'lazy') + '" decoding="async">' +
+              '<div class="img-shield" aria-hidden="true"></div>' +
+              '<div class="flip-card-meta">' +
+                '<span class="flip-card-title">' + p.title + '</span>' +
+                '<span class="flip-card-loc">' + p.meta + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      flipGrid.querySelectorAll('.flip-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          if (activeCard === card) {
+            closeFlipModal();
           } else {
-            navPrev.classList.add('is-visible');
-            navNext.classList.add('is-visible');
-            stageBottom.classList.add('is-revealed');
-            gsap.set(stageBottom, { opacity: 1, y: 0 });
-          }
-        }
-
-        renderFan(true);
-      }
-
-      function computePlateTarget(projIdx, pos, hoverProjIdx) {
-        const slot = ringSlotForProject[projIdx];
-        const offset = circularDelta(slot, pos);
-        const abs = Math.abs(offset);
-        const sign = offset === 0 ? 0 : (offset > 0 ? 1 : -1);
-
-        if (isMobileView()) {
-          const yGap = plateH * 0.88;
-          const y = offset * yGap;
-          const z = -Math.min(abs, 2.5) * 140;
-          const rotX = Math.max(-22, Math.min(22, -offset * 14));
-          const scale = 1 - Math.min(abs, 2.5) * 0.11;
-          return { x: 0, y: y, z: z, rotX: rotX, rotY: 0, scale: scale, abs: abs };
-        }
-
-        const centerGap = plateW * 0.72;
-        const sideGap = plateW * 0.25;
-        let x = sign * (abs <= 1 ? abs * centerGap : centerGap + (abs - 1) * sideGap);
-        let y = 0;
-        let z = 60 - Math.min(abs, 4.5) * 115;
-        let rotY = Math.max(-40, Math.min(40, -offset * 24));
-        let scale = abs <= 1
-          ? 1 - abs * 0.18
-          : Math.max(0.62, 0.82 - (abs - 1) * 0.06);
-
-        if (hoverProjIdx >= 0 && heroDismissed) {
-          const hoverSlot = ringSlotForProject[hoverProjIdx];
-          const hoverOffset = circularDelta(hoverSlot, pos);
-          if (Math.abs(hoverOffset) <= 3.5) {
-            const relToHover = circularDelta(slot, hoverSlot);
-            if (projIdx === hoverProjIdx) {
-              if (abs < 0.35) {
-                y = -6;
-                z += 22;
-                scale = 1.02;
-              } else {
-                rotY = 0;
-                y = -12;
-                z += 85;
-                scale = Math.max(scale, 0.88);
-              }
-            } else if (relToHover < 0) {
-              x -= plateW * (abs < 0.35 ? 0 : 0.1);
-            } else if (relToHover > 0) {
-              x += plateW * (abs < 0.35 ? 0 : 0.1);
-            }
-          }
-        }
-
-        return { x: x, y: y, z: z, rotX: 0, rotY: rotY, scale: scale, abs: abs };
-      }
-
-      function renderFan(immediate) {
-        const mobile = isMobileView();
-        const maxVisible = mobile ? 2.3 : 5.0;
-        let needsMore = false;
-        const lerpRate = immediate ? 1 : 0.2;
-
-        for (let i = 0; i < N; i++) {
-          const t = computePlateTarget(i, currentPos, mobile ? -1 : hoveredProjIdx);
-          const s = plateStates[i];
-          const el = plates[i];
-
-          if (t.abs > maxVisible) {
-            if (s.visible || immediate) {
-              el.style.visibility = 'hidden';
-              el.style.pointerEvents = 'none';
-              el.style.willChange = 'auto';
-              s.visible = false;
-            }
-            s.x = t.x; s.y = t.y; s.z = t.z; s.rotX = t.rotX; s.rotY = t.rotY; s.scale = t.scale;
-            continue;
-          }
-
-          if (!s.visible) {
-            el.style.visibility = 'visible';
-            el.style.pointerEvents = 'auto';
-            el.style.willChange = 'transform';
-            s.visible = true;
-            s.x = t.x; s.y = t.y; s.z = t.z; s.rotX = t.rotX; s.rotY = t.rotY; s.scale = t.scale;
-          } else if (immediate) {
-            s.x = t.x; s.y = t.y; s.z = t.z; s.rotX = t.rotX; s.rotY = t.rotY; s.scale = t.scale;
-          } else {
-            s.x += (t.x - s.x) * lerpRate;
-            s.y += (t.y - s.y) * lerpRate;
-            s.z += (t.z - s.z) * lerpRate;
-            s.rotX += (t.rotX - s.rotX) * lerpRate;
-            s.rotY += (t.rotY - s.rotY) * lerpRate;
-            s.scale += (t.scale - s.scale) * lerpRate;
-
-            if (
-              Math.abs(t.x - s.x) > 0.3 ||
-              Math.abs(t.y - s.y) > 0.3 ||
-              Math.abs(t.rotX - s.rotX) > 0.2 ||
-              Math.abs(t.rotY - s.rotY) > 0.2 ||
-              Math.abs(t.scale - s.scale) > 0.002
-            ) {
-              needsMore = true;
-            } else {
-              s.x = t.x; s.y = t.y; s.z = t.z; s.rotX = t.rotX; s.rotY = t.rotY; s.scale = t.scale;
-            }
-          }
-
-          el.style.transform =
-            'translate3d(' + s.x.toFixed(1) + 'px, ' + s.y.toFixed(1) + 'px, ' + s.z.toFixed(1) + 'px) ' +
-            'rotateX(' + s.rotX.toFixed(2) + 'deg) ' +
-            'rotateY(' + s.rotY.toFixed(2) + 'deg) ' +
-            'scale(' + s.scale.toFixed(4) + ')';
-          el.style.zIndex = (!mobile && i === hoveredProjIdx) ? '120' : String(Math.round(80 - t.abs * 14));
-        }
-
-        const snapped = Math.abs(currentPos - Math.round(currentPos)) < 0.003 ? Math.round(currentPos) : currentPos;
-        const normSlot = wrapSlot(snapped);
-        const ratio = N > 1 ? normSlot / (N - 1) : 0;
-        scrubberFill.style.transform = 'scaleX(' + Math.min(1, ratio).toFixed(4) + ')';
-        scrubberHit.setAttribute('aria-valuenow', String(Math.round(Math.min(1, ratio) * 100)));
-
-        const nearestSlot = wrapSlot(Math.round(currentPos));
-        const nearestProj = projectForRingSlot[nearestSlot];
-        setFocusedProject(nearestProj, nearestSlot, heroDismissed && focusedProjIdx !== -1);
-
-        return needsMore;
-      }
-
-      function startLoop() {
-        if (rafId !== null) return;
-        rafId = requestAnimationFrame(loop);
-      }
-
-      function loop() {
-        rafId = null;
-        const diff = targetPos - currentPos;
-        let moving = false;
-
-        if (Math.abs(diff) > 0.003) {
-          currentPos += diff * 0.17;
-          moving = true;
-        } else {
-          currentPos = targetPos;
-        }
-
-        const platesMoving = renderFan(false);
-        if (moving || platesMoving) {
-          rafId = requestAnimationFrame(loop);
-        }
-      }
-
-      function scheduleSnap(delay) {
-        clearTimeout(snapTimer);
-        if (isDragging || isScrubbing) return;
-        snapTimer = setTimeout(function () {
-          targetPos = Math.round(targetPos);
-          startLoop();
-        }, typeof delay === 'number' ? delay : 130);
-      }
-
-      function stepBy(delta) {
-        dismissHeroTitle();
-        clearTimeout(snapTimer);
-        hoveredProjIdx = -1;
-        targetPos = Math.round(targetPos) + delta;
-        startLoop();
-      }
-
-      function focusProjectByIdx(projIdx) {
-        hoveredProjIdx = -1;
-        const targetSlot = ringSlotForProject[projIdx];
-        const shortest = circularDelta(targetSlot, Math.round(currentPos));
-        targetPos = Math.round(currentPos) + shortest;
-        startLoop();
-      }
-
-      navPrev.addEventListener('click', function () { stepBy(-1); });
-      navNext.addEventListener('click', function () { stepBy(1); });
-
-      plates.forEach(function (plate, i) {
-        plate.addEventListener('mouseenter', function () {
-          if (isMobileView() || isDragging) return;
-          hoveredProjIdx = i;
-          if (heroDismissed) startLoop();
-        });
-        plate.addEventListener('mouseleave', function () {
-          if (hoveredProjIdx === i) {
-            hoveredProjIdx = -1;
-            if (heroDismissed) startLoop();
+            openFlipModal(card);
           }
         });
       });
 
-      window.addEventListener('wheel', function (e) {
-        if (menuOpen) return;
-        e.preventDefault();
-
-        const now = performance.now();
-        let raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-        if (e.deltaMode === 1) raw *= 28;
-        const gap = now - lastWheelEvent;
-        lastWheelEvent = now;
-
-        if (!heroDismissed) {
-          dismissHeroTitle();
-          return;
-        }
-
-        if (now - heroDismissTime < 220) return;
-
-        hoveredProjIdx = -1;
-        clearTimeout(snapTimer);
-
-        if (Math.abs(raw) >= 85 && gap > 55) {
-          targetPos = Math.round(targetPos) + (raw > 0 ? 1 : -1);
-          startLoop();
-          return;
-        }
-
-        const clamped = Math.max(-44, Math.min(44, raw));
-        targetPos += clamped * 0.0025;
-        startLoop();
-        scheduleSnap(130);
-      }, { passive: false });
-
-      fanViewport.addEventListener('pointerdown', function (e) {
-        if (menuOpen || e.button > 0) return;
-        if (e.target.closest('.fan-nav-arrow, .scroll-cue, .mobile-title-link')) return;
-        clearTimeout(snapTimer);
-        isDragging = true;
-        dragMoved = false;
-        dragStartTarget = e.target;
-        hoveredProjIdx = -1;
-        dragStartX = e.clientX;
-        dragStartY = e.clientY;
-        dragOriginPos = targetPos;
-        lastDragVal = isMobileView() ? e.clientY : e.clientX;
-        lastDragTime = performance.now();
-        dragVelocity = 0;
+      flipGrid.querySelectorAll('.grid-cell').forEach(function (cell) {
+        cell.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const card = cell.querySelector('.flip-card');
+            if (card) openFlipModal(card);
+          }
+        });
       });
 
-      window.addEventListener('pointermove', function (e) {
-        if (isDragging) {
-          const mobile = isMobileView();
-          const dx = e.clientX - dragStartX;
-          const dy = e.clientY - dragStartY;
-          const dist = Math.hypot(dx, dy);
-          const threshold = mobile ? 14 : 10;
-
-          if (!dragMoved && dist > threshold) {
-            dragMoved = true;
-            if (!heroDismissed) {
-              dismissHeroTitle();
-              dragStartX = e.clientX;
-              dragStartY = e.clientY;
-              dragOriginPos = targetPos;
-              return;
-            }
-          }
-
-          if (!dragMoved || !heroDismissed) return;
-
-          const primary = mobile ? (Math.abs(dy) >= Math.abs(dx) ? dy : dx) : dx;
-          const now = performance.now();
-          const curVal = mobile ? e.clientY : e.clientX;
-          const dt = Math.max(8, now - lastDragTime);
-          dragVelocity = (curVal - lastDragVal) / dt;
-          lastDragVal = curVal;
-          lastDragTime = now;
-
-          const divisor = mobile ? 210 : 260;
-          targetPos = dragOriginPos - primary / divisor;
-          startLoop();
-        }
-        if (isScrubbing) {
-          scrubToClientX(e.clientX);
-        }
-      });
-
-      function endPointer(e, cancelled) {
-        if (!isDragging && !isScrubbing) return;
-
-        if (isDragging) {
-          const wasMoved = dragMoved;
-          const startEl = dragStartTarget;
-          isDragging = false;
-          dragMoved = false;
-          dragStartTarget = null;
-
-          if (wasMoved) {
-            suppressNextClickUntil = performance.now() + 320;
-            if (heroDismissed) {
-              const momentum = Math.max(-1.2, Math.min(1.2, -dragVelocity * 0.55));
-              targetPos = Math.round(targetPos + momentum);
-              startLoop();
-            }
-            scheduleSnap(90);
-          } else if (!cancelled && e && e.pointerType === 'touch') {
-            suppressNextClickUntil = performance.now() + 400;
-            if (!heroDismissed) {
-              dismissHeroTitle();
-              return;
-            }
-            const plate = startEl ? startEl.closest('.fan-plate') : null;
-            if (plate) {
-              const projIdx = Number(plate.getAttribute('data-idx'));
-              if (projIdx === focusedProjIdx) {
-                window.location.href = plate.href;
-              } else {
-                focusProjectByIdx(projIdx);
-              }
-            }
-          }
-        }
-
-        if (isScrubbing) {
-          isScrubbing = false;
-          scheduleSnap(90);
-        }
+      function updateBackTop() {
+        const show = window.scrollY > window.innerHeight * 1.4;
+        backToTopBtn.classList.toggle('is-visible', show);
       }
 
-      window.addEventListener('pointerup', function (e) { endPointer(e, false); });
-      window.addEventListener('pointercancel', function (e) { endPointer(e, true); });
+      window.addEventListener('scroll', updateBackTop, { passive: true });
+      updateBackTop();
 
-      fanStage.addEventListener('click', function (e) {
-        if (performance.now() < suppressNextClickUntil) {
-          e.preventDefault();
-          return;
-        }
-        const plate = e.target.closest('.fan-plate');
-        if (!plate) return;
-        if (!heroDismissed) {
-          e.preventDefault();
-          dismissHeroTitle();
-          return;
-        }
-        const projIdx = Number(plate.getAttribute('data-idx'));
-        if (projIdx !== focusedProjIdx) {
-          e.preventDefault();
-          focusProjectByIdx(projIdx);
-        }
-      });
-
-      function scrubToClientX(clientX) {
-        dismissHeroTitle();
-        const rect = scrubberHit.getBoundingClientRect();
-        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-        const destSlot = ratio * (N - 1);
-        const baseWrap = Math.floor(currentPos / N) * N;
-        targetPos = baseWrap + destSlot;
-        startLoop();
-      }
-
-      scrubberHit.addEventListener('pointerdown', function (e) {
-        clearTimeout(snapTimer);
-        isScrubbing = true;
-        hoveredProjIdx = -1;
-        scrubToClientX(e.clientX);
+      backToTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       window.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && menuOpen) {
-          toggleMenu(false);
-          return;
-        }
-        if (menuOpen) return;
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-          stepBy(1);
-        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-          stepBy(-1);
-        } else if (e.key === 'Enter' && document.activeElement === document.body) {
-          if (!heroDismissed) {
-            dismissHeroTitle();
-          } else {
-            window.location.href = '/portfolio/projects/' + PROJECTS[focusedProjIdx].slug;
-          }
+        if (e.key === 'Escape') {
+          if (menuOpen) toggleMenu(false);
+          else if (activeCard) closeFlipModal();
         }
       });
-
-      let resizeTimer = null;
-      window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(measureFan, 120);
-      });
-
-      measureFan();
     });
   </script>
 </body>
