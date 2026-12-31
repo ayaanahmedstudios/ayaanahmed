@@ -9,11 +9,13 @@
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link rel="preconnect" href="https://picsum.photos" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Geist:wght@400;500&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
   <style>
     :root {
       --font-display: 'Faculty Glyphic', serif;
@@ -162,9 +164,10 @@
     .nav-link:focus-visible,
     .menu-trigger:focus-visible,
     .menu-link:focus-visible,
+    .scroll-cue:focus-visible,
     .grid-cell:focus-visible,
     .modal-close:focus-visible,
-    .footer-link:focus-visible,
+    .social-link:focus-visible,
     .back-top-float:focus-visible {
       outline: 1.5px solid var(--text);
       outline-offset: 4px;
@@ -178,8 +181,8 @@
       background-color: var(--bg);
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: 96px 24px 48px;
+      justify-content: flex-start;
+      padding: calc(var(--header-h) + 38px) 22px 48px;
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
@@ -199,7 +202,7 @@
 
     .menu-link {
       font-family: var(--font-display);
-      font-size: clamp(2.25rem, 8.5vw, 3.6rem);
+      font-size: clamp(2.15rem, 8.2vw, 3.4rem);
       font-weight: 400;
       line-height: 1.24;
       letter-spacing: -0.02em;
@@ -223,6 +226,7 @@
       width: 100%;
       height: 100vh;
       height: 100dvh;
+      padding-top: var(--header-h);
       overflow: hidden;
       background-color: var(--bg);
     }
@@ -239,67 +243,119 @@
       will-change: clip-path;
     }
 
-    .bento-title-layer {
+    .stage-scrim {
       position: absolute;
       inset: 0;
       z-index: 10;
+      background-color: var(--bg);
+      opacity: 0.78;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .hero-title-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      pointer-events: none;
       text-align: center;
       padding: 0 24px;
-      background: radial-gradient(circle at center, rgba(11, 23, 23, 0.44) 0%, rgba(11, 23, 23, 0.16) 44%, transparent 74%);
+      pointer-events: none;
+      will-change: transform, opacity;
     }
 
-    .bento-heading {
+    .hero-heading {
       font-family: var(--font-display);
       font-size: clamp(2.85rem, 8.2vw, 7.2rem);
       font-weight: 400;
-      line-height: 1.24;
+      line-height: 1.22;
       letter-spacing: -0.025em;
-      color: #F6F8F8;
-      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.36);
+      color: var(--text);
       overflow: visible;
       pointer-events: auto;
       user-select: text;
       -webkit-user-select: text;
     }
 
-    .bento-heading .char {
+    .hero-heading .char {
       display: inline-block;
       will-change: transform, opacity;
     }
 
     .scroll-cue {
-      margin-top: 26px;
+      margin-top: 28px;
+      padding: 6px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: rgba(246, 248, 248, 0.86);
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.32));
-      will-change: transform, opacity;
+      color: var(--secondary);
+      pointer-events: auto;
+      opacity: 0;
+      transition: color 0.2s ease;
     }
+
+    .scroll-cue:hover {
+      color: var(--text);
+    }
+
+    .bento-gallery {
+      position: absolute;
+      width: 300%;
+      height: 300%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      gap: 24px;
+      transform-origin: center center;
+      transform: scale(0.3334);
+      will-change: transform;
+    }
+
+    .bento-item {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--surface);
+      border-radius: 24px;
+    }
+
+    .bento-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bento-item:nth-child(1) { grid-area: 1 / 1 / 3 / 2; }
+    .bento-item:nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
+    .bento-item:nth-child(3) { grid-area: 3 / 2 / 5 / 3; }
+    .bento-item:nth-child(4) { grid-area: 1 / 3 / 4 / 4; }
+    .bento-item:nth-child(5) { grid-area: 3 / 1 / 5 / 2; }
+    .bento-item:nth-child(6) { grid-area: 4 / 3 / 7 / 4; }
+    .bento-item:nth-child(7) { grid-area: 5 / 1 / 7 / 2; }
+    .bento-item:nth-child(8) { grid-area: 5 / 2 / 7 / 3; }
 
     .hero-caption-bar {
       position: absolute;
       left: 44px;
       right: 44px;
-      bottom: calc(10vh + 14px);
+      bottom: 8vh;
       z-index: 12;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
       padding: 28px 20px 14px;
-      background: linear-gradient(to top, rgba(8, 18, 18, 0.72), transparent);
-      border-bottom-left-radius: 3px;
-      border-bottom-right-radius: 3px;
+      background: linear-gradient(to top, rgba(8, 18, 18, 0.78), transparent);
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
       pointer-events: none;
       opacity: 0;
       transform: translateY(8px);
       color: #F6F8F8;
+      will-change: transform, opacity;
     }
 
     .hero-caption-title {
@@ -316,52 +372,9 @@
       color: rgba(246, 248, 248, 0.82);
     }
 
-    .bento-gallery {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: grid;
-      gap: 1vh;
-      grid-template-columns: repeat(3, 32.5vw);
-      grid-template-rows: repeat(4, 23vh);
-      justify-content: center;
-      align-content: center;
-      flex: none;
-    }
-
-    .bento-gallery.bento--final {
-      grid-template-columns: repeat(3, 100vw);
-      grid-template-rows: repeat(4, 50vh);
-      gap: 0px;
-    }
-
-    .bento-item {
-      position: relative;
-      overflow: hidden;
-      background-color: var(--surface);
-      border-radius: 3px;
-      will-change: transform;
-    }
-
-    .bento-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .bento-item:nth-child(1) { grid-area: 1 / 1 / 3 / 2; }
-    .bento-item:nth-child(2) { grid-area: 1 / 2 / 2 / 3; }
-    .bento-item:nth-child(3) { grid-area: 2 / 2 / 4 / 3; }
-    .bento-item:nth-child(4) { grid-area: 1 / 3 / 3 / 4; }
-    .bento-item:nth-child(5) { grid-area: 3 / 1 / 4 / 2; }
-    .bento-item:nth-child(6) { grid-area: 3 / 3 / 5 / 4; }
-    .bento-item:nth-child(7) { grid-area: 4 / 1 / 5 / 2; }
-    .bento-item:nth-child(8) { grid-area: 4 / 2 / 5 / 3; }
-
     .archive-section {
       width: 100%;
-      margin-top: calc(-10vh + 8px);
+      margin-top: calc(-8vh + 10px);
       padding: 0 44px;
       position: relative;
       z-index: 30;
@@ -370,14 +383,15 @@
     .flip-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 8px;
+      gap: 10px;
     }
 
     .grid-cell {
       position: relative;
       aspect-ratio: 16 / 9;
       background-color: var(--surface);
-      border-radius: 3px;
+      border-radius: 10px;
+      contain: layout style;
     }
 
     .grid-cell.span-6 { grid-column: span 6; }
@@ -388,7 +402,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 3px;
+      border-radius: 10px;
       overflow: hidden;
       cursor: zoom-in;
       background-color: var(--surface);
@@ -420,7 +434,7 @@
       right: 0;
       bottom: 0;
       z-index: 3;
-      padding: 24px 14px 12px;
+      padding: 24px 16px 13px;
       background: linear-gradient(to top, rgba(8, 18, 18, 0.84), transparent);
       color: #F6F8F8;
       display: flex;
@@ -487,7 +501,7 @@
 
     .flip-target .flip-card {
       cursor: zoom-out;
-      border-radius: 3px;
+      border-radius: 10px;
       border: 1px solid var(--border);
     }
 
@@ -533,7 +547,7 @@
       height: 40px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background-color: rgba(13, 27, 27, 0.84);
+      background-color: rgba(13, 27, 27, 0.86);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: var(--text);
@@ -559,33 +573,49 @@
 
     .site-footer {
       margin-top: 64px;
-      padding: 24px 0 28px;
+      padding: 20px 0 24px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      font-size: 0.875rem;
+      font-size: 0.84375rem;
       color: var(--muted);
     }
 
     .footer-right {
       display: inline-flex;
       align-items: center;
-      gap: 24px;
+      gap: 18px;
     }
 
-    .footer-link {
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       color: var(--muted);
-      transition: color 0.2s ease;
+      padding: 4px;
+      transition: color 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .footer-link:hover {
+    .social-link:hover {
       color: var(--text);
+      transform: translateY(-1px);
     }
 
-    @media (max-width: 760px) {
+    .social-link svg {
+      display: block;
+    }
+
+    @media (hover: none) {
+      .flip-card-meta {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 768px) {
       :root {
         --header-h: 60px;
       }
@@ -607,29 +637,37 @@
         display: inline-flex;
       }
 
-      .bento-heading {
-        font-size: clamp(2.4rem, 12vw, 3.6rem);
+      .hero-heading {
+        font-size: clamp(2.55rem, 12vw, 3.8rem);
       }
 
       .scroll-cue {
-        margin-top: 18px;
+        margin-top: 22px;
+      }
+
+      .bento-gallery {
+        gap: 16px;
+      }
+
+      .bento-item {
+        border-radius: 18px;
       }
 
       .hero-caption-bar {
-        left: 16px;
-        right: 16px;
-        bottom: calc(10vh + 10px);
-        padding: 20px 14px 10px;
+        left: 18px;
+        right: 18px;
+        bottom: 6vh;
+        padding: 20px 14px 11px;
       }
 
       .archive-section {
-        margin-top: calc(-10vh + 8px);
-        padding: 0 16px;
+        margin-top: calc(-6vh + 10px);
+        padding: 0 18px;
       }
 
       .flip-grid {
         grid-template-columns: 1fr;
-        gap: 8px;
+        gap: 10px;
       }
 
       .grid-cell.span-6,
@@ -659,13 +697,9 @@
       }
 
       .site-footer {
-        margin-top: 40px;
-        padding: 20px 0 24px;
+        margin-top: 44px;
+        padding: 18px 0 22px;
         gap: 12px;
-      }
-
-      .footer-right {
-        gap: 16px;
       }
     }
   </style>
@@ -704,15 +738,19 @@
   <main>
     <div class="bento-wrap" id="bento-wrap">
       <div class="bento-clip" id="bento-clip">
-        <div class="bento-title-layer" id="bento-title-layer">
-          <h1 class="bento-heading" id="bento-heading">Photography</h1>
-          <span class="scroll-cue" id="scroll-cue" aria-hidden="true">
-            <svg width="18" height="32" viewBox="0 0 18 32" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="9" y1="1" x2="9" y2="29"></line>
-              <polyline points="3.5 23.5 9 29.5 14.5 23.5"></polyline>
+        <div class="stage-scrim" id="stage-scrim" aria-hidden="true"></div>
+
+        <div class="hero-title-layer" id="hero-title-layer">
+          <h1 class="hero-heading" id="hero-heading">Photography</h1>
+          <button type="button" class="scroll-cue" id="scroll-cue" aria-label="Scroll into photography gallery">
+            <svg width="22" height="34" viewBox="0 0 22 34" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3.5" y="1.5" width="15" height="23" rx="7.5"></rect>
+              <line id="scroll-wheel-dot" x1="11" y1="7" x2="11" y2="11.5"></line>
+              <polyline id="scroll-chevron" points="7.5 28.5 11 32 14.5 28.5"></polyline>
             </svg>
-          </span>
+          </button>
         </div>
+
         <div class="bento-gallery" id="bento-gallery"></div>
       </div>
 
@@ -726,11 +764,18 @@
       <div class="flip-grid" id="flip-grid"></div>
 
       <footer class="site-footer">
-        <div>&copy; <span id="year"></span> Ayaan Ahmed</div>
+        <div>&copy; <span id="year-val"></span> Ayaan Ahmed</div>
         <div class="footer-right">
-          <a class="footer-link" href="/portfolio/graphic-design">Graphic Design</a>
-          <a class="footer-link" href="/portfolio/videography">Videography</a>
-          <a class="footer-link" href="https://www.instagram.com/bluetigerincstudios/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="social-link" href="https://www.linkedin.com/in/ayaanahmedstudios/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M5.37 2.5a2.38 2.38 0 1 0 0 4.75 2.38 2.38 0 0 0 0-4.75zM3.32 9.18h4.09v12.32H3.32V9.18zm6.66 0h3.92v1.69h.06c.55-1.03 1.88-2.12 3.87-2.12 4.14 0 4.9 2.72 4.9 6.27v6.48h-4.09v-5.75c0-1.37-.03-3.13-1.91-3.13-1.91 0-2.2 1.49-2.2 3.03v5.85H9.98V9.18z"/>
+            </svg>
+          </a>
+          <a class="social-link" href="https://www.instagram.com/bluetigerincstudios/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
         </div>
       </footer>
     </section>
@@ -750,11 +795,12 @@
   </div>
 
   <script>
-    (function () {
+    window.addEventListener('DOMContentLoaded', function () {
       gsap.registerPlugin(ScrollTrigger, Flip);
       gsap.config({ force3D: true });
+      ScrollTrigger.config({ ignoreMobileResize: true });
 
-      document.getElementById('year').textContent = new Date().getFullYear();
+      document.getElementById('year-val').textContent = String(new Date().getFullYear());
 
       const BENTO_SEEDS = [
         'ayaan-bento-01',
@@ -798,9 +844,12 @@
       const bentoWrap = document.getElementById('bento-wrap');
       const bentoClip = document.getElementById('bento-clip');
       const bentoGallery = document.getElementById('bento-gallery');
-      const bentoTitleLayer = document.getElementById('bento-title-layer');
-      const bentoHeading = document.getElementById('bento-heading');
+      const stageScrim = document.getElementById('stage-scrim');
+      const heroTitleLayer = document.getElementById('hero-title-layer');
+      const heroHeading = document.getElementById('hero-heading');
       const scrollCue = document.getElementById('scroll-cue');
+      const scrollWheelDot = document.getElementById('scroll-wheel-dot');
+      const scrollChevron = document.getElementById('scroll-chevron');
       const heroCaptionBar = document.getElementById('hero-caption-bar');
       const flipGrid = document.getElementById('flip-grid');
       const flipModal = document.getElementById('flip-modal');
@@ -827,38 +876,32 @@
         }
       });
 
-      const titleText = bentoHeading.textContent;
-      bentoHeading.innerHTML = titleText.split('').map(function (ch) {
+      heroHeading.innerHTML = heroHeading.textContent.split('').map(function (ch) {
         return '<span class="char">' + ch + '</span>';
       }).join('');
 
       gsap.fromTo(
-        bentoHeading.querySelectorAll('.char'),
-        { y: 26, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.9, stagger: 0.032, delay: 0.12, ease: 'expo.out' }
+        heroHeading.querySelectorAll('.char'),
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.85, stagger: 0.026, delay: 0.08, ease: 'expo.out' }
       );
 
-      gsap.fromTo(
-        scrollCue,
-        { opacity: 0, y: -6 },
-        {
-          opacity: 0.86,
-          y: 0,
-          duration: 0.7,
-          delay: 0.65,
-          ease: 'power2.out',
-          onComplete: function () {
-            gsap.to(scrollCue, {
-              y: 7,
-              opacity: 0.4,
-              duration: 1.5,
-              repeat: -1,
-              yoyo: true,
-              ease: 'sine.inOut'
-            });
-          }
+      gsap.to(scrollCue, {
+        opacity: 0.88,
+        duration: 0.65,
+        delay: 0.55,
+        ease: 'power2.out',
+        onComplete: function () {
+          gsap.timeline({ repeat: -1, repeatDelay: 0.35 })
+            .fromTo(scrollWheelDot, { y: 0, opacity: 1 }, { y: 6.5, opacity: 0.15, duration: 1.05, ease: 'power2.inOut' }, 0)
+            .fromTo(scrollChevron, { y: 0, opacity: 0.85 }, { y: 2.5, opacity: 0.3, duration: 0.7, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0.15);
         }
-      );
+      });
+
+      scrollCue.addEventListener('click', function () {
+        const targetY = window.innerHeight * 1.55;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      });
 
       function initSVGLogo() {
         fetch(SVG_LOGO_URL)
@@ -877,7 +920,6 @@
               el.setAttribute('stroke-width', '0');
               if (typeof el.getTotalLength === 'function') {
                 const len = el.getTotalLength();
-                el.dataset.len = String(len);
                 gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, strokeWidth: 1.5, fillOpacity: 0 });
               }
             });
@@ -889,26 +931,18 @@
               .to(shapes, { strokeDashoffset: 0, duration: 0.75, stagger: 0.03, ease: 'power2.inOut' })
               .to(shapes, { fillOpacity: 1, strokeWidth: 0, duration: 0.35, stagger: 0.02, ease: 'power2.out' }, '-=0.35');
 
-            let isTracing = false;
+            let hoverTl = null;
             brandLink.addEventListener('mouseenter', function () {
-              if (isTracing) return;
-              isTracing = true;
-              shapes.forEach(function (el) {
-                const len = Number(el.dataset.len || 0);
-                if (len) {
-                  gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, strokeWidth: 1.35, fillOpacity: 0.12 });
-                }
-              });
-              gsap.timeline({
-                onComplete: function () { isTracing = false; }
-              })
-                .to(shapes, { strokeDashoffset: 0, duration: 0.5, stagger: 0.022, ease: 'power2.inOut' })
-                .to(shapes, { fillOpacity: 1, strokeWidth: 0, duration: 0.3, stagger: 0.018, ease: 'power2.out' }, '-=0.22');
+              if (hoverTl) hoverTl.kill();
+              hoverTl = gsap.timeline()
+                .to(shapes, { x: 2.5, opacity: 0.48, duration: 0.18, stagger: 0.018, ease: 'power2.out' })
+                .to(shapes, { x: 0, opacity: 1, duration: 0.34, stagger: 0.018, ease: 'expo.out' }, 0.1);
             });
 
             brandLink.addEventListener('click', function (e) {
               e.preventDefault();
               const dest = brandLink.getAttribute('href');
+              if (hoverTl) hoverTl.kill();
               gsap.to(shapes, {
                 y: -6, opacity: 0, duration: 0.24, stagger: 0.015, ease: 'power2.in',
                 onComplete: function () { window.location.href = dest; }
@@ -933,13 +967,13 @@
         if (menuOpen) {
           menuOverlay.classList.add('is-open');
           gsap.to(menuOverlay, { opacity: 1, duration: 0.3, ease: 'power2.out' });
-          gsap.fromTo(menuLinks, { y: 18, opacity: 0 }, {
-            y: 0, opacity: 1, duration: 0.5, stagger: 0.05, delay: 0.05, ease: 'expo.out', clearProps: 'transform'
+          gsap.fromTo(menuLinks, { y: 16, opacity: 0 }, {
+            y: 0, opacity: 1, duration: 0.46, stagger: 0.045, delay: 0.04, ease: 'expo.out', clearProps: 'transform'
           });
         } else {
           gsap.to(menuLinks, { y: -10, opacity: 0, duration: 0.18, stagger: 0.02, ease: 'power2.in' });
           gsap.to(menuOverlay, {
-            opacity: 0, duration: 0.24, delay: 0.05, ease: 'power2.inOut',
+            opacity: 0, duration: 0.24, delay: 0.04, ease: 'power2.inOut',
             onComplete: function () { menuOverlay.classList.remove('is-open'); }
           });
         }
@@ -947,67 +981,61 @@
       menuTrigger.addEventListener('click', function () { toggleMenu(); });
 
       bentoGallery.innerHTML = BENTO_SEEDS.map(function (seed, i) {
+        const size = i === 2 ? '1600/900' : '960/640';
         return (
           '<div class="bento-item">' +
-            '<img src="https://picsum.photos/seed/' + seed + '/1600/900" alt="Featured frame ' + (i + 1) + '" draggable="false" loading="eager" decoding="async">' +
+            '<img src="https://picsum.photos/seed/' + seed + '/' + size + '" alt="Featured frame ' + (i + 1) + '" draggable="false" loading="eager" decoding="async">' +
             '<div class="img-shield" aria-hidden="true"></div>' +
           '</div>'
         );
       }).join('');
 
-      let bentoCtx = null;
-      function buildBentoScroll() {
-        if (bentoCtx) {
-          bentoCtx.revert();
-          bentoCtx = null;
-        }
-        bentoGallery.classList.remove('bento--final');
-        const items = bentoGallery.querySelectorAll('.bento-item');
-        const sideInset = window.innerWidth <= 760 ? '16px' : '44px';
-        const topInset = window.innerWidth <= 760 ? '68px' : '82px';
-        const bottomInset = '10vh';
+      const mm = gsap.matchMedia();
 
-        bentoCtx = gsap.context(function () {
-          bentoGallery.classList.add('bento--final');
-          const finalState = Flip.getState(items);
-          bentoGallery.classList.remove('bento--final');
+      function createBentoTimeline(sideInset, topInset, bottomInset) {
+        gsap.set(bentoGallery, { scale: 0.3334 });
+        gsap.set(bentoClip, { clipPath: 'inset(0px 0px 0px 0px round 0px)' });
+        gsap.set(stageScrim, { opacity: 0.78 });
+        gsap.set(heroTitleLayer, { opacity: 1, y: 0 });
+        gsap.set(heroCaptionBar, { opacity: 0, y: 8 });
 
-          const flipAnim = Flip.to(finalState, {
-            simple: true,
-            duration: 1,
-            ease: 'power2.inOut'
-          });
-
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: bentoWrap,
-              start: 'top top',
-              end: '+=185%',
-              scrub: true,
-              pin: true,
-              anticipatePin: 1
-            }
-          });
-
-          tl.to(bentoTitleLayer, { opacity: 0, y: -24, duration: 0.35, ease: 'power1.in' }, 0);
-          tl.add(flipAnim, 0);
-          tl.to(bentoClip, {
-            clipPath: 'inset(' + topInset + ' ' + sideInset + ' ' + bottomInset + ' ' + sideInset + ' round 3px)',
-            duration: 0.65,
-            ease: 'power2.inOut'
-          }, 1.05);
-          tl.to(heroCaptionBar, {
-            opacity: 1,
-            y: 0,
-            duration: 0.35,
-            ease: 'power2.out'
-          }, 1.35);
-
-          return function () {
-            gsap.set([items, bentoTitleLayer, bentoClip, heroCaptionBar], { clearProps: 'all' });
-          };
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: bentoWrap,
+            start: 'top top',
+            end: '+=155%',
+            scrub: 0.5,
+            pin: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true
+          }
         });
+
+        tl.to(stageScrim, { opacity: 0, duration: 0.34, ease: 'power2.out' }, 0);
+        tl.to(heroTitleLayer, { opacity: 0, y: -22, duration: 0.3, ease: 'power2.in' }, 0);
+        tl.to(bentoGallery, { scale: 1.03, duration: 1, ease: 'power2.inOut' }, 0);
+        tl.to(bentoClip, {
+          clipPath: 'inset(' + topInset + ' ' + sideInset + ' ' + bottomInset + ' ' + sideInset + ' round 10px)',
+          duration: 0.55,
+          ease: 'power2.inOut'
+        }, 1.02);
+        tl.to(heroCaptionBar, {
+          opacity: 1,
+          y: 0,
+          duration: 0.32,
+          ease: 'power2.out'
+        }, 1.24);
+
+        return tl;
       }
+
+      mm.add('(min-width: 769px)', function () {
+        createBentoTimeline('44px', '14px', '8vh');
+      });
+
+      mm.add('(max-width: 768px)', function () {
+        createBentoTimeline('18px', '10px', '6vh');
+      });
 
       let activeCard = null;
       let activeParent = null;
@@ -1035,7 +1063,7 @@
         gsap.to(modalClose, { opacity: 0.85, duration: 0.3, ease: 'power2.out' });
 
         Flip.from(state, {
-          duration: 0.6,
+          duration: 0.58,
           ease: 'power2.inOut',
           absolute: true,
           onComplete: function () {
@@ -1058,12 +1086,12 @@
 
         gsap.to([flipOverlay, modalClose], {
           opacity: 0,
-          duration: 0.32,
+          duration: 0.3,
           ease: 'power2.inOut'
         });
 
         Flip.from(state, {
-          duration: 0.58,
+          duration: 0.55,
           ease: 'power2.inOut',
           absolute: true,
           onComplete: function () {
@@ -1078,11 +1106,11 @@
       flipOverlay.addEventListener('click', closeFlipModal);
       modalClose.addEventListener('click', closeFlipModal);
 
-      flipGrid.innerHTML = PHOTOS.map(function (p) {
+      flipGrid.innerHTML = PHOTOS.map(function (p, i) {
         return (
           '<div class="grid-cell ' + p.span + '" tabindex="0" role="button" aria-label="Open ' + p.title + '">' +
             '<div class="flip-card">' +
-              '<img src="https://picsum.photos/seed/' + p.seed + '/1600/900" alt="' + p.title + '" draggable="false" loading="lazy" decoding="async">' +
+              '<img src="https://picsum.photos/seed/' + p.seed + '/1280/720" alt="' + p.title + '" draggable="false" loading="' + (i < 3 ? 'eager' : 'lazy') + '" decoding="async">' +
               '<div class="img-shield" aria-hidden="true"></div>' +
               '<div class="flip-card-meta">' +
                 '<span class="flip-card-title">' + p.title + '</span>' +
@@ -1114,7 +1142,7 @@
       });
 
       function updateBackTop() {
-        const show = window.scrollY > window.innerHeight * 0.85;
+        const show = window.scrollY > window.innerHeight * 1.4;
         backToTopBtn.classList.toggle('is-visible', show);
       }
 
@@ -1131,18 +1159,7 @@
           else if (activeCard) closeFlipModal();
         }
       });
-
-      let resizeTimer = null;
-      window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function () {
-          buildBentoScroll();
-          ScrollTrigger.refresh();
-        }, 160);
-      });
-
-      buildBentoScroll();
-    })();
+    });
   </script>
 </body>
 </html>
