@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Photography — Ayaan Ahmed</title>
-  <meta name="description" content="Photography by Ayaan Ahmed — landscapes, cities, architecture, and studies.">
+  <meta name="description" content="Photography archive by Ayaan Ahmed — landscapes, cities, architecture, and studies.">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +12,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
   <style>
     :root,
     [data-theme="dark"] {
@@ -24,7 +25,7 @@
       --muted: #8AA3A1;
       --border: rgb(36, 67, 67);
       --surface: rgb(13, 27, 27);
-      --backdrop: rgba(11, 23, 23, 0.94);
+      --backdrop: rgba(8, 18, 18, 0.9);
     }
 
     [data-theme="light"] {
@@ -35,7 +36,7 @@
       --muted: rgb(104, 142, 142);
       --border: #CFDFDF;
       --surface: #E6EFEF;
-      --backdrop: rgba(243, 246, 245, 0.96);
+      --backdrop: rgba(18, 36, 36, 0.74);
     }
 
     ::selection {
@@ -73,7 +74,7 @@
     }
 
     body.menu-open,
-    body.lightbox-open {
+    body.modal-open {
       overflow: hidden;
     }
 
@@ -90,37 +91,22 @@
       cursor: pointer;
     }
 
-    .scroll-hairline {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      z-index: 220;
-      pointer-events: none;
-    }
-
-    .scroll-hairline-fill {
-      width: 100%;
-      height: 100%;
-      background-color: var(--text);
-      transform-origin: 0% 50%;
-      transform: scaleX(0);
-    }
-
     .site-header {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 200;
-      padding: 28px 48px;
+      z-index: 220;
+      padding: 26px 44px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      background-color: var(--bg);
-      transition: background-color 0.3s ease;
+      pointer-events: none;
+    }
+
+    .site-header > * {
+      pointer-events: auto;
     }
 
     .brand-link {
@@ -157,14 +143,15 @@
 
     .menu-trigger {
       font-size: 0.875rem;
-      color: var(--muted);
+      color: var(--text);
+      opacity: 0.8;
       padding: 4px 2px;
-      transition: color 0.2s ease;
+      transition: opacity 0.2s ease;
     }
 
     .menu-trigger:hover,
     body.menu-open .menu-trigger {
-      color: var(--text);
+      opacity: 1;
     }
 
     .theme-toggle {
@@ -172,36 +159,38 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
+      color: var(--text);
+      opacity: 0.8;
       font-size: 1.125rem;
       line-height: 1;
-      transition: color 0.2s ease;
+      transition: opacity 0.2s ease;
     }
 
     .theme-toggle:hover {
-      color: var(--text);
+      opacity: 1;
     }
 
     .theme-toggle:focus-visible,
     .menu-trigger:focus-visible,
     .brand-link:focus-visible,
     .menu-link:focus-visible,
-    .photo-plate:focus-visible,
-    .lb-btn:focus-visible {
+    .filter-btn:focus-visible,
+    .grid-cell:focus-visible,
+    .modal-close:focus-visible {
       outline: 1.5px solid var(--text);
-      outline-offset: 4px;
+      outline-offset: 3px;
       border-radius: 2px;
     }
 
     .menu-overlay {
       position: fixed;
       inset: 0;
-      z-index: 150;
+      z-index: 180;
       background-color: var(--bg);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 96px 48px 48px;
+      padding: 96px 44px 48px;
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
@@ -241,254 +230,354 @@
       transform: translateX(10px);
     }
 
-    .photo-main {
-      width: 100%;
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 0 48px;
-    }
-
-    .photo-opener {
-      min-height: calc(100vh - 80px);
-      min-height: calc(100dvh - 80px);
-      padding-top: 80px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 28px;
-    }
-
-    .photo-heading {
-      font-family: var(--font-display);
-      font-size: clamp(3.4rem, 8.8vw, 7.6rem);
-      font-weight: 400;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
-      color: var(--text);
-      overflow: visible;
-      will-change: transform, opacity;
-    }
-
-    .photo-lead {
-      font-size: 1rem;
-      line-height: 1.65;
-      color: var(--muted);
-      max-width: 44ch;
-      will-change: transform, opacity;
-    }
-
-    .gallery-stream {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: 32px;
-      row-gap: clamp(72px, 11vh, 140px);
-      padding: 24px 0 120px;
-      align-items: start;
-    }
-
-    .photo-item {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      cursor: zoom-in;
-    }
-
-    .photo-item.span-wide {
-      grid-column: 1 / -1;
-    }
-
-    .photo-item.span-left {
-      grid-column: 1 / span 7;
-    }
-
-    .photo-item.span-right {
-      grid-column: 6 / span 7;
-      margin-top: clamp(24px, 7vh, 84px);
-    }
-
-    .photo-item.span-portrait-left {
-      grid-column: 2 / span 4;
-    }
-
-    .photo-item.span-portrait-right {
-      grid-column: 7 / span 5;
-      margin-top: clamp(36px, 9vh, 110px);
-    }
-
-    .photo-plate {
+    .bento-wrap {
       position: relative;
       width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg);
+    }
+
+    .bento-clip {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      clip-path: inset(0px 0px 0px 0px round 0px);
+      will-change: clip-path;
+    }
+
+    .bento-title-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    .bento-heading {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8.5vw, 7.5rem);
+      font-weight: 400;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      color: #F6F8F8;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.44);
+      overflow: visible;
+    }
+
+    .bento-sub {
+      margin-top: 8px;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      color: rgba(246, 248, 248, 0.84);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-caption-bar {
+      position: absolute;
+      left: 44px;
+      right: 44px;
+      bottom: calc(30vh + 14px);
+      z-index: 12;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 18px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(8px);
+      color: #F6F8F8;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-caption-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+      line-height: 1.24;
+    }
+
+    .hero-caption-meta {
+      font-size: 0.84375rem;
+      color: rgba(246, 248, 248, 0.82);
+    }
+
+    .bento-gallery {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      gap: 1vh;
+      grid-template-columns: repeat(3, 32.5vw);
+      grid-template-rows: repeat(4, 23vh);
+      justify-content: center;
+      align-content: center;
+      flex: none;
+    }
+
+    .bento-gallery.bento--final {
+      grid-template-columns: repeat(3, 100vw);
+      grid-template-rows: repeat(4, 50vh);
+      gap: 0px;
+    }
+
+    .bento-item {
+      position: relative;
+      overflow: hidden;
       background-color: var(--surface);
       border-radius: 3px;
-      overflow: hidden;
-      will-change: clip-path, transform;
+      will-change: transform;
     }
 
-    .photo-plate.ratio-wide {
-      aspect-ratio: 16 / 9;
-    }
-
-    .photo-plate.ratio-landscape {
-      aspect-ratio: 4 / 3;
-    }
-
-    .photo-plate.ratio-portrait {
-      aspect-ratio: 3 / 4;
-    }
-
-    .photo-media {
+    .bento-item img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      will-change: transform;
-      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .photo-item:hover .photo-media {
-      transform: scale(1.03);
+    .bento-item:nth-child(1) { grid-area: 1 / 1 / 3 / 2; }
+    .bento-item:nth-child(2) { grid-area: 1 / 2 / 2 / 3; }
+    .bento-item:nth-child(3) { grid-area: 2 / 2 / 4 / 3; }
+    .bento-item:nth-child(4) { grid-area: 1 / 3 / 3 / 4; }
+    .bento-item:nth-child(5) { grid-area: 3 / 1 / 4 / 2; }
+    .bento-item:nth-child(6) { grid-area: 3 / 3 / 5 / 4; }
+    .bento-item:nth-child(7) { grid-area: 4 / 1 / 5 / 2; }
+    .bento-item:nth-child(8) { grid-area: 4 / 2 / 5 / 3; }
+
+    .archive-section {
+      width: 100%;
+      margin-top: -26vh;
+      padding: 0 44px 96px;
+      position: relative;
+      z-index: 30;
     }
 
-    .photo-caption {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 20px;
-      will-change: opacity, transform;
-    }
-
-    .photo-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.15rem, 1.55vw, 1.45rem);
-      font-weight: 400;
-      line-height: 1.28;
-      color: var(--text);
-      overflow: visible;
-    }
-
-    .photo-meta {
-      font-size: 0.84375rem;
-      color: var(--muted);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .photo-footer {
-      border-top: 1px solid var(--border);
-      padding: 48px 0 64px;
+    .archive-bar {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 20px;
+      padding: 20px 0 22px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .footer-note {
+    .archive-label {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+      font-weight: 400;
+      line-height: 1.24;
+      color: var(--text);
+      overflow: visible;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .filter-btn {
       font-size: 0.875rem;
       color: var(--muted);
+      padding: 2px 0;
+      transition: color 0.2s ease;
     }
 
-    .footer-next {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3vw, 2.5rem);
-      line-height: 1.25;
+    .filter-btn:hover,
+    .filter-btn.is-active {
       color: var(--text);
-      transition: opacity 0.2s ease;
+      font-weight: 500;
     }
 
-    .footer-next:hover {
-      opacity: 0.72;
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-auto-rows: clamp(140px, 16vw, 230px);
+      grid-auto-flow: dense;
+      gap: 8px;
     }
 
-    .lightbox {
+    .grid-cell {
+      position: relative;
+      background-color: var(--surface);
+      border-radius: 3px;
+    }
+
+    .grid-cell.span-hero { grid-column: span 2; grid-row: span 2; }
+    .grid-cell.span-wide { grid-column: span 2; grid-row: span 1; }
+    .grid-cell.span-tall { grid-column: span 1; grid-row: span 2; }
+    .grid-cell.span-unit { grid-column: span 1; grid-row: span 1; }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 3px;
+      overflow: hidden;
+      cursor: zoom-in;
+      background-color: var(--surface);
+    }
+
+    .flip-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .grid-cell:hover .flip-card img {
+      transform: scale(1.04);
+    }
+
+    .flip-card-meta {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 14px 11px;
+      background: linear-gradient(to top, rgba(8, 18, 18, 0.84), transparent);
+      color: #F6F8F8;
+      font-size: 0.8125rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .grid-cell:hover .flip-card-meta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .flip-card-loc {
+      color: rgba(246, 248, 248, 0.72);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .flip-modal {
       position: fixed;
       inset: 0;
-      z-index: 300;
-      background-color: var(--backdrop);
+      z-index: 1000;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 28px 48px 36px;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    .lightbox.is-open {
-      opacity: 1;
-      visibility: visible;
+    .flip-modal.is-active {
       pointer-events: auto;
     }
 
-    .lb-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+    .flip-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: var(--backdrop);
+      opacity: 0;
     }
 
-    .lb-counter {
-      font-size: 0.875rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .lb-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .lb-btn {
-      font-size: 0.875rem;
-      color: var(--muted);
-      padding: 4px 2px;
-      transition: color 0.2s ease;
-    }
-
-    .lb-btn:hover {
-      color: var(--text);
-    }
-
-    .lb-stage {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 0;
-    }
-
-    .lb-img {
+    .flip-target {
+      position: relative;
+      z-index: 2;
+      width: min(1080px, 88vw);
+      height: min(740px, 82vh);
+      aspect-ratio: 4 / 3;
       max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 3px;
-      display: block;
+      max-height: 82vh;
     }
 
-    .lb-caption {
+    .flip-target .flip-card {
+      cursor: zoom-out;
+      border-radius: 4px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.5);
+    }
+
+    .flip-target .flip-card img {
+      transform: none !important;
+    }
+
+    .flip-target .flip-card-meta {
+      opacity: 1;
+      transform: none;
+      padding: 28px 20px 16px;
+      font-size: 0.9375rem;
+    }
+
+    .modal-close {
+      position: fixed;
+      top: 26px;
+      right: 44px;
+      z-index: 1010;
+      font-size: 0.875rem;
+      color: #F6F8F8;
+      opacity: 0;
+      padding: 6px 2px;
+      transition: opacity 0.2s ease;
+    }
+
+    .flip-modal.is-active .modal-close {
+      opacity: 0.82;
+    }
+
+    .modal-close:hover {
+      opacity: 1;
+    }
+
+    .photo-footer {
+      margin-top: 72px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 24px;
-    }
-
-    .lb-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.4vw, 2rem);
-      line-height: 1.26;
-      color: var(--text);
-    }
-
-    .lb-meta {
+      gap: 20px;
       font-size: 0.875rem;
       color: var(--muted);
     }
 
-    @media (max-width: 860px) {
+    .photo-next {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+      color: var(--text);
+      transition: opacity 0.2s ease;
+    }
+
+    .photo-next:hover {
+      opacity: 0.72;
+    }
+
+    @media (max-width: 1100px) {
+      .flip-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: clamp(135px, 20vw, 210px);
+      }
+    }
+
+    @media (max-width: 760px) {
       .site-header {
-        padding: 20px 22px;
+        padding: 18px 20px;
       }
 
       .brand-link svg,
@@ -497,45 +586,49 @@
       }
 
       .menu-overlay {
-        padding: 88px 22px 40px;
+        padding: 88px 20px 40px;
       }
 
-      .photo-main {
-        padding: 0 22px;
+      .hero-caption-bar {
+        left: 20px;
+        right: 20px;
+        padding: 0 12px;
       }
 
-      .photo-opener {
-        min-height: auto;
-        padding: 120px 0 64px;
+      .archive-section {
+        margin-top: -22vh;
+        padding: 0 20px 72px;
       }
 
-      .gallery-stream {
-        grid-template-columns: 1fr;
-        row-gap: 52px;
-        padding-bottom: 84px;
+      .flip-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: clamp(130px, 34vw, 190px);
+        gap: 6px;
       }
 
-      .photo-item.span-wide,
-      .photo-item.span-left,
-      .photo-item.span-right,
-      .photo-item.span-portrait-left,
-      .photo-item.span-portrait-right {
-        grid-column: 1 / -1;
-        margin-top: 0;
+      .grid-cell.span-hero,
+      .grid-cell.span-wide {
+        grid-column: span 2;
+        grid-row: span 1;
       }
 
-      .photo-plate.ratio-wide,
-      .photo-plate.ratio-landscape {
-        aspect-ratio: 4 / 3;
+      .grid-cell.span-tall {
+        grid-column: span 1;
+        grid-row: span 2;
       }
 
-      .photo-caption {
-        flex-direction: column;
-        gap: 2px;
+      .flip-modal {
+        padding: 20px;
       }
 
-      .lightbox {
-        padding: 22px;
+      .flip-target {
+        width: 100%;
+        height: auto;
+      }
+
+      .modal-close {
+        top: 18px;
+        right: 20px;
       }
     }
   </style>
@@ -553,11 +646,7 @@
     </defs>
   </svg>
 
-  <div class="scroll-hairline" aria-hidden="true">
-    <div class="scroll-hairline-fill" id="scroll-hairline-fill"></div>
-  </div>
-
-  <header class="site-header" id="site-header">
+  <header class="site-header">
     <a class="brand-link" id="brand-link" href="/" aria-label="Ayaan Ahmed home">
       <img
         class="brand-img"
@@ -583,54 +672,85 @@
     </nav>
   </div>
 
-  <main class="photo-main">
-    <section class="photo-opener">
-      <h1 class="photo-heading" id="photo-heading">Photography</h1>
-      <p class="photo-lead" id="photo-lead">
-        Landscapes, cities, architecture, and quiet studies—emerging into view as you move down the page.
-      </p>
-    </section>
+  <main>
+    <div class="bento-wrap" id="bento-wrap">
+      <div class="bento-clip" id="bento-clip">
+        <div class="bento-title-layer" id="bento-title-layer">
+          <h1 class="bento-heading">Photography</h1>
+          <span class="bento-sub">Scroll to enter</span>
+        </div>
+        <div class="bento-gallery" id="bento-gallery"></div>
+      </div>
 
-    <section class="gallery-stream" id="gallery-stream" aria-label="Photography gallery"></section>
-
-    <footer class="photo-footer">
-      <span class="footer-note">Selected frames &middot; Ayaan Ahmed</span>
-      <a class="footer-next" href="/graphic-design">Graphic Design</a>
-    </footer>
-  </main>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer">
-    <div class="lb-top">
-      <span class="lb-counter" id="lb-counter">01 / 06</span>
-      <div class="lb-controls">
-        <button type="button" class="lb-btn" id="lb-prev" aria-label="Previous photograph">Prev</button>
-        <button type="button" class="lb-btn" id="lb-next" aria-label="Next photograph">Next</button>
-        <button type="button" class="lb-btn" id="lb-close" aria-label="Close viewer">Close</button>
+      <div class="hero-caption-bar" id="hero-caption-bar">
+        <span class="hero-caption-title">Endless Ocean</span>
+        <span class="hero-caption-meta">Abu Dhabi &middot; Featured Frame</span>
       </div>
     </div>
 
-    <div class="lb-stage">
-      <img class="lb-img" id="lb-img" src="" alt="">
-    </div>
+    <section class="archive-section" aria-label="Photography archive">
+      <div class="archive-bar">
+        <h2 class="archive-label">Selected Frames</h2>
+        <div class="filter-group" role="tablist" aria-label="Filter photographs">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="cities" role="tab" aria-selected="false">Cities</button>
+          <button type="button" class="filter-btn" data-filter="landscapes" role="tab" aria-selected="false">Landscapes</button>
+          <button type="button" class="filter-btn" data-filter="studies" role="tab" aria-selected="false">Studies</button>
+        </div>
+      </div>
 
-    <div class="lb-caption">
-      <span class="lb-title" id="lb-title"></span>
-      <span class="lb-meta" id="lb-meta"></span>
-    </div>
+      <div class="flip-grid" id="flip-grid"></div>
+
+      <footer class="photo-footer">
+        <span>Ayaan Ahmed</span>
+        <a class="photo-next" href="/graphic-design">Graphic Design</a>
+      </footer>
+    </section>
+  </main>
+
+  <div class="flip-modal" id="flip-modal" role="dialog" aria-modal="true" aria-label="Photograph view">
+    <div class="flip-overlay" id="flip-overlay"></div>
+    <button type="button" class="modal-close" id="modal-close">Close</button>
+    <div class="flip-target" id="flip-target"></div>
   </div>
 
   <script>
     (function () {
-      gsap.registerPlugin(ScrollTrigger);
+      gsap.registerPlugin(ScrollTrigger, Flip);
       gsap.config({ force3D: true });
 
+      const BENTO_SEEDS = [
+        'ayaan-bento-01',
+        'ayaan-bento-02',
+        'ayaan-bento-03',
+        'ayaan-bento-04',
+        'ayaan-bento-05',
+        'ayaan-bento-06',
+        'ayaan-bento-07',
+        'ayaan-bento-08'
+      ];
+
       const PHOTOS = [
-        { title: 'Endless Ocean', meta: 'Abu Dhabi', layout: 'span-wide', ratio: 'ratio-wide', image: '' },
-        { title: 'Queen Street Dusk', meta: 'Toronto', layout: 'span-left', ratio: 'ratio-landscape', image: '' },
-        { title: 'Glass & Brass', meta: 'Study', layout: 'span-portrait-right', ratio: 'ratio-portrait', image: '' },
-        { title: 'Coastal Ridge', meta: 'Field Notes', layout: 'span-right', ratio: 'ratio-landscape', image: '' },
-        { title: 'Overhead Transit', meta: 'Tokyo', layout: 'span-portrait-left', ratio: 'ratio-portrait', image: '' },
-        { title: 'Last Light Over the Basin', meta: 'Archive', layout: 'span-wide', ratio: 'ratio-wide', image: '' }
+        { title: 'Queen Street Dusk', meta: 'Toronto', series: 'cities', span: 'span-hero', seed: 'ayaan-photo-02' },
+        { title: 'Glass & Brass', meta: 'Study', series: 'studies', span: 'span-wide', seed: 'ayaan-photo-03' },
+        { title: 'Coastal Ridge', meta: 'Field Notes', series: 'landscapes', span: 'span-tall', seed: 'ayaan-photo-04' },
+        { title: 'Overhead Transit', meta: 'Tokyo', series: 'cities', span: 'span-unit', seed: 'ayaan-photo-05' },
+        { title: 'Basin Light', meta: 'Archive', series: 'landscapes', span: 'span-unit', seed: 'ayaan-photo-06' },
+        { title: 'McCaul Facade', meta: 'Toronto', series: 'cities', span: 'span-wide', seed: 'ayaan-photo-07' },
+        { title: 'Salt Horizon', meta: 'Gulf', series: 'landscapes', span: 'span-unit', seed: 'ayaan-photo-08' },
+        { title: 'Signal Tower', meta: 'Shinjuku', series: 'cities', span: 'span-tall', seed: 'ayaan-photo-09' },
+        { title: 'Paper & Shadow', meta: 'Studio', series: 'studies', span: 'span-hero', seed: 'ayaan-photo-10' },
+        { title: 'Dune Crest', meta: 'Liwa', series: 'landscapes', span: 'span-wide', seed: 'ayaan-photo-11' },
+        { title: 'Pier Reflection', meta: 'Harbourfront', series: 'cities', span: 'span-unit', seed: 'ayaan-photo-12' },
+        { title: 'Contact 013', meta: 'Roll', series: 'studies', span: 'span-unit', seed: 'ayaan-photo-13' },
+        { title: 'Yonge Corridors', meta: 'Toronto', series: 'cities', span: 'span-wide', seed: 'ayaan-photo-14' },
+        { title: 'Tide Line', meta: 'Coast', series: 'landscapes', span: 'span-unit', seed: 'ayaan-photo-15' },
+        { title: 'Concrete Chord', meta: 'Study', series: 'studies', span: 'span-tall', seed: 'ayaan-photo-16' },
+        { title: 'Night Overpass', meta: 'Dubai', series: 'cities', span: 'span-unit', seed: 'ayaan-photo-17' },
+        { title: 'High Ridge', meta: 'Travel', series: 'landscapes', span: 'span-unit', seed: 'ayaan-photo-18' },
+        { title: 'Frame 019', meta: 'Archive', series: 'studies', span: 'span-wide', seed: 'ayaan-photo-19' },
+        { title: 'Spadina Tram', meta: 'Toronto', series: 'cities', span: 'span-unit', seed: 'ayaan-photo-20' },
+        { title: 'Mist Bank', meta: 'North', series: 'landscapes', span: 'span-wide', seed: 'ayaan-photo-21' }
       ];
 
       const SVG_LOGO_URL = 'https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg';
@@ -643,23 +763,25 @@
       const menuLinks = Array.from(menuOverlay.querySelectorAll('.menu-link'));
       const themeToggleBtn = document.getElementById('theme-toggle');
       const themeIcon = document.getElementById('theme-icon');
-      const streamEl = document.getElementById('gallery-stream');
-      const hairlineFill = document.getElementById('scroll-hairline-fill');
+      const bentoWrap = document.getElementById('bento-wrap');
+      const bentoClip = document.getElementById('bento-clip');
+      const bentoGallery = document.getElementById('bento-gallery');
+      const bentoTitleLayer = document.getElementById('bento-title-layer');
+      const heroCaptionBar = document.getElementById('hero-caption-bar');
+      const flipGrid = document.getElementById('flip-grid');
+      const flipModal = document.getElementById('flip-modal');
+      const flipOverlay = document.getElementById('flip-overlay');
+      const flipTarget = document.getElementById('flip-target');
+      const modalClose = document.getElementById('modal-close');
 
       function applyTheme(theme) {
         rootHtml.setAttribute('data-theme', theme);
         themeIcon.className = theme === 'dark' ? 'ph ph-sun' : 'ph ph-moon';
-        try {
-          localStorage.setItem('ayaan-theme', theme);
-        } catch (err) {}
+        try { localStorage.setItem('ayaan-theme', theme); } catch (err) {}
       }
 
       const savedTheme = (function () {
-        try {
-          return localStorage.getItem('ayaan-theme');
-        } catch (err) {
-          return null;
-        }
+        try { return localStorage.getItem('ayaan-theme'); } catch (err) { return null; }
       })();
       applyTheme(savedTheme === 'light' ? 'light' : 'dark');
 
@@ -671,15 +793,11 @@
 
       function initSVGLogo() {
         fetch(SVG_LOGO_URL)
-          .then(function (res) {
-            if (!res.ok) throw new Error('logo fetch failed');
-            return res.text();
-          })
+          .then(function (res) { if (!res.ok) throw new Error(); return res.text(); })
           .then(function (svgText) {
             const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
             const svg = doc.querySelector('svg');
             if (!svg) return;
-
             svg.removeAttribute('width');
             svg.removeAttribute('height');
             svg.setAttribute('aria-hidden', 'true');
@@ -689,10 +807,8 @@
               el.setAttribute('stroke', 'currentColor');
               el.setAttribute('stroke-width', '0');
             });
-
             brandLink.innerHTML = '';
             brandLink.appendChild(svg);
-
             if (!shapes.length) return;
             shapes.forEach(function (el) {
               if (typeof el.getTotalLength === 'function') {
@@ -700,11 +816,9 @@
                 gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, strokeWidth: 1.5, fillOpacity: 0 });
               }
             });
-
             gsap.timeline({ delay: 0.08 })
               .to(shapes, { strokeDashoffset: 0, duration: 0.75, stagger: 0.03, ease: 'power2.inOut' })
               .to(shapes, { fillOpacity: 1, strokeWidth: 0, duration: 0.35, stagger: 0.02, ease: 'power2.out' }, '-=0.35');
-
             let hoverTl = null;
             brandLink.addEventListener('mouseenter', function () {
               if (hoverTl) hoverTl.kill();
@@ -712,17 +826,12 @@
                 .to(shapes, { y: -3, opacity: 0.42, duration: 0.22, stagger: 0.02, ease: 'power2.out' })
                 .to(shapes, { y: 0, opacity: 1, duration: 0.36, stagger: 0.02, ease: 'expo.out' }, 0.12);
             });
-
             brandLink.addEventListener('click', function (e) {
               e.preventDefault();
               const dest = brandLink.getAttribute('href');
               if (hoverTl) hoverTl.kill();
               gsap.to(shapes, {
-                y: -6,
-                opacity: 0,
-                duration: 0.26,
-                stagger: 0.015,
-                ease: 'power2.in',
+                y: -6, opacity: 0, duration: 0.26, stagger: 0.015, ease: 'power2.in',
                 onComplete: function () { window.location.href = dest; }
               });
             });
@@ -740,208 +849,222 @@
         menuTrigger.textContent = menuOpen ? 'Close' : 'Menu';
         menuTrigger.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
         menuOverlay.setAttribute('aria-hidden', menuOpen ? 'false' : 'true');
-
         gsap.killTweensOf([menuOverlay, menuLinks]);
         if (menuOpen) {
           menuOverlay.classList.add('is-open');
           gsap.to(menuOverlay, { opacity: 1, duration: 0.32, ease: 'power2.out' });
           gsap.fromTo(menuLinks, { y: 18, opacity: 0 }, {
-            y: 0,
-            opacity: 1,
-            duration: 0.55,
-            stagger: 0.055,
-            delay: 0.06,
-            ease: 'expo.out',
-            clearProps: 'transform'
+            y: 0, opacity: 1, duration: 0.55, stagger: 0.055, delay: 0.06, ease: 'expo.out', clearProps: 'transform'
           });
         } else {
           gsap.to(menuLinks, { y: -10, opacity: 0, duration: 0.2, stagger: 0.02, ease: 'power2.in' });
           gsap.to(menuOverlay, {
-            opacity: 0,
-            duration: 0.26,
-            delay: 0.06,
-            ease: 'power2.inOut',
+            opacity: 0, duration: 0.26, delay: 0.06, ease: 'power2.inOut',
             onComplete: function () { menuOverlay.classList.remove('is-open'); }
           });
         }
       }
       menuTrigger.addEventListener('click', function () { toggleMenu(); });
 
-      function buildPlateDataURI(index, ratioClass) {
-        const w = ratioClass === 'ratio-portrait' ? 900 : 1400;
-        const h = ratioClass === 'ratio-portrait' ? 1200 : ratioClass === 'ratio-wide' ? 788 : 1050;
-        const shadeA = index % 2 === 0 ? '142c2c' : '102424';
-        const shadeB = index % 3 === 0 ? '254949' : '1c3a3a';
-        const svg =
-          '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
-            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-              '<stop offset="0%" stop-color="#' + shadeA + '"/>' +
-              '<stop offset="100%" stop-color="#' + shadeB + '"/>' +
-            '</linearGradient></defs>' +
-            '<rect width="' + w + '" height="' + h + '" fill="url(#g)"/>' +
-            '<line x1="0" y1="' + Math.round(h * 0.62) + '" x2="' + w + '" y2="' + Math.round(h * 0.58) + '" stroke="#8AA3A1" stroke-opacity="0.22" stroke-width="1.5"/>' +
-            '<circle cx="' + Math.round(w * 0.68) + '" cy="' + Math.round(h * 0.34) + '" r="' + Math.round(Math.min(w, h) * 0.09) + '" fill="none" stroke="#DCE6E5" stroke-opacity="0.25" stroke-width="1.5"/>' +
-          '</svg>';
-        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-      }
-
-      const resolvedPhotos = PHOTOS.map(function (item, idx) {
-        return {
-          title: item.title,
-          meta: item.meta,
-          layout: item.layout,
-          ratio: item.ratio,
-          src: item.image || buildPlateDataURI(idx, item.ratio)
-        };
-      });
-
-      streamEl.innerHTML = resolvedPhotos.map(function (item, idx) {
+      bentoGallery.innerHTML = BENTO_SEEDS.map(function (seed, i) {
         return (
-          '<article class="photo-item ' + item.layout + '" data-idx="' + idx + '" tabindex="0" role="button" aria-label="Open ' + item.title + '">' +
-            '<div class="photo-plate ' + item.ratio + '">' +
-              '<img class="photo-media" src="' + item.src + '" alt="' + item.title + '" loading="' + (idx < 2 ? 'eager' : 'lazy') + '" decoding="async">' +
-            '</div>' +
-            '<div class="photo-caption">' +
-              '<h2 class="photo-title">' + item.title + '</h2>' +
-              '<span class="photo-meta">' + item.meta + '</span>' +
-            '</div>' +
-          '</article>'
+          '<div class="bento-item">' +
+            '<img src="https://picsum.photos/seed/' + seed + '/1400/950" alt="Featured frame ' + (i + 1) + '" loading="eager" decoding="async">' +
+          '</div>'
         );
       }).join('');
 
-      gsap.fromTo(['#photo-heading', '#photo-lead'], { y: 18, opacity: 0 }, {
-        y: 0,
-        opacity: 1,
-        duration: 0.95,
-        stagger: 0.1,
-        ease: 'expo.out'
-      });
-
-      gsap.to(hairlineFill, {
-        scaleX: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: document.documentElement,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: true
+      let bentoCtx = null;
+      function buildBentoScroll() {
+        if (bentoCtx) {
+          bentoCtx.revert();
+          bentoCtx = null;
         }
-      });
+        bentoGallery.classList.remove('bento--final');
+        const items = bentoGallery.querySelectorAll('.bento-item');
+        const sideInset = window.innerWidth <= 760 ? '20px' : '44px';
+        const topInset = window.innerWidth <= 760 ? '68px' : '82px';
+        const bottomInset = window.innerWidth <= 760 ? '24vh' : '29vh';
 
-      streamEl.querySelectorAll('.photo-item').forEach(function (item) {
-        const plate = item.querySelector('.photo-plate');
-        const img = item.querySelector('.photo-media');
-        const caption = item.querySelector('.photo-caption');
+        bentoCtx = gsap.context(function () {
+          bentoGallery.classList.add('bento--final');
+          const finalState = Flip.getState(items);
+          bentoGallery.classList.remove('bento--final');
 
-        gsap.fromTo(plate, { clipPath: 'inset(14% 0% 0% 0%)', y: 28 }, {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          y: 0,
-          duration: 1.05,
-          ease: 'expo.out',
-          clearProps: 'clipPath',
-          scrollTrigger: {
-            trigger: item,
-            start: 'top 86%',
-            once: true
-          }
-        });
+          const flipAnim = Flip.to(finalState, {
+            simple: true,
+            duration: 1,
+            ease: 'power2.inOut'
+          });
 
-        gsap.fromTo(img, { scale: 1.09 }, {
-          scale: 1,
-          duration: 1.25,
-          ease: 'expo.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: item,
-            start: 'top 86%',
-            once: true
-          }
-        });
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: bentoWrap,
+              start: 'top top',
+              end: '+=185%',
+              scrub: true,
+              pin: true,
+              anticipatePin: 1
+            }
+          });
 
-        gsap.fromTo(caption, { opacity: 0, y: 10 }, {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          delay: 0.14,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: item,
-            start: 'top 86%',
-            once: true
-          }
-        });
-      });
+          tl.to(bentoTitleLayer, { opacity: 0, y: -24, duration: 0.35, ease: 'power1.in' }, 0);
+          tl.add(flipAnim, 0);
+          tl.to(bentoClip, {
+            clipPath: 'inset(' + topInset + ' ' + sideInset + ' ' + bottomInset + ' ' + sideInset + ' round 4px)',
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 1.05);
+          tl.to(heroCaptionBar, {
+            opacity: 1,
+            y: 0,
+            duration: 0.35,
+            ease: 'power2.out'
+          }, 1.35);
 
-      const lightbox = document.getElementById('lightbox');
-      const lbImg = document.getElementById('lb-img');
-      const lbCounter = document.getElementById('lb-counter');
-      const lbTitle = document.getElementById('lb-title');
-      const lbMeta = document.getElementById('lb-meta');
-      let currentLbIdx = 0;
-
-      function renderLightbox(idx) {
-        currentLbIdx = (idx + resolvedPhotos.length) % resolvedPhotos.length;
-        const item = resolvedPhotos[currentLbIdx];
-        lbCounter.textContent = String(currentLbIdx + 1).padStart(2, '0') + ' / ' + String(resolvedPhotos.length).padStart(2, '0');
-        lbTitle.textContent = item.title;
-        lbMeta.textContent = item.meta;
-        gsap.fromTo(lbImg, { opacity: 0.35, scale: 0.985 }, {
-          opacity: 1,
-          scale: 1,
-          duration: 0.35,
-          ease: 'power3.out',
-          onStart: function () {
-            lbImg.src = item.src;
-            lbImg.alt = item.title;
-          }
+          return function () {
+            gsap.set([items, bentoTitleLayer, bentoClip, heroCaptionBar], { clearProps: 'all' });
+          };
         });
       }
 
-      function openLightbox(idx) {
-        renderLightbox(idx);
-        body.classList.add('lightbox-open');
-        lightbox.classList.add('is-open');
-        gsap.fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: 'power2.out' });
-      }
+      let activeCard = null;
+      let activeParent = null;
+      let isFlipping = false;
 
-      function closeLightbox() {
-        gsap.to(lightbox, {
-          opacity: 0,
-          duration: 0.22,
-          ease: 'power2.in',
+      function openFlipModal(card) {
+        if (isFlipping || activeCard) return;
+        isFlipping = true;
+        activeCard = card;
+        activeParent = card.parentElement;
+
+        const state = Flip.getState(card);
+        flipTarget.appendChild(card);
+
+        body.classList.add('modal-open');
+        flipModal.classList.add('is-active');
+        gsap.set(flipModal, { autoAlpha: 1 });
+        gsap.to(flipOverlay, { opacity: 1, duration: 0.35, ease: 'power2.out' });
+
+        Flip.from(state, {
+          duration: 0.65,
+          ease: 'power2.inOut',
+          absolute: true,
           onComplete: function () {
-            lightbox.classList.remove('is-open');
-            body.classList.remove('lightbox-open');
+            isFlipping = false;
           }
         });
       }
 
-      streamEl.querySelectorAll('.photo-item').forEach(function (item) {
-        const idx = Number(item.getAttribute('data-idx'));
-        item.addEventListener('click', function () { openLightbox(idx); });
-        item.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openLightbox(idx);
+      function closeFlipModal() {
+        if (isFlipping || !activeCard || !activeParent) return;
+        isFlipping = true;
+        const card = activeCard;
+        const parent = activeParent;
+        activeCard = null;
+        activeParent = null;
+
+        const state = Flip.getState(card);
+        parent.appendChild(card);
+        gsap.set(card, { zIndex: 1002 });
+
+        gsap.to([flipModal, flipOverlay], {
+          autoAlpha: 0,
+          duration: 0.35,
+          ease: 'power2.inOut',
+          onComplete: function () {
+            flipModal.classList.remove('is-active');
+            body.classList.remove('modal-open');
           }
         });
-      });
 
-      document.getElementById('lb-prev').addEventListener('click', function () { renderLightbox(currentLbIdx - 1); });
-      document.getElementById('lb-next').addEventListener('click', function () { renderLightbox(currentLbIdx + 1); });
-      document.getElementById('lb-close').addEventListener('click', closeLightbox);
+        Flip.from(state, {
+          duration: 0.65,
+          ease: 'power2.inOut',
+          absolute: true,
+          onComplete: function () {
+            gsap.set(card, { zIndex: 'auto' });
+            isFlipping = false;
+          }
+        });
+      }
+
+      flipOverlay.addEventListener('click', closeFlipModal);
+      modalClose.addEventListener('click', closeFlipModal);
+
+      let activeFilter = 'all';
+      function renderArchive() {
+        if (activeCard) closeFlipModal();
+        const list = activeFilter === 'all'
+          ? PHOTOS
+          : PHOTOS.filter(function (p) { return p.series === activeFilter; });
+
+        flipGrid.innerHTML = list.map(function (p) {
+          return (
+            '<div class="grid-cell ' + p.span + '" tabindex="0" role="button" aria-label="Open ' + p.title + '">' +
+              '<div class="flip-card">' +
+                '<img src="https://picsum.photos/seed/' + p.seed + '/1000/750" alt="' + p.title + '" loading="lazy" decoding="async">' +
+                '<div class="flip-card-meta">' +
+                  '<span>' + p.title + '</span>' +
+                  '<span class="flip-card-loc">' + p.meta + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        flipGrid.querySelectorAll('.flip-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            if (activeCard === card) {
+              closeFlipModal();
+            } else {
+              openFlipModal(card);
+            }
+          });
+        });
+
+        flipGrid.querySelectorAll('.grid-cell').forEach(function (cell) {
+          cell.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              const card = cell.querySelector('.flip-card');
+              if (card) openFlipModal(card);
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(function (b) {
+            const match = b === btn;
+            b.classList.toggle('is-active', match);
+            b.setAttribute('aria-selected', match ? 'true' : 'false');
+          });
+          renderArchive();
+          ScrollTrigger.refresh();
+        });
+      });
 
       window.addEventListener('keydown', function (e) {
-        if (menuOpen && e.key === 'Escape') {
-          toggleMenu(false);
-          return;
-        }
-        if (lightbox.classList.contains('is-open')) {
-          if (e.key === 'Escape') closeLightbox();
-          else if (e.key === 'ArrowRight') renderLightbox(currentLbIdx + 1);
-          else if (e.key === 'ArrowLeft') renderLightbox(currentLbIdx - 1);
+        if (e.key === 'Escape') {
+          if (menuOpen) toggleMenu(false);
+          else if (activeCard) closeFlipModal();
         }
       });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          buildBentoScroll();
+          ScrollTrigger.refresh();
+        }, 160);
+      });
+
+      renderArchive();
+      buildBentoScroll();
     })();
   </script>
 </body>
