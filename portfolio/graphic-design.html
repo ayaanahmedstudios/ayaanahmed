@@ -309,10 +309,10 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: clamp(320px, 41vw, 580px);
+      width: clamp(340px, 44vw, 620px);
       aspect-ratio: 4 / 3;
-      max-height: 50vh;
-      margin-left: calc(clamp(320px, 41vw, 580px) / -2);
+      max-height: 54vh;
+      margin-left: calc(clamp(340px, 44vw, 620px) / -2);
       border-radius: 10px;
       background-color: var(--surface);
       overflow: hidden;
@@ -321,16 +321,17 @@
       cursor: pointer;
       visibility: hidden;
       pointer-events: none;
-      contain: layout style;
-      transition: border-color 0.25s ease;
+      transition: border-color 0.22s ease, box-shadow 0.28s ease;
     }
 
     .fan-plate.is-focused {
-      border-color: rgba(246, 248, 248, 0.24);
+      border-color: rgba(246, 248, 248, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
     }
 
     .fan-plate.is-focused:hover {
-      border-color: rgba(246, 248, 248, 0.58);
+      border-color: rgba(246, 248, 248, 0.65);
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.44);
     }
 
     .fan-img {
@@ -339,7 +340,7 @@
       object-fit: cover;
       display: block;
       pointer-events: none;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .fan-plate.is-focused:hover .fan-img {
@@ -351,10 +352,11 @@
       top: 14px;
       right: 14px;
       z-index: 4;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
       background-color: rgba(18, 36, 36, 0.72);
+      border: 1px solid rgba(246, 248, 248, 0.16);
       color: var(--text);
       display: inline-flex;
       align-items: center;
@@ -362,15 +364,22 @@
       font-size: 0.95rem;
       line-height: 1;
       opacity: 0;
-      transform: translate(-3px, 3px);
+      transform: translate(-2px, 2px);
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .fan-plate.is-focused:hover .plate-open-hint,
-    .fan-plate.is-focused:focus-visible .plate-open-hint {
-      opacity: 1;
+    .fan-stage.is-interactive .fan-plate.is-focused .plate-open-hint {
+      opacity: 0.68;
       transform: translate(0, 0);
+    }
+
+    .fan-stage.is-interactive .fan-plate.is-focused:hover .plate-open-hint,
+    .fan-stage.is-interactive .fan-plate.is-focused:focus-visible .plate-open-hint {
+      opacity: 1;
+      transform: translate(1px, -1px);
+      background-color: rgba(18, 36, 36, 0.92);
+      border-color: rgba(246, 248, 248, 0.45);
     }
 
     .fan-nav-arrow {
@@ -605,6 +614,11 @@
         max-height: 44vh;
         margin-left: calc(min(86vw, 420px) / -2);
         border-radius: 10px;
+        box-shadow: none;
+      }
+
+      .fan-plate.is-focused {
+        box-shadow: none;
       }
 
       .plate-open-hint,
@@ -616,13 +630,15 @@
 
       .mobile-title-wrap {
         position: absolute;
-        left: 24px;
-        right: 24px;
-        bottom: max(36px, env(safe-area-inset-bottom, 24px));
+        left: 0;
+        right: 0;
+        bottom: 0;
         z-index: 155;
         display: flex;
         justify-content: center;
         text-align: center;
+        padding: 64px 24px max(34px, env(safe-area-inset-bottom, 24px));
+        background: linear-gradient(to top, rgb(18, 36, 36) 0%, rgba(18, 36, 36, 0.88) 46%, rgba(18, 36, 36, 0.45) 74%, transparent 100%);
         opacity: 0;
         transform: translateY(10px);
         pointer-events: none;
@@ -630,6 +646,10 @@
       }
 
       .mobile-title-wrap.is-revealed {
+        pointer-events: none;
+      }
+
+      .mobile-title-wrap.is-revealed .mobile-title-link {
         pointer-events: auto;
       }
 
@@ -641,6 +661,7 @@
         letter-spacing: -0.02em;
         color: var(--text);
         max-width: 24ch;
+        padding: 6px 10px;
       }
     }
   </style>
@@ -733,9 +754,9 @@
       <footer class="stage-footer">
         <div>&copy; <span id="year-val"></span> Ayaan Ahmed</div>
         <div class="footer-right">
-          <a class="social-link" href="https://www.linkedin.com/in/ayaanahmedofficial/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <a class="social-link" href="https://www.linkedin.com/in/ayaanahmedstudios/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7.5 0h3.83v2.05h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.13V23h-4v-7.75c0-1.85-.03-4.23-2.58-4.23-2.58 0-2.98 2.02-2.98 4.1V23h-4V8z"/>
+              <path d="M5.37 2.5a2.38 2.38 0 1 0 0 4.75 2.38 2.38 0 0 0 0-4.75zM3.32 9.18h4.09v12.32H3.32V9.18zm6.66 0h3.92v1.69h.06c.55-1.03 1.88-2.12 3.87-2.12 4.14 0 4.9 2.72 4.9 6.27v6.48h-4.09v-5.75c0-1.37-.03-3.13-1.91-3.13-1.91 0-2.2 1.49-2.2 3.03v5.85H9.98V9.18z"/>
             </svg>
           </a>
           <a class="social-link" href="https://www.instagram.com/bluetigerincstudios/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
@@ -862,23 +883,24 @@
         heroDismissed = true;
         heroDismissTime = performance.now();
         if (cueTl) cueTl.kill();
+        fanStage.classList.add('is-interactive');
 
         gsap.to(stageScrim, {
           opacity: 0,
-          duration: 0.55,
+          duration: 0.5,
           ease: 'power2.out',
           onComplete: function () {
-            stageScrim.style.visibility = 'hidden';
+            stageScrim.style.display = 'none';
           }
         });
 
         gsap.to(heroTitleLayer, {
           opacity: 0,
           y: -18,
-          duration: 0.42,
+          duration: 0.4,
           ease: 'power2.out',
           onComplete: function () {
-            heroTitleLayer.style.visibility = 'hidden';
+            heroTitleLayer.style.display = 'none';
           }
         });
 
@@ -889,8 +911,8 @@
           gsap.to(stageBottom, {
             opacity: 1,
             y: 0,
-            duration: 0.52,
-            delay: 0.08,
+            duration: 0.5,
+            delay: 0.06,
             ease: 'expo.out'
           });
         } else {
@@ -898,8 +920,8 @@
           gsap.to(mobileTitleWrap, {
             opacity: 1,
             y: 0,
-            duration: 0.48,
-            delay: 0.08,
+            duration: 0.46,
+            delay: 0.06,
             ease: 'expo.out'
           });
         }
@@ -990,8 +1012,8 @@
       fanStage.innerHTML = PROJECTS.map(function (project, i) {
         const src = optimizeThumb(project.image);
         return (
-          '<a class="fan-plate" href="/portfolio/projects/' + project.slug + '" data-idx="' + i + '" aria-label="' + project.title + ' — ' + project.subtitle + '">' +
-            '<img class="fan-img" src="' + src + '" alt="' + project.title + '" loading="' + (i < 5 ? 'eager' : 'lazy') + '" decoding="async">' +
+          '<a class="fan-plate" href="/portfolio/projects/' + project.slug + '" data-idx="' + i + '" draggable="false" aria-label="' + project.title + ' — ' + project.subtitle + '">' +
+            '<img class="fan-img" src="' + src + '" alt="' + project.title + '" draggable="false" loading="' + (i < 5 ? 'eager' : 'lazy') + '" decoding="async">' +
             '<span class="plate-open-hint" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>' +
           '</a>'
         );
@@ -1022,12 +1044,14 @@
       let dragStartX = 0;
       let dragStartY = 0;
       let dragOriginPos = 0;
+      let dragStartTarget = null;
       let lastDragVal = 0;
       let lastDragTime = 0;
       let dragVelocity = 0;
+      let suppressNextClickUntil = 0;
       let isScrubbing = false;
-      let plateW = 480;
-      let plateH = 360;
+      let plateW = 500;
+      let plateH = 375;
       let lastWheelEvent = 0;
 
       const plateStates = plates.map(function () {
@@ -1070,18 +1094,18 @@
           gsap.fromTo(
             words,
             { x: d * 14, y: 5, opacity: 0 },
-            { x: 0, y: 0, opacity: 1, duration: 0.4, stagger: 0.024, ease: 'expo.out' }
+            { x: 0, y: 0, opacity: 1, duration: 0.38, stagger: 0.022, ease: 'expo.out' }
           );
           gsap.fromTo(
             activeSubtitleEl,
             { x: d * 8, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.32, delay: 0.04, ease: 'power3.out' }
+            { x: 0, opacity: 1, duration: 0.3, delay: 0.03, ease: 'power3.out' }
           );
           mobileTitleLink.textContent = p.title;
           gsap.fromTo(
             mobileTitleLink,
             { y: d * 10, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.34, ease: 'expo.out' }
+            { y: 0, opacity: 1, duration: 0.32, ease: 'expo.out' }
           );
         } else {
           mobileTitleLink.textContent = p.title;
@@ -1089,8 +1113,8 @@
       }
 
       function measureFan() {
-        plateW = plates[0].offsetWidth || (isMobileView() ? 320 : 480);
-        plateH = plates[0].offsetHeight || (isMobileView() ? 240 : 360);
+        plateW = plates[0].offsetWidth || (isMobileView() ? 320 : 500);
+        plateH = plates[0].offsetHeight || (isMobileView() ? 240 : 375);
         plates.forEach(function (el) {
           el.style.marginTop = (-plateH / 2) + 'px';
         });
@@ -1125,13 +1149,15 @@
           return { x: 0, y: y, z: z, rotX: rotX, rotY: 0, scale: scale, abs: abs };
         }
 
-        const centerGap = plateW * 0.68;
-        const sideGap = plateW * 0.27;
+        const centerGap = plateW * 0.72;
+        const sideGap = plateW * 0.25;
         let x = sign * (abs <= 1 ? abs * centerGap : centerGap + (abs - 1) * sideGap);
         let y = 0;
-        let z = -Math.min(abs, 4.5) * 95;
+        let z = 60 - Math.min(abs, 4.5) * 115;
         let rotY = Math.max(-40, Math.min(40, -offset * 24));
-        let scale = 1 - Math.min(abs, 4.5) * 0.07;
+        let scale = abs <= 1
+          ? 1 - abs * 0.18
+          : Math.max(0.62, 0.82 - (abs - 1) * 0.06);
 
         if (hoverProjIdx >= 0 && heroDismissed) {
           const hoverSlot = ringSlotForProject[hoverProjIdx];
@@ -1141,18 +1167,18 @@
             if (projIdx === hoverProjIdx) {
               if (abs < 0.35) {
                 y = -6;
-                z += 24;
+                z += 22;
                 scale = 1.02;
               } else {
                 rotY = 0;
                 y = -12;
-                z += 65;
-                scale = Math.max(scale, 0.96);
+                z += 85;
+                scale = Math.max(scale, 0.88);
               }
             } else if (relToHover < 0) {
-              x -= plateW * (abs < 0.35 ? 0 : 0.12);
+              x -= plateW * (abs < 0.35 ? 0 : 0.1);
             } else if (relToHover > 0) {
-              x += plateW * (abs < 0.35 ? 0 : 0.12);
+              x += plateW * (abs < 0.35 ? 0 : 0.1);
             }
           }
         }
@@ -1164,7 +1190,7 @@
         const mobile = isMobileView();
         const maxVisible = mobile ? 2.3 : 5.0;
         let needsMore = false;
-        const lerpRate = immediate ? 1 : 0.18;
+        const lerpRate = immediate ? 1 : 0.2;
 
         for (let i = 0; i < N; i++) {
           const t = computePlateTarget(i, currentPos, mobile ? -1 : hoveredProjIdx);
@@ -1199,13 +1225,15 @@
             s.scale += (t.scale - s.scale) * lerpRate;
 
             if (
-              Math.abs(t.x - s.x) > 0.25 ||
-              Math.abs(t.y - s.y) > 0.25 ||
-              Math.abs(t.rotX - s.rotX) > 0.15 ||
-              Math.abs(t.rotY - s.rotY) > 0.15 ||
+              Math.abs(t.x - s.x) > 0.3 ||
+              Math.abs(t.y - s.y) > 0.3 ||
+              Math.abs(t.rotX - s.rotX) > 0.2 ||
+              Math.abs(t.rotY - s.rotY) > 0.2 ||
               Math.abs(t.scale - s.scale) > 0.002
             ) {
               needsMore = true;
+            } else {
+              s.x = t.x; s.y = t.y; s.z = t.z; s.rotX = t.rotX; s.rotY = t.rotY; s.scale = t.scale;
             }
           }
 
@@ -1217,7 +1245,7 @@
           el.style.zIndex = (!mobile && i === hoveredProjIdx) ? '120' : String(Math.round(80 - t.abs * 14));
         }
 
-        const snapped = Math.abs(currentPos - Math.round(currentPos)) < 0.002 ? Math.round(currentPos) : currentPos;
+        const snapped = Math.abs(currentPos - Math.round(currentPos)) < 0.003 ? Math.round(currentPos) : currentPos;
         const normSlot = wrapSlot(snapped);
         const ratio = N > 1 ? normSlot / (N - 1) : 0;
         scrubberFill.style.transform = 'scaleX(' + Math.min(1, ratio).toFixed(4) + ')';
@@ -1240,8 +1268,8 @@
         const diff = targetPos - currentPos;
         let moving = false;
 
-        if (Math.abs(diff) > 0.002) {
-          currentPos += diff * 0.15;
+        if (Math.abs(diff) > 0.003) {
+          currentPos += diff * 0.17;
           moving = true;
         } else {
           currentPos = targetPos;
@@ -1259,7 +1287,7 @@
         snapTimer = setTimeout(function () {
           targetPos = Math.round(targetPos);
           startLoop();
-        }, typeof delay === 'number' ? delay : 140);
+        }, typeof delay === 'number' ? delay : 130);
       }
 
       function stepBy(delta) {
@@ -1267,6 +1295,14 @@
         clearTimeout(snapTimer);
         hoveredProjIdx = -1;
         targetPos = Math.round(targetPos) + delta;
+        startLoop();
+      }
+
+      function focusProjectByIdx(projIdx) {
+        hoveredProjIdx = -1;
+        const targetSlot = ringSlotForProject[projIdx];
+        const shortest = circularDelta(targetSlot, Math.round(currentPos));
+        targetPos = Math.round(currentPos) + shortest;
         startLoop();
       }
 
@@ -1302,7 +1338,7 @@
           return;
         }
 
-        if (now - heroDismissTime < 240) return;
+        if (now - heroDismissTime < 220) return;
 
         hoveredProjIdx = -1;
         clearTimeout(snapTimer);
@@ -1316,14 +1352,16 @@
         const clamped = Math.max(-44, Math.min(44, raw));
         targetPos += clamped * 0.0025;
         startLoop();
-        scheduleSnap(140);
+        scheduleSnap(130);
       }, { passive: false });
 
       fanViewport.addEventListener('pointerdown', function (e) {
-        if (menuOpen || e.target.closest('.fan-nav-arrow, .scroll-cue, .mobile-title-wrap')) return;
+        if (menuOpen || e.button > 0) return;
+        if (e.target.closest('.fan-nav-arrow, .scroll-cue, .mobile-title-link')) return;
         clearTimeout(snapTimer);
         isDragging = true;
         dragMoved = false;
+        dragStartTarget = e.target;
         hoveredProjIdx = -1;
         dragStartX = e.clientX;
         dragStartY = e.clientY;
@@ -1338,9 +1376,10 @@
           const mobile = isMobileView();
           const dx = e.clientX - dragStartX;
           const dy = e.clientY - dragStartY;
-          const primary = mobile ? (Math.abs(dy) >= Math.abs(dx) ? dy : dx) : dx;
+          const dist = Math.hypot(dx, dy);
+          const threshold = mobile ? 14 : 10;
 
-          if (Math.abs(primary) > 7) {
+          if (!dragMoved && dist > threshold) {
             dragMoved = true;
             if (!heroDismissed) {
               dismissHeroTitle();
@@ -1351,8 +1390,9 @@
             }
           }
 
-          if (!heroDismissed) return;
+          if (!dragMoved || !heroDismissed) return;
 
+          const primary = mobile ? (Math.abs(dy) >= Math.abs(dx) ? dy : dx) : dx;
           const now = performance.now();
           const curVal = mobile ? e.clientY : e.clientX;
           const dt = Math.max(8, now - lastDragTime);
@@ -1369,23 +1409,54 @@
         }
       });
 
-      window.addEventListener('pointerup', function () {
-        if (isDragging || isScrubbing) {
-          if (isDragging && heroDismissed && dragMoved) {
-            const momentum = Math.max(-1.2, Math.min(1.2, -dragVelocity * 0.55));
-            targetPos = Math.round(targetPos + momentum);
-            startLoop();
-          }
+      function endPointer(e, cancelled) {
+        if (!isDragging && !isScrubbing) return;
+
+        if (isDragging) {
+          const wasMoved = dragMoved;
+          const startEl = dragStartTarget;
           isDragging = false;
+          dragMoved = false;
+          dragStartTarget = null;
+
+          if (wasMoved) {
+            suppressNextClickUntil = performance.now() + 320;
+            if (heroDismissed) {
+              const momentum = Math.max(-1.2, Math.min(1.2, -dragVelocity * 0.55));
+              targetPos = Math.round(targetPos + momentum);
+              startLoop();
+            }
+            scheduleSnap(90);
+          } else if (!cancelled && e && e.pointerType === 'touch') {
+            suppressNextClickUntil = performance.now() + 400;
+            if (!heroDismissed) {
+              dismissHeroTitle();
+              return;
+            }
+            const plate = startEl ? startEl.closest('.fan-plate') : null;
+            if (plate) {
+              const projIdx = Number(plate.getAttribute('data-idx'));
+              if (projIdx === focusedProjIdx) {
+                window.location.href = plate.href;
+              } else {
+                focusProjectByIdx(projIdx);
+              }
+            }
+          }
+        }
+
+        if (isScrubbing) {
           isScrubbing = false;
           scheduleSnap(90);
         }
-      });
+      }
+
+      window.addEventListener('pointerup', function (e) { endPointer(e, false); });
+      window.addEventListener('pointercancel', function (e) { endPointer(e, true); });
 
       fanStage.addEventListener('click', function (e) {
-        if (dragMoved) {
+        if (performance.now() < suppressNextClickUntil) {
           e.preventDefault();
-          dragMoved = false;
           return;
         }
         const plate = e.target.closest('.fan-plate');
@@ -1398,11 +1469,7 @@
         const projIdx = Number(plate.getAttribute('data-idx'));
         if (projIdx !== focusedProjIdx) {
           e.preventDefault();
-          hoveredProjIdx = -1;
-          const targetSlot = ringSlotForProject[projIdx];
-          const shortest = circularDelta(targetSlot, Math.round(currentPos));
-          targetPos = Math.round(currentPos) + shortest;
-          startLoop();
+          focusProjectByIdx(projIdx);
         }
       });
 
