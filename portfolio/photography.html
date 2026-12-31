@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Photography — Ayaan Ahmed</title>
+  <meta name="robots" content="noimageindex">
+  <title>Photography / Ayaan Ahmed</title>
   <meta name="description" content="Photography archive by Ayaan Ahmed — landscapes, cities, architecture, and studies.">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,8 +15,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
   <style>
-    :root,
-    [data-theme="dark"] {
+    :root {
       --font-display: 'Faculty Glyphic', serif;
       --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
       --bg: rgb(18, 36, 36);
@@ -25,18 +25,8 @@
       --muted: #8AA3A1;
       --border: rgb(36, 67, 67);
       --surface: rgb(13, 27, 27);
-      --backdrop: rgba(8, 18, 18, 0.9);
-    }
-
-    [data-theme="light"] {
-      --bg: #F3F6F5;
-      --text: rgb(36, 67, 67);
-      --body: rgb(48, 86, 86);
-      --secondary: rgb(72, 112, 112);
-      --muted: rgb(104, 142, 142);
-      --border: #CFDFDF;
-      --surface: #E6EFEF;
-      --backdrop: rgba(18, 36, 36, 0.74);
+      --backdrop: rgba(8, 18, 18, 0.92);
+      --header-h: 72px;
     }
 
     ::selection {
@@ -58,6 +48,7 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
+      background-color: var(--bg);
     }
 
     body {
@@ -70,7 +61,6 @@
       min-height: 100vh;
       min-height: 100dvh;
       overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     body.menu-open,
@@ -91,22 +81,26 @@
       cursor: pointer;
     }
 
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
     .site-header {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
+      height: var(--header-h);
       z-index: 220;
-      padding: 26px 44px;
+      padding: 0 44px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      pointer-events: none;
-    }
-
-    .site-header > * {
-      pointer-events: auto;
+      background-color: var(--bg);
     }
 
     .brand-link {
@@ -114,71 +108,66 @@
       align-items: center;
       height: 24px;
       color: var(--text);
-      transition: color 0.3s ease;
     }
 
     .brand-link svg {
-      height: 22px;
+      height: 21px;
       width: auto;
       display: block;
       overflow: visible;
     }
 
     .brand-img {
-      height: 22px;
+      height: 21px;
       width: auto;
       display: block;
-      transition: filter 0.3s ease;
     }
 
-    [data-theme="light"] .brand-img {
-      filter: url(#teal-logo-filter);
-    }
-
-    .header-actions {
+    .desktop-nav {
       display: inline-flex;
       align-items: center;
-      gap: 18px;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--muted);
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .nav-link.is-active {
+      color: var(--text);
+      font-weight: 500;
     }
 
     .menu-trigger {
-      font-size: 0.875rem;
-      color: var(--text);
-      opacity: 0.8;
-      padding: 4px 2px;
-      transition: opacity 0.2s ease;
-    }
-
-    .menu-trigger:hover,
-    body.menu-open .menu-trigger {
-      opacity: 1;
-    }
-
-    .theme-toggle {
-      padding: 4px;
-      display: inline-flex;
+      display: none;
+      width: 36px;
+      height: 36px;
       align-items: center;
       justify-content: center;
       color: var(--text);
-      opacity: 0.8;
-      font-size: 1.125rem;
+      font-size: 1.35rem;
       line-height: 1;
-      transition: opacity 0.2s ease;
+      margin-right: -6px;
     }
 
-    .theme-toggle:hover {
-      opacity: 1;
-    }
-
-    .theme-toggle:focus-visible,
-    .menu-trigger:focus-visible,
     .brand-link:focus-visible,
+    .nav-link:focus-visible,
+    .menu-trigger:focus-visible,
     .menu-link:focus-visible,
-    .filter-btn:focus-visible,
     .grid-cell:focus-visible,
-    .modal-close:focus-visible {
+    .modal-close:focus-visible,
+    .footer-link:focus-visible,
+    .back-top-float:focus-visible {
       outline: 1.5px solid var(--text);
-      outline-offset: 3px;
+      outline-offset: 4px;
       border-radius: 2px;
     }
 
@@ -190,11 +179,10 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 96px 44px 48px;
+      padding: 96px 24px 48px;
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
-      transition: background-color 0.3s ease;
     }
 
     .menu-overlay.is-open {
@@ -205,13 +193,13 @@
     .menu-nav {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       max-width: 720px;
     }
 
     .menu-link {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5.5vw, 4.6rem);
+      font-size: clamp(2.25rem, 8.5vw, 3.6rem);
       font-weight: 400;
       line-height: 1.24;
       letter-spacing: -0.02em;
@@ -227,7 +215,7 @@
     }
 
     .menu-link:hover {
-      transform: translateX(10px);
+      transform: translateX(8px);
     }
 
     .bento-wrap {
@@ -262,49 +250,65 @@
       pointer-events: none;
       text-align: center;
       padding: 0 24px;
+      background: radial-gradient(circle at center, rgba(11, 23, 23, 0.44) 0%, rgba(11, 23, 23, 0.16) 44%, transparent 74%);
     }
 
     .bento-heading {
       font-family: var(--font-display);
-      font-size: clamp(3rem, 8.5vw, 7.5rem);
+      font-size: clamp(2.85rem, 8.2vw, 7.2rem);
       font-weight: 400;
-      line-height: 1.22;
+      line-height: 1.24;
       letter-spacing: -0.025em;
       color: #F6F8F8;
-      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.44);
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.36);
       overflow: visible;
+      pointer-events: auto;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
-    .bento-sub {
-      margin-top: 8px;
-      font-size: 0.875rem;
-      letter-spacing: 0.04em;
-      color: rgba(246, 248, 248, 0.84);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    .bento-heading .char {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .scroll-cue {
+      margin-top: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(246, 248, 248, 0.86);
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.32));
+      will-change: transform, opacity;
     }
 
     .hero-caption-bar {
       position: absolute;
       left: 44px;
       right: 44px;
-      bottom: calc(30vh + 14px);
+      bottom: calc(10vh + 14px);
       z-index: 12;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      padding: 0 18px;
+      padding: 28px 20px 14px;
+      background: linear-gradient(to top, rgba(8, 18, 18, 0.72), transparent);
+      border-bottom-left-radius: 3px;
+      border-bottom-right-radius: 3px;
       pointer-events: none;
       opacity: 0;
       transform: translateY(8px);
       color: #F6F8F8;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
     }
 
     .hero-caption-title {
       font-family: var(--font-display);
       font-size: clamp(1.25rem, 2.2vw, 1.85rem);
       line-height: 1.24;
+      pointer-events: auto;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     .hero-caption-meta {
@@ -357,69 +361,28 @@
 
     .archive-section {
       width: 100%;
-      margin-top: -26vh;
-      padding: 0 44px 96px;
+      margin-top: calc(-10vh + 8px);
+      padding: 0 44px;
       position: relative;
       z-index: 30;
-    }
-
-    .archive-bar {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-      padding: 20px 0 22px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .archive-label {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-      font-weight: 400;
-      line-height: 1.24;
-      color: var(--text);
-      overflow: visible;
-    }
-
-    .filter-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .filter-btn {
-      font-size: 0.875rem;
-      color: var(--muted);
-      padding: 2px 0;
-      transition: color 0.2s ease;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.is-active {
-      color: var(--text);
-      font-weight: 500;
     }
 
     .flip-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      grid-auto-rows: clamp(140px, 16vw, 230px);
-      grid-auto-flow: dense;
       gap: 8px;
     }
 
     .grid-cell {
       position: relative;
+      aspect-ratio: 16 / 9;
       background-color: var(--surface);
       border-radius: 3px;
     }
 
-    .grid-cell.span-hero { grid-column: span 2; grid-row: span 2; }
-    .grid-cell.span-wide { grid-column: span 2; grid-row: span 1; }
-    .grid-cell.span-tall { grid-column: span 1; grid-row: span 2; }
-    .grid-cell.span-unit { grid-column: span 1; grid-row: span 1; }
+    .grid-cell.span-6 { grid-column: span 6; }
+    .grid-cell.span-3 { grid-column: span 3; }
+    .grid-cell.span-2 { grid-column: span 2; }
 
     .flip-card {
       position: relative;
@@ -440,8 +403,15 @@
       will-change: transform;
     }
 
+    .img-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: transparent;
+    }
+
     .grid-cell:hover .flip-card img {
-      transform: scale(1.04);
+      transform: scale(1.035);
     }
 
     .flip-card-meta {
@@ -449,10 +419,10 @@
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 20px 14px 11px;
+      z-index: 3;
+      padding: 24px 14px 12px;
       background: linear-gradient(to top, rgba(8, 18, 18, 0.84), transparent);
       color: #F6F8F8;
-      font-size: 0.8125rem;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -463,12 +433,21 @@
       pointer-events: none;
     }
 
-    .grid-cell:hover .flip-card-meta {
+    .grid-cell:hover .flip-card-meta,
+    .grid-cell:focus-visible .flip-card-meta {
       opacity: 1;
       transform: translateY(0);
     }
 
+    .flip-card-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      line-height: 1.24;
+      color: #F6F8F8;
+    }
+
     .flip-card-loc {
+      font-size: 0.78125rem;
       color: rgba(246, 248, 248, 0.72);
       white-space: nowrap;
       flex-shrink: 0;
@@ -482,12 +461,12 @@
       align-items: center;
       justify-content: center;
       padding: 48px;
-      opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
     .flip-modal.is-active {
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -501,17 +480,15 @@
     .flip-target {
       position: relative;
       z-index: 2;
-      width: min(1080px, 88vw);
-      height: min(740px, 82vh);
-      aspect-ratio: 4 / 3;
-      max-width: 100%;
+      width: min(1160px, 90vw);
+      aspect-ratio: 16 / 9;
       max-height: 82vh;
     }
 
     .flip-target .flip-card {
       cursor: zoom-out;
-      border-radius: 4px;
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.5);
+      border-radius: 3px;
+      border: 1px solid var(--border);
     }
 
     .flip-target .flip-card img {
@@ -521,154 +498,206 @@
     .flip-target .flip-card-meta {
       opacity: 1;
       transform: none;
-      padding: 28px 20px 16px;
-      font-size: 0.9375rem;
+      padding: 32px 22px 16px;
+    }
+
+    .flip-target .flip-card-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+    }
+
+    .flip-target .flip-card-loc {
+      font-size: 0.875rem;
     }
 
     .modal-close {
       position: fixed;
-      top: 26px;
+      top: 24px;
       right: 44px;
       z-index: 1010;
       font-size: 0.875rem;
       color: #F6F8F8;
       opacity: 0;
       padding: 6px 2px;
-      transition: opacity 0.2s ease;
-    }
-
-    .flip-modal.is-active .modal-close {
-      opacity: 0.82;
     }
 
     .modal-close:hover {
-      opacity: 1;
+      opacity: 1 !important;
     }
 
-    .photo-footer {
-      margin-top: 72px;
-      padding-top: 28px;
+    .back-top-float {
+      position: fixed;
+      right: 32px;
+      bottom: 28px;
+      z-index: 160;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: rgba(13, 27, 27, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+    }
+
+    .back-top-float.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-top-float:hover {
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+    }
+
+    .site-footer {
+      margin-top: 64px;
+      padding: 24px 0 28px;
       border-top: 1px solid var(--border);
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      flex-wrap: wrap;
+      gap: 16px;
       font-size: 0.875rem;
       color: var(--muted);
     }
 
-    .photo-next {
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    .footer-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-link {
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
       color: var(--text);
-      transition: opacity 0.2s ease;
-    }
-
-    .photo-next:hover {
-      opacity: 0.72;
-    }
-
-    @media (max-width: 1100px) {
-      .flip-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-auto-rows: clamp(135px, 20vw, 210px);
-      }
     }
 
     @media (max-width: 760px) {
+      :root {
+        --header-h: 60px;
+      }
+
       .site-header {
-        padding: 18px 20px;
+        padding: 0 20px;
       }
 
       .brand-link svg,
       .brand-img {
-        height: 19px;
+        height: 18px;
       }
 
-      .menu-overlay {
-        padding: 88px 20px 40px;
+      .desktop-nav {
+        display: none;
+      }
+
+      .menu-trigger {
+        display: inline-flex;
+      }
+
+      .bento-heading {
+        font-size: clamp(2.4rem, 12vw, 3.6rem);
+      }
+
+      .scroll-cue {
+        margin-top: 18px;
       }
 
       .hero-caption-bar {
-        left: 20px;
-        right: 20px;
-        padding: 0 12px;
+        left: 16px;
+        right: 16px;
+        bottom: calc(10vh + 10px);
+        padding: 20px 14px 10px;
       }
 
       .archive-section {
-        margin-top: -22vh;
-        padding: 0 20px 72px;
+        margin-top: calc(-10vh + 8px);
+        padding: 0 16px;
       }
 
       .flip-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: clamp(130px, 34vw, 190px);
-        gap: 6px;
+        grid-template-columns: 1fr;
+        gap: 8px;
       }
 
-      .grid-cell.span-hero,
-      .grid-cell.span-wide {
-        grid-column: span 2;
-        grid-row: span 1;
-      }
-
-      .grid-cell.span-tall {
+      .grid-cell.span-6,
+      .grid-cell.span-3,
+      .grid-cell.span-2 {
         grid-column: span 1;
-        grid-row: span 2;
       }
 
       .flip-modal {
-        padding: 20px;
+        padding: 16px;
       }
 
       .flip-target {
         width: 100%;
-        height: auto;
       }
 
       .modal-close {
         top: 18px;
-        right: 20px;
+        right: 18px;
+      }
+
+      .back-top-float {
+        right: 18px;
+        bottom: 18px;
+        width: 38px;
+        height: 38px;
+      }
+
+      .site-footer {
+        margin-top: 40px;
+        padding: 20px 0 24px;
+        gap: 12px;
+      }
+
+      .footer-right {
+        gap: 16px;
       }
     }
   </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
-    <defs>
-      <filter id="teal-logo-filter" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values="
-          0 0 0 0 0.141
-          0 0 0 0 0.263
-          0 0 0 0 0.263
-          0 0 0 1 0" />
-      </filter>
-    </defs>
-  </svg>
-
   <header class="site-header">
     <a class="brand-link" id="brand-link" href="/" aria-label="Ayaan Ahmed home">
       <img
         class="brand-img"
-        src="https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg"
+        src="https://res.cloudinary.com/df3r2ffqp/image/upload/v1774636264/white_logo_transparent_background_limz7z.png"
         alt="Ayaan Ahmed"
+        onerror="this.onerror=null;this.src='https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg';"
       >
     </a>
 
-    <div class="header-actions">
-      <button type="button" class="menu-trigger" id="menu-trigger" aria-expanded="false" aria-controls="menu-overlay">Menu</button>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
-        <i class="ph ph-sun" id="theme-icon" aria-hidden="true"></i>
-      </button>
-    </div>
+    <nav class="desktop-nav" aria-label="Portfolio sections">
+      <a class="nav-link" href="/portfolio/graphic-design">Graphic Design</a>
+      <a class="nav-link is-active" href="/portfolio/photography" aria-current="page">Photography</a>
+      <a class="nav-link" href="/portfolio/videography">Videography</a>
+    </nav>
+
+    <button type="button" class="menu-trigger" id="menu-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
+      <i class="ph ph-list" id="menu-icon" aria-hidden="true"></i>
+    </button>
   </header>
 
   <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
-    <nav class="menu-nav" aria-label="Primary navigation">
+    <nav class="menu-nav" aria-label="Mobile navigation">
       <a class="menu-link" href="/">Home</a>
-      <a class="menu-link" href="/graphic-design">Graphic Design</a>
-      <a class="menu-link is-active" href="/photography" aria-current="page">Photography</a>
-      <a class="menu-link" href="/videography">Videography</a>
+      <a class="menu-link" href="/portfolio/graphic-design">Graphic Design</a>
+      <a class="menu-link is-active" href="/portfolio/photography" aria-current="page">Photography</a>
+      <a class="menu-link" href="/portfolio/videography">Videography</a>
     </nav>
   </div>
 
@@ -676,37 +705,43 @@
     <div class="bento-wrap" id="bento-wrap">
       <div class="bento-clip" id="bento-clip">
         <div class="bento-title-layer" id="bento-title-layer">
-          <h1 class="bento-heading">Photography</h1>
-          <span class="bento-sub">Scroll to enter</span>
+          <h1 class="bento-heading" id="bento-heading">Photography</h1>
+          <span class="scroll-cue" id="scroll-cue" aria-hidden="true">
+            <svg width="18" height="32" viewBox="0 0 18 32" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="9" y1="1" x2="9" y2="29"></line>
+              <polyline points="3.5 23.5 9 29.5 14.5 23.5"></polyline>
+            </svg>
+          </span>
         </div>
         <div class="bento-gallery" id="bento-gallery"></div>
       </div>
 
       <div class="hero-caption-bar" id="hero-caption-bar">
         <span class="hero-caption-title">Endless Ocean</span>
-        <span class="hero-caption-meta">Abu Dhabi &middot; Featured Frame</span>
+        <span class="hero-caption-meta">Abu Dhabi</span>
       </div>
     </div>
 
-    <section class="archive-section" aria-label="Photography archive">
-      <div class="archive-bar">
-        <h2 class="archive-label">Selected Frames</h2>
-        <div class="filter-group" role="tablist" aria-label="Filter photographs">
-          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="filter-btn" data-filter="cities" role="tab" aria-selected="false">Cities</button>
-          <button type="button" class="filter-btn" data-filter="landscapes" role="tab" aria-selected="false">Landscapes</button>
-          <button type="button" class="filter-btn" data-filter="studies" role="tab" aria-selected="false">Studies</button>
-        </div>
-      </div>
-
+    <section class="archive-section" aria-label="Photography gallery">
       <div class="flip-grid" id="flip-grid"></div>
 
-      <footer class="photo-footer">
-        <span>Ayaan Ahmed</span>
-        <a class="photo-next" href="/graphic-design">Graphic Design</a>
+      <footer class="site-footer">
+        <div>&copy; <span id="year"></span> Ayaan Ahmed</div>
+        <div class="footer-right">
+          <a class="footer-link" href="/portfolio/graphic-design">Graphic Design</a>
+          <a class="footer-link" href="/portfolio/videography">Videography</a>
+          <a class="footer-link" href="https://www.instagram.com/bluetigerincstudios/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
       </footer>
     </section>
   </main>
+
+  <button type="button" class="back-top-float" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="8" y1="13" x2="8" y2="3"></line>
+      <polyline points="3.5 7.5 8 3 12.5 7.5"></polyline>
+    </svg>
+  </button>
 
   <div class="flip-modal" id="flip-modal" role="dialog" aria-modal="true" aria-label="Photograph view">
     <div class="flip-overlay" id="flip-overlay"></div>
@@ -718,6 +753,8 @@
     (function () {
       gsap.registerPlugin(ScrollTrigger, Flip);
       gsap.config({ force3D: true });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
 
       const BENTO_SEEDS = [
         'ayaan-bento-01',
@@ -731,65 +768,97 @@
       ];
 
       const PHOTOS = [
-        { title: 'Queen Street Dusk', meta: 'Toronto', series: 'cities', span: 'span-hero', seed: 'ayaan-photo-02' },
-        { title: 'Glass & Brass', meta: 'Study', series: 'studies', span: 'span-wide', seed: 'ayaan-photo-03' },
-        { title: 'Coastal Ridge', meta: 'Field Notes', series: 'landscapes', span: 'span-tall', seed: 'ayaan-photo-04' },
-        { title: 'Overhead Transit', meta: 'Tokyo', series: 'cities', span: 'span-unit', seed: 'ayaan-photo-05' },
-        { title: 'Basin Light', meta: 'Archive', series: 'landscapes', span: 'span-unit', seed: 'ayaan-photo-06' },
-        { title: 'McCaul Facade', meta: 'Toronto', series: 'cities', span: 'span-wide', seed: 'ayaan-photo-07' },
-        { title: 'Salt Horizon', meta: 'Gulf', series: 'landscapes', span: 'span-unit', seed: 'ayaan-photo-08' },
-        { title: 'Signal Tower', meta: 'Shinjuku', series: 'cities', span: 'span-tall', seed: 'ayaan-photo-09' },
-        { title: 'Paper & Shadow', meta: 'Studio', series: 'studies', span: 'span-hero', seed: 'ayaan-photo-10' },
-        { title: 'Dune Crest', meta: 'Liwa', series: 'landscapes', span: 'span-wide', seed: 'ayaan-photo-11' },
-        { title: 'Pier Reflection', meta: 'Harbourfront', series: 'cities', span: 'span-unit', seed: 'ayaan-photo-12' },
-        { title: 'Contact 013', meta: 'Roll', series: 'studies', span: 'span-unit', seed: 'ayaan-photo-13' },
-        { title: 'Yonge Corridors', meta: 'Toronto', series: 'cities', span: 'span-wide', seed: 'ayaan-photo-14' },
-        { title: 'Tide Line', meta: 'Coast', series: 'landscapes', span: 'span-unit', seed: 'ayaan-photo-15' },
-        { title: 'Concrete Chord', meta: 'Study', series: 'studies', span: 'span-tall', seed: 'ayaan-photo-16' },
-        { title: 'Night Overpass', meta: 'Dubai', series: 'cities', span: 'span-unit', seed: 'ayaan-photo-17' },
-        { title: 'High Ridge', meta: 'Travel', series: 'landscapes', span: 'span-unit', seed: 'ayaan-photo-18' },
-        { title: 'Frame 019', meta: 'Archive', series: 'studies', span: 'span-wide', seed: 'ayaan-photo-19' },
-        { title: 'Spadina Tram', meta: 'Toronto', series: 'cities', span: 'span-unit', seed: 'ayaan-photo-20' },
-        { title: 'Mist Bank', meta: 'North', series: 'landscapes', span: 'span-wide', seed: 'ayaan-photo-21' }
+        { title: 'Queen Street Dusk', meta: 'Toronto', span: 'span-3', seed: 'ayaan-photo-02' },
+        { title: 'Glass & Brass', meta: 'Study', span: 'span-3', seed: 'ayaan-photo-03' },
+        { title: 'Coastal Ridge', meta: 'Field Notes', span: 'span-2', seed: 'ayaan-photo-04' },
+        { title: 'Overhead Transit', meta: 'Tokyo', span: 'span-2', seed: 'ayaan-photo-05' },
+        { title: 'Basin Light', meta: 'Archive', span: 'span-2', seed: 'ayaan-photo-06' },
+        { title: 'McCaul Facade', meta: 'Toronto', span: 'span-6', seed: 'ayaan-photo-07' },
+        { title: 'Salt Horizon', meta: 'Gulf', span: 'span-3', seed: 'ayaan-photo-08' },
+        { title: 'Signal Tower', meta: 'Shinjuku', span: 'span-3', seed: 'ayaan-photo-09' },
+        { title: 'Paper & Shadow', meta: 'Studio', span: 'span-2', seed: 'ayaan-photo-10' },
+        { title: 'Dune Crest', meta: 'Liwa', span: 'span-2', seed: 'ayaan-photo-11' },
+        { title: 'Pier Reflection', meta: 'Harbourfront', span: 'span-2', seed: 'ayaan-photo-12' },
+        { title: 'Yonge Corridors', meta: 'Toronto', span: 'span-3', seed: 'ayaan-photo-14' },
+        { title: 'Tide Line', meta: 'Coast', span: 'span-3', seed: 'ayaan-photo-15' },
+        { title: 'Concrete Chord', meta: 'Study', span: 'span-6', seed: 'ayaan-photo-16' },
+        { title: 'Night Overpass', meta: 'Dubai', span: 'span-2', seed: 'ayaan-photo-17' },
+        { title: 'High Ridge', meta: 'Travel', span: 'span-2', seed: 'ayaan-photo-18' },
+        { title: 'Spadina Tram', meta: 'Toronto', span: 'span-2', seed: 'ayaan-photo-20' }
       ];
 
       const SVG_LOGO_URL = 'https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg';
 
-      const rootHtml = document.documentElement;
       const body = document.body;
       const brandLink = document.getElementById('brand-link');
       const menuTrigger = document.getElementById('menu-trigger');
+      const menuIcon = document.getElementById('menu-icon');
       const menuOverlay = document.getElementById('menu-overlay');
       const menuLinks = Array.from(menuOverlay.querySelectorAll('.menu-link'));
-      const themeToggleBtn = document.getElementById('theme-toggle');
-      const themeIcon = document.getElementById('theme-icon');
       const bentoWrap = document.getElementById('bento-wrap');
       const bentoClip = document.getElementById('bento-clip');
       const bentoGallery = document.getElementById('bento-gallery');
       const bentoTitleLayer = document.getElementById('bento-title-layer');
+      const bentoHeading = document.getElementById('bento-heading');
+      const scrollCue = document.getElementById('scroll-cue');
       const heroCaptionBar = document.getElementById('hero-caption-bar');
       const flipGrid = document.getElementById('flip-grid');
       const flipModal = document.getElementById('flip-modal');
       const flipOverlay = document.getElementById('flip-overlay');
       const flipTarget = document.getElementById('flip-target');
       const modalClose = document.getElementById('modal-close');
+      const backToTopBtn = document.getElementById('back-to-top');
 
-      function applyTheme(theme) {
-        rootHtml.setAttribute('data-theme', theme);
-        themeIcon.className = theme === 'dark' ? 'ph ph-sun' : 'ph ph-moon';
-        try { localStorage.setItem('ayaan-theme', theme); } catch (err) {}
-      }
-
-      const savedTheme = (function () {
-        try { return localStorage.getItem('ayaan-theme'); } catch (err) { return null; }
-      })();
-      applyTheme(savedTheme === 'light' ? 'light' : 'dark');
-
-      themeToggleBtn.addEventListener('click', function () {
-        const next = rootHtml.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-        gsap.fromTo(themeIcon, { rotate: -90, scale: 0.72 }, { rotate: 0, scale: 1, duration: 0.38, ease: 'power3.out' });
+      document.addEventListener('contextmenu', function (e) {
+        if (e.target.closest('.bento-item, .flip-card, .flip-modal, img')) {
+          e.preventDefault();
+        }
       });
+
+      document.addEventListener('dragstart', function (e) {
+        if (e.target.tagName === 'IMG' || e.target.closest('.flip-card, .bento-item')) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && (e.key.toLowerCase() === 's' || e.key.toLowerCase() === 'u')) {
+          e.preventDefault();
+        }
+      });
+
+      const titleText = bentoHeading.textContent;
+      bentoHeading.innerHTML = titleText.split('').map(function (ch) {
+        return '<span class="char">' + ch + '</span>';
+      }).join('');
+
+      gsap.fromTo(
+        bentoHeading.querySelectorAll('.char'),
+        { y: 26, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, stagger: 0.032, delay: 0.12, ease: 'expo.out' }
+      );
+
+      gsap.fromTo(
+        scrollCue,
+        { opacity: 0, y: -6 },
+        {
+          opacity: 0.86,
+          y: 0,
+          duration: 0.7,
+          delay: 0.65,
+          ease: 'power2.out',
+          onComplete: function () {
+            gsap.to(scrollCue, {
+              y: 7,
+              opacity: 0.4,
+              duration: 1.5,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut'
+            });
+          }
+        }
+      );
 
       function initSVGLogo() {
         fetch(SVG_LOGO_URL)
@@ -806,32 +875,42 @@
               el.setAttribute('fill', 'currentColor');
               el.setAttribute('stroke', 'currentColor');
               el.setAttribute('stroke-width', '0');
+              if (typeof el.getTotalLength === 'function') {
+                const len = el.getTotalLength();
+                el.dataset.len = String(len);
+                gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, strokeWidth: 1.5, fillOpacity: 0 });
+              }
             });
             brandLink.innerHTML = '';
             brandLink.appendChild(svg);
             if (!shapes.length) return;
-            shapes.forEach(function (el) {
-              if (typeof el.getTotalLength === 'function') {
-                const len = el.getTotalLength();
-                gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, strokeWidth: 1.5, fillOpacity: 0 });
-              }
-            });
+
             gsap.timeline({ delay: 0.08 })
               .to(shapes, { strokeDashoffset: 0, duration: 0.75, stagger: 0.03, ease: 'power2.inOut' })
               .to(shapes, { fillOpacity: 1, strokeWidth: 0, duration: 0.35, stagger: 0.02, ease: 'power2.out' }, '-=0.35');
-            let hoverTl = null;
+
+            let isTracing = false;
             brandLink.addEventListener('mouseenter', function () {
-              if (hoverTl) hoverTl.kill();
-              hoverTl = gsap.timeline()
-                .to(shapes, { y: -3, opacity: 0.42, duration: 0.22, stagger: 0.02, ease: 'power2.out' })
-                .to(shapes, { y: 0, opacity: 1, duration: 0.36, stagger: 0.02, ease: 'expo.out' }, 0.12);
+              if (isTracing) return;
+              isTracing = true;
+              shapes.forEach(function (el) {
+                const len = Number(el.dataset.len || 0);
+                if (len) {
+                  gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, strokeWidth: 1.35, fillOpacity: 0.12 });
+                }
+              });
+              gsap.timeline({
+                onComplete: function () { isTracing = false; }
+              })
+                .to(shapes, { strokeDashoffset: 0, duration: 0.5, stagger: 0.022, ease: 'power2.inOut' })
+                .to(shapes, { fillOpacity: 1, strokeWidth: 0, duration: 0.3, stagger: 0.018, ease: 'power2.out' }, '-=0.22');
             });
+
             brandLink.addEventListener('click', function (e) {
               e.preventDefault();
               const dest = brandLink.getAttribute('href');
-              if (hoverTl) hoverTl.kill();
               gsap.to(shapes, {
-                y: -6, opacity: 0, duration: 0.26, stagger: 0.015, ease: 'power2.in',
+                y: -6, opacity: 0, duration: 0.24, stagger: 0.015, ease: 'power2.in',
                 onComplete: function () { window.location.href = dest; }
               });
             });
@@ -846,20 +925,21 @@
         if (next === menuOpen) return;
         menuOpen = next;
         body.classList.toggle('menu-open', menuOpen);
-        menuTrigger.textContent = menuOpen ? 'Close' : 'Menu';
+        menuIcon.className = menuOpen ? 'ph ph-x' : 'ph ph-list';
+        menuTrigger.setAttribute('aria-label', menuOpen ? 'Close menu' : 'Open menu');
         menuTrigger.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
         menuOverlay.setAttribute('aria-hidden', menuOpen ? 'false' : 'true');
         gsap.killTweensOf([menuOverlay, menuLinks]);
         if (menuOpen) {
           menuOverlay.classList.add('is-open');
-          gsap.to(menuOverlay, { opacity: 1, duration: 0.32, ease: 'power2.out' });
+          gsap.to(menuOverlay, { opacity: 1, duration: 0.3, ease: 'power2.out' });
           gsap.fromTo(menuLinks, { y: 18, opacity: 0 }, {
-            y: 0, opacity: 1, duration: 0.55, stagger: 0.055, delay: 0.06, ease: 'expo.out', clearProps: 'transform'
+            y: 0, opacity: 1, duration: 0.5, stagger: 0.05, delay: 0.05, ease: 'expo.out', clearProps: 'transform'
           });
         } else {
-          gsap.to(menuLinks, { y: -10, opacity: 0, duration: 0.2, stagger: 0.02, ease: 'power2.in' });
+          gsap.to(menuLinks, { y: -10, opacity: 0, duration: 0.18, stagger: 0.02, ease: 'power2.in' });
           gsap.to(menuOverlay, {
-            opacity: 0, duration: 0.26, delay: 0.06, ease: 'power2.inOut',
+            opacity: 0, duration: 0.24, delay: 0.05, ease: 'power2.inOut',
             onComplete: function () { menuOverlay.classList.remove('is-open'); }
           });
         }
@@ -869,7 +949,8 @@
       bentoGallery.innerHTML = BENTO_SEEDS.map(function (seed, i) {
         return (
           '<div class="bento-item">' +
-            '<img src="https://picsum.photos/seed/' + seed + '/1400/950" alt="Featured frame ' + (i + 1) + '" loading="eager" decoding="async">' +
+            '<img src="https://picsum.photos/seed/' + seed + '/1600/900" alt="Featured frame ' + (i + 1) + '" draggable="false" loading="eager" decoding="async">' +
+            '<div class="img-shield" aria-hidden="true"></div>' +
           '</div>'
         );
       }).join('');
@@ -882,9 +963,9 @@
         }
         bentoGallery.classList.remove('bento--final');
         const items = bentoGallery.querySelectorAll('.bento-item');
-        const sideInset = window.innerWidth <= 760 ? '20px' : '44px';
+        const sideInset = window.innerWidth <= 760 ? '16px' : '44px';
         const topInset = window.innerWidth <= 760 ? '68px' : '82px';
-        const bottomInset = window.innerWidth <= 760 ? '24vh' : '29vh';
+        const bottomInset = '10vh';
 
         bentoCtx = gsap.context(function () {
           bentoGallery.classList.add('bento--final');
@@ -911,7 +992,7 @@
           tl.to(bentoTitleLayer, { opacity: 0, y: -24, duration: 0.35, ease: 'power1.in' }, 0);
           tl.add(flipAnim, 0);
           tl.to(bentoClip, {
-            clipPath: 'inset(' + topInset + ' ' + sideInset + ' ' + bottomInset + ' ' + sideInset + ' round 4px)',
+            clipPath: 'inset(' + topInset + ' ' + sideInset + ' ' + bottomInset + ' ' + sideInset + ' round 3px)',
             duration: 0.65,
             ease: 'power2.inOut'
           }, 1.05);
@@ -938,16 +1019,23 @@
         activeCard = card;
         activeParent = card.parentElement;
 
+        const img = card.querySelector('img');
+        if (img && img.naturalWidth && img.naturalHeight) {
+          flipTarget.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+        } else {
+          flipTarget.style.aspectRatio = '16 / 9';
+        }
+
         const state = Flip.getState(card);
         flipTarget.appendChild(card);
 
         body.classList.add('modal-open');
         flipModal.classList.add('is-active');
-        gsap.set(flipModal, { autoAlpha: 1 });
-        gsap.to(flipOverlay, { opacity: 1, duration: 0.35, ease: 'power2.out' });
+        gsap.to(flipOverlay, { opacity: 1, duration: 0.32, ease: 'power2.out' });
+        gsap.to(modalClose, { opacity: 0.85, duration: 0.3, ease: 'power2.out' });
 
         Flip.from(state, {
-          duration: 0.65,
+          duration: 0.6,
           ease: 'power2.inOut',
           absolute: true,
           onComplete: function () {
@@ -968,22 +1056,20 @@
         parent.appendChild(card);
         gsap.set(card, { zIndex: 1002 });
 
-        gsap.to([flipModal, flipOverlay], {
-          autoAlpha: 0,
-          duration: 0.35,
-          ease: 'power2.inOut',
-          onComplete: function () {
-            flipModal.classList.remove('is-active');
-            body.classList.remove('modal-open');
-          }
+        gsap.to([flipOverlay, modalClose], {
+          opacity: 0,
+          duration: 0.32,
+          ease: 'power2.inOut'
         });
 
         Flip.from(state, {
-          duration: 0.65,
+          duration: 0.58,
           ease: 'power2.inOut',
           absolute: true,
           onComplete: function () {
-            gsap.set(card, { zIndex: 'auto' });
+            gsap.set(card, { clearProps: 'zIndex' });
+            flipModal.classList.remove('is-active');
+            body.classList.remove('modal-open');
             isFlipping = false;
           }
         });
@@ -992,59 +1078,51 @@
       flipOverlay.addEventListener('click', closeFlipModal);
       modalClose.addEventListener('click', closeFlipModal);
 
-      let activeFilter = 'all';
-      function renderArchive() {
-        if (activeCard) closeFlipModal();
-        const list = activeFilter === 'all'
-          ? PHOTOS
-          : PHOTOS.filter(function (p) { return p.series === activeFilter; });
-
-        flipGrid.innerHTML = list.map(function (p) {
-          return (
-            '<div class="grid-cell ' + p.span + '" tabindex="0" role="button" aria-label="Open ' + p.title + '">' +
-              '<div class="flip-card">' +
-                '<img src="https://picsum.photos/seed/' + p.seed + '/1000/750" alt="' + p.title + '" loading="lazy" decoding="async">' +
-                '<div class="flip-card-meta">' +
-                  '<span>' + p.title + '</span>' +
-                  '<span class="flip-card-loc">' + p.meta + '</span>' +
-                '</div>' +
+      flipGrid.innerHTML = PHOTOS.map(function (p) {
+        return (
+          '<div class="grid-cell ' + p.span + '" tabindex="0" role="button" aria-label="Open ' + p.title + '">' +
+            '<div class="flip-card">' +
+              '<img src="https://picsum.photos/seed/' + p.seed + '/1600/900" alt="' + p.title + '" draggable="false" loading="lazy" decoding="async">' +
+              '<div class="img-shield" aria-hidden="true"></div>' +
+              '<div class="flip-card-meta">' +
+                '<span class="flip-card-title">' + p.title + '</span>' +
+                '<span class="flip-card-loc">' + p.meta + '</span>' +
               '</div>' +
-            '</div>'
-          );
-        }).join('');
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
 
-        flipGrid.querySelectorAll('.flip-card').forEach(function (card) {
-          card.addEventListener('click', function () {
-            if (activeCard === card) {
-              closeFlipModal();
-            } else {
-              openFlipModal(card);
-            }
-          });
+      flipGrid.querySelectorAll('.flip-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          if (activeCard === card) {
+            closeFlipModal();
+          } else {
+            openFlipModal(card);
+          }
         });
+      });
 
-        flipGrid.querySelectorAll('.grid-cell').forEach(function (cell) {
-          cell.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              const card = cell.querySelector('.flip-card');
-              if (card) openFlipModal(card);
-            }
-          });
+      flipGrid.querySelectorAll('.grid-cell').forEach(function (cell) {
+        cell.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const card = cell.querySelector('.flip-card');
+            if (card) openFlipModal(card);
+          }
         });
+      });
+
+      function updateBackTop() {
+        const show = window.scrollY > window.innerHeight * 0.85;
+        backToTopBtn.classList.toggle('is-visible', show);
       }
 
-      document.querySelectorAll('.filter-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeFilter = btn.getAttribute('data-filter');
-          document.querySelectorAll('.filter-btn').forEach(function (b) {
-            const match = b === btn;
-            b.classList.toggle('is-active', match);
-            b.setAttribute('aria-selected', match ? 'true' : 'false');
-          });
-          renderArchive();
-          ScrollTrigger.refresh();
-        });
+      window.addEventListener('scroll', updateBackTop, { passive: true });
+      updateBackTop();
+
+      backToTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       window.addEventListener('keydown', function (e) {
@@ -1063,7 +1141,6 @@
         }, 160);
       });
 
-      renderArchive();
       buildBentoScroll();
     })();
   </script>
