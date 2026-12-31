@@ -60,6 +60,12 @@
       overflow-x: hidden;
     }
 
+    body.mode-exhibition {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
     body.menu-open {
       overflow: hidden;
     }
@@ -152,12 +158,13 @@
     .menu-trigger:focus-visible,
     .menu-link:focus-visible,
     .mode-text-btn:focus-visible,
-    .plate:focus-visible,
+    .fan-plate:focus-visible,
     .active-project:focus-visible,
     .archive-row:focus-visible,
     .archive-preview-link:focus-visible,
     .footer-link:focus-visible,
-    .back-top-float:focus-visible {
+    .back-top-float:focus-visible,
+    .scrubber-hit:focus-visible {
       outline: 1.5px solid var(--text);
       outline-offset: 4px;
       border-radius: 2px;
@@ -215,105 +222,124 @@
       display: none;
     }
 
-    .exhibition-pin {
+    .exhibition-shell {
       width: 100%;
       height: 100vh;
       height: 100dvh;
       padding-top: var(--header-h);
       display: grid;
-      grid-template-rows: 1fr auto;
+      grid-template-rows: auto 1fr auto;
       overflow: hidden;
     }
 
-    .stage-viewport {
-      min-height: 0;
-      width: 100%;
+    .stage-top {
+      padding: 14px 44px 0;
       display: flex;
-      align-items: center;
-      overflow: hidden;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
     }
 
-    .stage-track {
-      display: flex;
-      align-items: center;
-      gap: clamp(32px, 4vw, 64px);
-      padding-left: 44px;
-      padding-right: 26vw;
-      will-change: transform;
-    }
-
-    .intro-slide {
-      flex-shrink: 0;
-      width: clamp(300px, 34vw, 520px);
-      padding-right: clamp(12px, 2vw, 36px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 20px;
-      will-change: transform, opacity;
-    }
-
-    .intro-heading {
+    .stage-heading {
       font-family: var(--font-display);
-      font-size: clamp(3rem, 6.2vw, 5.8rem);
+      font-size: clamp(1.9rem, 3.4vw, 3.1rem);
       font-weight: 400;
-      line-height: 1.18;
-      letter-spacing: -0.025em;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
       color: var(--text);
       overflow: visible;
       user-select: text;
       -webkit-user-select: text;
     }
 
-    .intro-heading .char {
+    .stage-heading .char {
       display: inline-block;
       will-change: transform, opacity;
     }
 
-    .intro-heading .char-space {
+    .stage-heading .char-space {
       display: inline-block;
       width: 0.26em;
     }
 
-    .intro-cue {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.84375rem;
+    .mode-text-btn {
+      font-size: 0.875rem;
       color: var(--muted);
-    }
-
-    .intro-cue svg {
-      will-change: transform;
-    }
-
-    .plate {
+      padding: 4px 0;
+      white-space: nowrap;
+      transition: color 0.2s ease;
       flex-shrink: 0;
-      height: clamp(230px, 48vh, 450px);
+    }
+
+    .mode-text-btn:hover {
+      color: var(--text);
+    }
+
+    .fan-viewport {
+      position: relative;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      perspective-origin: 50% 50%;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .fan-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    .fan-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .fan-plate {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(320px, 40vw, 580px);
       aspect-ratio: 4 / 3;
-      max-width: 78vw;
-      border-radius: 3px;
+      max-height: 50vh;
+      margin-left: calc(clamp(320px, 40vw, 580px) / -2);
+      border-radius: 4px;
       background-color: var(--surface);
       overflow: hidden;
-      position: relative;
+      border: 1px solid rgba(246, 248, 248, 0.08);
+      transform-origin: center center;
       will-change: transform, opacity;
     }
 
-    .plate-img {
-      width: 114%;
-      height: 100%;
-      margin-left: -7%;
-      object-fit: cover;
-      display: block;
-      will-change: transform;
+    .fan-plate.is-focused {
+      border-color: rgba(246, 248, 248, 0.2);
     }
 
-    .plate-mobile-meta {
+    .fan-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fan-plate.is-focused:hover .fan-img {
+      transform: scale(1.03);
+    }
+
+    .fan-mobile-meta {
       display: none;
     }
 
     .stage-bottom {
-      padding: 12px 44px 28px;
+      padding: 8px 44px 28px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -329,7 +355,7 @@
     .active-project {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       max-width: min(760px, 76vw);
       transition: opacity 0.2s ease;
     }
@@ -340,9 +366,9 @@
 
     .active-title {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.2vw, 3rem);
+      font-size: clamp(1.65rem, 2.9vw, 2.75rem);
       font-weight: 400;
-      line-height: 1.26;
+      line-height: 1.24;
       letter-spacing: -0.02em;
       color: var(--text);
       overflow: visible;
@@ -359,22 +385,22 @@
     }
 
     .active-subtitle {
-      font-size: 0.90625rem;
+      font-size: 0.875rem;
       color: var(--muted);
       will-change: transform, opacity;
     }
 
-    .mode-text-btn {
-      font-size: 0.875rem;
+    .stage-counter {
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
       color: var(--muted);
-      padding: 4px 0;
+      padding-bottom: 4px;
       white-space: nowrap;
-      transition: color 0.2s ease;
-      flex-shrink: 0;
     }
 
-    .mode-text-btn:hover {
+    .stage-counter strong {
       color: var(--text);
+      font-weight: 500;
     }
 
     .scrubber-hit {
@@ -409,7 +435,7 @@
       width: 100%;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 112px 44px 0;
+      padding: 108px 44px 0;
     }
 
     .archive-head {
@@ -541,6 +567,10 @@
       padding: 0 44px;
     }
 
+    body.mode-exhibition .footer-shell {
+      display: none;
+    }
+
     .site-footer {
       margin-top: 64px;
       padding: 24px 0 28px;
@@ -617,6 +647,15 @@
         --header-h: 60px;
       }
 
+      body.mode-exhibition {
+        height: auto;
+        overflow-y: auto;
+      }
+
+      body.mode-exhibition .footer-shell {
+        display: block;
+      }
+
       .site-header {
         padding: 0 20px;
       }
@@ -634,77 +673,74 @@
         display: inline-flex;
       }
 
-      .exhibition-pin {
+      .exhibition-shell {
         height: auto;
-        padding-top: var(--header-h);
         display: block;
         overflow: visible;
       }
 
-      .stage-viewport {
-        display: block;
-        overflow: visible;
-        padding: 28px 16px 0;
+      .stage-top {
+        padding: 20px 18px 22px;
       }
 
-      .stage-track {
+      .stage-heading {
+        font-size: clamp(2.15rem, 10vw, 3rem);
+      }
+
+      .fan-viewport {
+        display: block;
+        perspective: none;
+        overflow: visible;
+        cursor: default;
+        padding: 0 18px;
+      }
+
+      .fan-stage {
+        display: flex;
         flex-direction: column;
-        align-items: stretch;
         gap: 32px;
-        padding: 0 !important;
-        transform: none !important;
-      }
-
-      .intro-slide {
-        width: 100%;
-        padding: 8px 0 12px;
-        gap: 12px;
-      }
-
-      .intro-heading {
-        font-size: clamp(2.4rem, 11vw, 3.4rem);
-      }
-
-      .intro-cue {
-        display: none;
-      }
-
-      .plate {
-        width: 100%;
         height: auto;
-        max-width: none;
+        transform-style: flat;
+      }
+
+      .fan-plate {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        max-height: none;
+        margin-left: 0;
         aspect-ratio: auto;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        overflow: visible;
+        visibility: visible !important;
         opacity: 1 !important;
         transform: none !important;
-        background: transparent;
-        border-radius: 0;
-        overflow: visible;
       }
 
-      .plate-img {
-        width: 100%;
-        margin-left: 0;
+      .fan-img {
         aspect-ratio: 4 / 3;
         border-radius: 3px;
         background-color: var(--surface);
-        transform: none !important;
       }
 
-      .plate-mobile-meta {
+      .fan-mobile-meta {
         display: flex;
         flex-direction: column;
         gap: 2px;
         padding-top: 10px;
       }
 
-      .plate-mobile-title {
+      .fan-mobile-title {
         font-family: var(--font-display);
         font-size: 1.25rem;
         line-height: 1.26;
         color: var(--text);
       }
 
-      .plate-mobile-sub {
+      .fan-mobile-sub {
         font-size: 0.84375rem;
         color: var(--muted);
       }
@@ -714,7 +750,7 @@
       }
 
       .archive-section {
-        padding: 88px 20px 0;
+        padding: 84px 18px 0;
       }
 
       .archive-row {
@@ -728,7 +764,7 @@
       }
 
       .footer-shell {
-        padding: 0 16px;
+        padding: 0 18px;
       }
 
       .site-footer {
@@ -750,7 +786,7 @@
     }
   </style>
 </head>
-<body>
+<body class="mode-exhibition">
   <header class="site-header">
     <a class="brand-link" id="brand-link" href="/" aria-label="Ayaan Ahmed home">
       <img
@@ -783,30 +819,26 @@
 
   <main>
     <section class="exhibition-section" id="exhibition-section" aria-label="Graphic design exhibition">
-      <div class="exhibition-pin" id="exhibition-pin">
-        <div class="stage-viewport">
-          <div class="stage-track" id="stage-track">
-            <div class="intro-slide" id="intro-slide">
-              <h1 class="intro-heading" id="intro-heading">Graphic<br>Design</h1>
-              <span class="intro-cue" id="intro-cue">
-                <span>Scroll to explore</span>
-                <svg width="28" height="12" viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="1" y1="6" x2="26" y2="6"></line>
-                  <polyline points="21 1.5 26 6 21 10.5"></polyline>
-                </svg>
-              </span>
-            </div>
-          </div>
+      <div class="exhibition-shell">
+        <div class="stage-top">
+          <h1 class="stage-heading" id="stage-heading">Graphic Design</h1>
+          <button type="button" class="mode-text-btn" id="mode-to-archive">Index</button>
+        </div>
+
+        <div class="fan-viewport" id="fan-viewport">
+          <div class="fan-stage" id="fan-stage"></div>
         </div>
 
         <div class="stage-bottom">
           <div class="bottom-row">
-            <a class="active-project" id="active-project" href="/projects/ayaan-ahmed">
+            <a class="active-project" id="active-project" href="/portfolio/projects/ayaan-ahmed">
               <h2 class="active-title" id="active-title">Ayaan Ahmed</h2>
               <p class="active-subtitle" id="active-subtitle">Brand Identity</p>
             </a>
 
-            <button type="button" class="mode-text-btn" id="mode-to-archive">Index</button>
+            <span class="stage-counter" aria-live="polite">
+              <strong id="counter-current">01</strong> / <span id="counter-total">29</span>
+            </span>
           </div>
 
           <div class="scrubber-hit" id="scrubber-hit" role="slider" aria-label="Scroll through projects" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
@@ -828,7 +860,7 @@
         <div class="archive-list" id="archive-list"></div>
 
         <aside class="archive-preview-col" aria-label="Selected project preview">
-          <a class="archive-preview-link" id="archive-preview-link" href="/projects/ayaan-ahmed">
+          <a class="archive-preview-link" id="archive-preview-link" href="/portfolio/projects/ayaan-ahmed">
             <div class="archive-preview-frame">
               <img class="archive-preview-img" id="archive-preview-base" src="" alt="">
               <img class="archive-preview-img" id="archive-preview-top" src="" alt="">
@@ -894,17 +926,10 @@
         { title: "Mesh Bag System", slug: "mesh-bag-system", subtitle: "Bag Brand", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403666/Ayaan_Ahmed_Graphic_Design_Portfolio_25_m3icfs.webp" },
         { title: "Motion Studies", slug: "motion-studies", subtitle: "Narrative + Animation", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_26_knvm9l.webp" },
         { title: "Paper Superstructures", slug: "paper-superstructures", subtitle: "Physical Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403667/Ayaan_Ahmed_Graphic_Design_Portfolio_28_tejjkh.webp" },
-        { title: "Crafted from Nature's Blueprints", slug: "crafted-from-natures-blueprints", subtitle: "Speculative Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403662/Ayaan_Ahmed_Graphic_Design_Portfolio_10_twbvsk.webp" },
-        { title: "Art Journal", slug: "art-journal", subtitle: "Poster Design", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_2_m4vhfp.webp" },
-        { title: "Ambassador's Secret Sauce", slug: "ambassadors-secret-sauce", subtitle: "Series Logo", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_1_y9hoke.webp" },
-        { title: "Cycle the City", slug: "cycle-the-city", subtitle: "Photography", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403663/Ayaan_Ahmed_Graphic_Design_Portfolio_11_n6s4ax.webp" },
-        { title: "Jerome's Favorite Spots", slug: "jeromes-favorite-spots", subtitle: "Series Logo", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403665/Ayaan_Ahmed_Graphic_Design_Portfolio_21_blc3i3.webp" },
+        { title: "Ambassador's Secret Sauce & Jerome's Favorite Spots", slug: "ambassadors-secret-sauce", subtitle: "Series Logos", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_1_y9hoke.webp" },
         { title: "Objects & Patterns", slug: "objects-and-patterns", subtitle: "Design + Narrative", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_27_rwbvpt.webp" },
         { title: "Streaming Services Dashboard", slug: "streaming-services-dashboard", subtitle: "Data Visualization", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_32_c787z5.webp" },
-        { title: "Toxic Fandoms", slug: "toxic-fandoms", subtitle: "Narrative Video", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403672/Ayaan_Ahmed_Graphic_Design_Portfolio_35_sb28hh.webp" },
-        { title: "Scholars' Blockbusters", slug: "scholars-blockbusters", subtitle: "Event Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403667/Ayaan_Ahmed_Graphic_Design_Portfolio_30_p6qbgi.webp" },
-        { title: "The Jeff Gang", slug: "the-jeff-gang", subtitle: "Brand Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403668/Ayaan_Ahmed_Graphic_Design_Portfolio_34_rk5ujq.webp" },
-        { title: "High School Work", slug: "high-school-work", subtitle: "High School Work", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403664/Ayaan_Ahmed_Graphic_Design_Portfolio_18_l9mweq.webp" }
+        { title: "High School Work & Scholars' Blockbusters", slug: "high-school-work", subtitle: "Early Work & Event Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403664/Ayaan_Ahmed_Graphic_Design_Portfolio_18_l9mweq.webp" }
       ];
 
       const SVG_LOGO_URL = 'https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg';
@@ -915,14 +940,15 @@
       const menuIcon = document.getElementById('menu-icon');
       const menuOverlay = document.getElementById('menu-overlay');
       const menuLinks = Array.from(menuOverlay.querySelectorAll('.menu-link'));
-      const introHeading = document.getElementById('intro-heading');
-      const introCue = document.getElementById('intro-cue');
+      const stageHeading = document.getElementById('stage-heading');
       const exhibitionSection = document.getElementById('exhibition-section');
-      const exhibitionPin = document.getElementById('exhibition-pin');
-      const stageTrack = document.getElementById('stage-track');
+      const fanViewport = document.getElementById('fan-viewport');
+      const fanStage = document.getElementById('fan-stage');
       const activeProjectLink = document.getElementById('active-project');
       const activeTitleEl = document.getElementById('active-title');
       const activeSubtitleEl = document.getElementById('active-subtitle');
+      const counterCurrent = document.getElementById('counter-current');
+      const counterTotal = document.getElementById('counter-total');
       const scrubberHit = document.getElementById('scrubber-hit');
       const scrubberFill = document.getElementById('scrubber-fill');
       const archiveSection = document.getElementById('archive-section');
@@ -934,27 +960,18 @@
       const archivePreviewSub = document.getElementById('archive-preview-sub');
       const backToTopBtn = document.getElementById('back-to-top');
 
-      const lines = ['Graphic', 'Design'];
-      introHeading.innerHTML = lines.map(function (word) {
-        return word.split('').map(function (ch) {
-          return '<span class="char">' + ch + '</span>';
-        }).join('');
-      }).join('<br>');
+      counterTotal.textContent = String(PROJECTS.length).padStart(2, '0');
+
+      stageHeading.innerHTML = stageHeading.textContent.split('').map(function (ch) {
+        if (ch === ' ') return '<span class="char-space">&nbsp;</span>';
+        return '<span class="char">' + ch + '</span>';
+      }).join('');
 
       gsap.fromTo(
-        introHeading.querySelectorAll('.char'),
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.85, stagger: 0.026, delay: 0.1, ease: 'expo.out' }
+        stageHeading.querySelectorAll('.char'),
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, stagger: 0.024, delay: 0.08, ease: 'expo.out' }
       );
-
-      const cueSvg = introCue.querySelector('svg');
-      gsap.to(cueSvg, {
-        x: 6,
-        duration: 1.3,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut'
-      });
 
       function initSVGLogo() {
         fetch(SVG_LOGO_URL)
@@ -1042,26 +1059,23 @@
       }
       menuTrigger.addEventListener('click', function () { toggleMenu(); });
 
-      const platesHTML = PROJECTS.map(function (project, i) {
+      fanStage.innerHTML = PROJECTS.map(function (project, i) {
         return (
-          '<a class="plate" href="/projects/' + project.slug + '" data-idx="' + i + '" aria-label="' + project.title + ' — ' + project.subtitle + '">' +
-            '<img class="plate-img" src="' + project.image + '" alt="' + project.title + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async">' +
-            '<div class="plate-mobile-meta">' +
-              '<span class="plate-mobile-title">' + project.title + '</span>' +
-              '<span class="plate-mobile-sub">' + project.subtitle + '</span>' +
+          '<a class="fan-plate" href="/portfolio/projects/' + project.slug + '" data-idx="' + i + '" aria-label="' + project.title + ' — ' + project.subtitle + '">' +
+            '<img class="fan-img" src="' + project.image + '" alt="' + project.title + '" loading="' + (i < 5 ? 'eager' : 'lazy') + '" decoding="async">' +
+            '<div class="fan-mobile-meta">' +
+              '<span class="fan-mobile-title">' + project.title + '</span>' +
+              '<span class="fan-mobile-sub">' + project.subtitle + '</span>' +
             '</div>' +
           '</a>'
         );
       }).join('');
 
-      stageTrack.insertAdjacentHTML('beforeend', platesHTML);
-
-      const plates = Array.from(stageTrack.querySelectorAll('.plate'));
-      const plateImgs = plates.map(function (el) { return el.querySelector('.plate-img'); });
+      const plates = Array.from(fanStage.querySelectorAll('.fan-plate'));
 
       archiveList.innerHTML = PROJECTS.map(function (project, i) {
         return (
-          '<a class="archive-row" href="/projects/' + project.slug + '" data-idx="' + i + '">' +
+          '<a class="archive-row" href="/portfolio/projects/' + project.slug + '" data-idx="' + i + '">' +
             '<span class="archive-title">' + project.title + '</span>' +
             '<span class="archive-sub">' + project.subtitle + '</span>' +
           '</a>'
@@ -1076,7 +1090,7 @@
         const prevSrc = archivePreviewTop.src || p.image;
         previewIdx = idx;
 
-        archivePreviewLink.href = '/projects/' + p.slug;
+        archivePreviewLink.href = '/portfolio/projects/' + p.slug;
         archivePreviewTitle.textContent = p.title;
         archivePreviewSub.textContent = p.subtitle;
 
@@ -1109,7 +1123,25 @@
         });
       });
 
+      let mode = 'exhibition';
+      let currentPos = 0;
+      let targetPos = 0;
       let focusedIdx = -1;
+      let hoveredIdx = -1;
+      let rafId = null;
+      let snapTimer = null;
+      let isDragging = false;
+      let dragMoved = false;
+      let dragStartX = 0;
+      let dragOriginPos = 0;
+      let isScrubbing = false;
+      let plateW = 480;
+      let plateH = 360;
+
+      const plateStates = plates.map(function () {
+        return { x: 0, y: 0, z: 0, rotY: 0, scale: 1, opacity: 0 };
+      });
+
       function renderSplitTitle(text) {
         activeTitleEl.innerHTML = text.split(' ').map(function (word) {
           return '<span class="title-word">' + word + '</span>';
@@ -1120,11 +1152,18 @@
       function setFocusedProject(idx, animate) {
         if (idx === focusedIdx) return;
         const prevIdx = focusedIdx;
+        if (focusedIdx >= 0 && plates[focusedIdx]) {
+          plates[focusedIdx].classList.remove('is-focused');
+        }
         focusedIdx = idx;
+        if (plates[focusedIdx]) {
+          plates[focusedIdx].classList.add('is-focused');
+        }
 
         const p = PROJECTS[focusedIdx];
         if (!p) return;
-        activeProjectLink.href = '/projects/' + p.slug;
+        activeProjectLink.href = '/portfolio/projects/' + p.slug;
+        counterCurrent.textContent = String(focusedIdx + 1).padStart(2, '0');
         const words = renderSplitTitle(p.title);
         activeSubtitleEl.textContent = p.subtitle;
 
@@ -1143,95 +1182,248 @@
           );
         }
       }
-      setFocusedProject(0, false);
 
-      let horizontalCtx = null;
-      let mainST = null;
-      let mode = 'exhibition';
-      const skewSetter = gsap.quickTo(plates, 'skewX', { duration: 0.35, ease: 'power3.out' });
+      function measureFan() {
+        if (window.innerWidth <= 768) return;
+        plateW = plates[0].offsetWidth || 480;
+        plateH = plates[0].offsetHeight || 360;
+        plates.forEach(function (el) {
+          el.style.marginTop = (-plateH / 2) + 'px';
+        });
+        renderFan(true);
+      }
 
-      function updatePlateVisuals() {
-        if (mode !== 'exhibition' || window.innerWidth <= 768) return;
-        const vpCenter = window.innerWidth / 2;
-        let closestIdx = 0;
-        let minDist = Infinity;
+      function computePlateTarget(i, pos, hover) {
+        const offset = i - pos;
+        const abs = Math.abs(offset);
+        const sign = offset === 0 ? 0 : (offset > 0 ? 1 : -1);
+
+        const centerGap = plateW * 0.68;
+        const sideGap = plateW * 0.27;
+        let x = sign * (abs <= 1 ? abs * centerGap : centerGap + (abs - 1) * sideGap);
+        let y = 0;
+        let z = -Math.min(abs, 3.5) * 95;
+        let rotY = Math.max(-40, Math.min(40, -offset * 24));
+        let scale = 1 - Math.min(abs, 3.5) * 0.075;
+        let opacity = abs <= 0.35 ? 1 : Math.max(0, 1 - abs * 0.23);
+
+        if (hover >= 0 && Math.abs(hover - pos) <= 3.5) {
+          if (i === hover) {
+            rotY = 0;
+            y = -14;
+            z += 65;
+            scale = Math.max(scale, 0.96);
+            opacity = 1;
+          } else if (i < hover) {
+            x -= plateW * 0.14;
+          } else if (i > hover) {
+            x += plateW * 0.14;
+          }
+        }
+
+        return { x: x, y: y, z: z, rotY: rotY, scale: scale, opacity: opacity, abs: abs };
+      }
+
+      function renderFan(immediate) {
+        if (mode !== 'exhibition' || window.innerWidth <= 768) return false;
+        let needsMore = false;
+        const lerpRate = immediate ? 1 : 0.16;
 
         for (let i = 0; i < plates.length; i++) {
-          const rect = plates[i].getBoundingClientRect();
-          const center = rect.left + rect.width / 2;
-          const dist = Math.abs(center - vpCenter);
-          if (dist < minDist) {
-            minDist = dist;
-            closestIdx = i;
+          const t = computePlateTarget(i, currentPos, hoveredIdx);
+          const s = plateStates[i];
+
+          if (t.abs > 4.2) {
+            plates[i].style.visibility = 'hidden';
+            s.x = t.x; s.y = t.y; s.z = t.z; s.rotY = t.rotY; s.scale = t.scale; s.opacity = 0;
+            continue;
           }
 
-          if (rect.right < -200 || rect.left > window.innerWidth + 200) continue;
+          plates[i].style.visibility = 'visible';
 
-          const norm = Math.min(1, dist / (window.innerWidth * 0.55));
-          const scale = 1 - norm * 0.085;
-          const opacity = 1 - norm * 0.68;
-          const signed = Math.max(-1, Math.min(1, (center - vpCenter) / (window.innerWidth * 0.6)));
+          if (immediate) {
+            s.x = t.x; s.y = t.y; s.z = t.z; s.rotY = t.rotY; s.scale = t.scale; s.opacity = t.opacity;
+          } else {
+            s.x += (t.x - s.x) * lerpRate;
+            s.y += (t.y - s.y) * lerpRate;
+            s.z += (t.z - s.z) * lerpRate;
+            s.rotY += (t.rotY - s.rotY) * lerpRate;
+            s.scale += (t.scale - s.scale) * lerpRate;
+            s.opacity += (t.opacity - s.opacity) * lerpRate;
 
-          plates[i].style.opacity = opacity.toFixed(3);
-          plates[i].style.transform = 'scale(' + scale.toFixed(4) + ')';
-          plateImgs[i].style.transform = 'translate3d(' + (-signed * 26).toFixed(2) + 'px, 0, 0)';
+            if (
+              Math.abs(t.x - s.x) > 0.25 ||
+              Math.abs(t.y - s.y) > 0.15 ||
+              Math.abs(t.rotY - s.rotY) > 0.15 ||
+              Math.abs(t.opacity - s.opacity) > 0.005
+            ) {
+              needsMore = true;
+            }
+          }
+
+          plates[i].style.transform =
+            'translate3d(' + s.x.toFixed(2) + 'px, ' + s.y.toFixed(2) + 'px, ' + s.z.toFixed(2) + 'px) ' +
+            'rotateY(' + s.rotY.toFixed(2) + 'deg) ' +
+            'scale(' + s.scale.toFixed(4) + ')';
+          plates[i].style.opacity = s.opacity.toFixed(3);
+          plates[i].style.zIndex = i === hoveredIdx ? '120' : String(Math.round(80 - t.abs * 12));
         }
 
-        setFocusedProject(closestIdx, true);
+        const ratio = PROJECTS.length > 1 ? currentPos / (PROJECTS.length - 1) : 0;
+        scrubberFill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        scrubberHit.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+
+        const nearest = Math.min(PROJECTS.length - 1, Math.max(0, Math.round(currentPos)));
+        setFocusedProject(nearest, focusedIdx !== -1);
+
+        return needsMore;
       }
 
-      function buildHorizontalScroll() {
-        if (horizontalCtx) {
-          horizontalCtx.revert();
-          horizontalCtx = null;
-          mainST = null;
+      function startLoop() {
+        if (rafId !== null) return;
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function loop() {
+        rafId = null;
+        if (mode !== 'exhibition' || window.innerWidth <= 768) return;
+        const diff = targetPos - currentPos;
+        let moving = false;
+
+        if (Math.abs(diff) > 0.002) {
+          currentPos += diff * 0.13;
+          moving = true;
+        } else {
+          currentPos = targetPos;
         }
-        if (mode !== 'exhibition' || window.innerWidth <= 768) {
-          gsap.set([stageTrack, plates, plateImgs], { clearProps: 'all' });
+
+        const platesMoving = renderFan(false);
+        if (moving || platesMoving) {
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      function scheduleSnap() {
+        clearTimeout(snapTimer);
+        if (isDragging || isScrubbing) return;
+        snapTimer = setTimeout(function () {
+          targetPos = Math.min(PROJECTS.length - 1, Math.max(0, Math.round(targetPos)));
+          startLoop();
+        }, 120);
+      }
+
+      function goToIndex(idx) {
+        clearTimeout(snapTimer);
+        targetPos = Math.min(PROJECTS.length - 1, Math.max(0, idx));
+        startLoop();
+      }
+
+      plates.forEach(function (plate, i) {
+        plate.addEventListener('mouseenter', function () {
+          if (window.innerWidth <= 768 || isDragging) return;
+          hoveredIdx = i;
+          startLoop();
+        });
+        plate.addEventListener('mouseleave', function () {
+          if (hoveredIdx === i) {
+            hoveredIdx = -1;
+            startLoop();
+          }
+        });
+      });
+
+      window.addEventListener('wheel', function (e) {
+        if (mode !== 'exhibition' || menuOpen || window.innerWidth <= 768) return;
+        e.preventDefault();
+        hoveredIdx = -1;
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        targetPos = Math.min(PROJECTS.length - 1, Math.max(0, targetPos + delta * 0.0028));
+        startLoop();
+        scheduleSnap();
+      }, { passive: false });
+
+      fanViewport.addEventListener('pointerdown', function (e) {
+        if (mode !== 'exhibition' || menuOpen || window.innerWidth <= 768) return;
+        clearTimeout(snapTimer);
+        isDragging = true;
+        dragMoved = false;
+        hoveredIdx = -1;
+        dragStartX = e.clientX;
+        dragOriginPos = targetPos;
+        fanViewport.classList.add('is-dragging');
+      });
+
+      window.addEventListener('pointermove', function (e) {
+        if (isDragging) {
+          const dx = e.clientX - dragStartX;
+          if (Math.abs(dx) > 6) dragMoved = true;
+          targetPos = Math.min(PROJECTS.length - 1, Math.max(0, dragOriginPos - dx / 260));
+          startLoop();
+        }
+        if (isScrubbing) {
+          scrubToClientX(e.clientX);
+        }
+      });
+
+      window.addEventListener('pointerup', function () {
+        if (isDragging || isScrubbing) {
+          isDragging = false;
+          isScrubbing = false;
+          fanViewport.classList.remove('is-dragging');
+          scheduleSnap();
+        }
+      });
+
+      fanStage.addEventListener('click', function (e) {
+        if (window.innerWidth <= 768) return;
+        if (dragMoved) {
+          e.preventDefault();
+          dragMoved = false;
           return;
         }
+        const plate = e.target.closest('.fan-plate');
+        if (!plate) return;
+        const idx = Number(plate.getAttribute('data-idx'));
+        if (idx !== focusedIdx) {
+          e.preventDefault();
+          hoveredIdx = -1;
+          goToIndex(idx);
+        }
+      });
 
-        horizontalCtx = gsap.context(function () {
-          const getDistance = function () {
-            return Math.max(0, stageTrack.scrollWidth - window.innerWidth);
-          };
-
-          const tween = gsap.to(stageTrack, {
-            x: function () { return -getDistance(); },
-            ease: 'none',
-            scrollTrigger: {
-              trigger: exhibitionPin,
-              start: 'top top',
-              end: function () { return '+=' + Math.round(getDistance() * 0.72); },
-              pin: true,
-              scrub: 0.65,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-              onUpdate: function (self) {
-                scrubberFill.style.transform = 'scaleX(' + self.progress.toFixed(4) + ')';
-                scrubberHit.setAttribute('aria-valuenow', String(Math.round(self.progress * 100)));
-                const vel = gsap.utils.clamp(-2.2, 2.2, self.getVelocity() / -950);
-                skewSetter(vel);
-                updatePlateVisuals();
-              }
-            }
-          });
-
-          mainST = tween.scrollTrigger;
-          updatePlateVisuals();
-        });
+      function scrubToClientX(clientX) {
+        const rect = scrubberHit.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        targetPos = ratio * (PROJECTS.length - 1);
+        startLoop();
       }
 
-      scrubberHit.addEventListener('click', function (e) {
-        if (!mainST) return;
-        const rect = scrubberHit.getBoundingClientRect();
-        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-        const targetY = mainST.start + (mainST.end - mainST.start) * ratio;
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      scrubberHit.addEventListener('pointerdown', function (e) {
+        clearTimeout(snapTimer);
+        isScrubbing = true;
+        hoveredIdx = -1;
+        scrubToClientX(e.clientX);
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menuOpen) {
+          toggleMenu(false);
+          return;
+        }
+        if (mode !== 'exhibition' || menuOpen || window.innerWidth <= 768) return;
+        if (e.key === 'ArrowRight') {
+          hoveredIdx = -1;
+          goToIndex(focusedIdx + 1);
+        } else if (e.key === 'ArrowLeft') {
+          hoveredIdx = -1;
+          goToIndex(focusedIdx - 1);
+        } else if (e.key === 'Enter' && document.activeElement === document.body) {
+          window.location.href = '/portfolio/projects/' + PROJECTS[focusedIdx].slug;
+        }
       });
 
       function updateBackTop() {
-        const show = mode === 'archive' && window.scrollY > window.innerHeight * 1.1;
+        const show = mode === 'archive' && window.scrollY > window.innerHeight * 0.9;
         backToTopBtn.classList.toggle('is-visible', show);
       }
 
@@ -1239,6 +1431,7 @@
         if (next === mode) return;
         mode = next;
         const isExh = next === 'exhibition';
+        body.classList.toggle('mode-exhibition', isExh);
         exhibitionSection.classList.toggle('is-hidden', !isExh);
         archiveSection.classList.toggle('is-hidden', isExh);
 
@@ -1246,14 +1439,8 @@
         updateBackTop();
 
         if (isExh) {
-          buildHorizontalScroll();
-          ScrollTrigger.refresh();
+          measureFan();
         } else {
-          if (horizontalCtx) {
-            horizontalCtx.revert();
-            horizontalCtx = null;
-            mainST = null;
-          }
           setArchivePreview(Math.max(0, focusedIdx), false);
           gsap.fromTo('.archive-heading', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'expo.out' });
           gsap.fromTo('.archive-row', { opacity: 0, y: 10 }, {
@@ -1277,22 +1464,10 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      window.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && menuOpen) {
-          toggleMenu(false);
-        }
-      });
+      window.addEventListener('resize', measureFan);
+      measureFan();
 
-      let resizeTimer = null;
-      window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function () {
-          buildHorizontalScroll();
-          ScrollTrigger.refresh();
-        }, 160);
-      });
-
-      buildHorizontalScroll();
+      gsap.fromTo(fanViewport, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.85, delay: 0.14, ease: 'expo.out' });
     })();
   </script>
 </body>
