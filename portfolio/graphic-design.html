@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Graphic Design — Ayaan Ahmed</title>
+  <title>Graphic Design / Ayaan Ahmed</title>
   <meta name="description" content="Selected graphic design, brand identity, typography, editorial, and web work by Ayaan Ahmed.">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,9 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Geist:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <style>
-    :root,
-    [data-theme="dark"] {
+    :root {
       --font-display: 'Faculty Glyphic', serif;
       --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
       --bg: rgb(18, 36, 36);
@@ -23,16 +23,7 @@
       --muted: #8AA3A1;
       --border: rgb(36, 67, 67);
       --surface: rgb(13, 27, 27);
-    }
-
-    [data-theme="light"] {
-      --bg: #F3F6F5;
-      --text: rgb(36, 67, 67);
-      --body: rgb(48, 86, 86);
-      --secondary: rgb(72, 112, 112);
-      --muted: rgb(104, 142, 142);
-      --border: #CFDFDF;
-      --surface: #E6EFEF;
+      --header-h: 72px;
     }
 
     ::selection {
@@ -54,6 +45,7 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
+      background-color: var(--bg);
     }
 
     body {
@@ -66,13 +58,6 @@
       min-height: 100vh;
       min-height: 100dvh;
       overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    body.is-exhibition {
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
     }
 
     body.menu-open {
@@ -97,17 +82,13 @@
       top: 0;
       left: 0;
       right: 0;
-      z-index: 200;
-      padding: 28px 48px;
+      height: var(--header-h);
+      z-index: 220;
+      padding: 0 44px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      background-color: transparent;
-      transition: background-color 0.3s ease;
-    }
-
-    body:not(.is-exhibition):not(.menu-open) .site-header {
       background-color: var(--bg);
     }
 
@@ -116,69 +97,67 @@
       align-items: center;
       height: 24px;
       color: var(--text);
-      transition: color 0.3s ease;
     }
 
     .brand-link svg {
-      height: 22px;
+      height: 21px;
       width: auto;
       display: block;
       overflow: visible;
     }
 
     .brand-img {
-      height: 22px;
+      height: 21px;
       width: auto;
       display: block;
-      transition: filter 0.3s ease;
     }
 
-    [data-theme="light"] .brand-img {
-      filter: url(#teal-logo-filter);
-    }
-
-    .header-actions {
+    .desktop-nav {
       display: inline-flex;
       align-items: center;
-      gap: 18px;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--muted);
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .nav-link.is-active {
+      color: var(--text);
+      font-weight: 500;
     }
 
     .menu-trigger {
-      font-size: 0.875rem;
-      color: var(--muted);
-      padding: 4px 2px;
-      transition: color 0.2s ease;
-    }
-
-    .menu-trigger:hover,
-    body.menu-open .menu-trigger {
-      color: var(--text);
-    }
-
-    .icon-toggle {
-      padding: 4px;
-      display: inline-flex;
+      display: none;
+      width: 36px;
+      height: 36px;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
-      font-size: 1.125rem;
-      line-height: 1;
-      transition: color 0.2s ease;
-    }
-
-    .icon-toggle:hover {
       color: var(--text);
+      font-size: 1.35rem;
+      line-height: 1;
+      margin-right: -6px;
     }
 
-    .icon-toggle:focus-visible,
-    .menu-trigger:focus-visible,
     .brand-link:focus-visible,
+    .nav-link:focus-visible,
+    .menu-trigger:focus-visible,
     .menu-link:focus-visible,
+    .mode-text-btn:focus-visible,
     .plate:focus-visible,
-    .archive-row:focus-visible,
     .active-project:focus-visible,
+    .archive-row:focus-visible,
     .archive-preview-link:focus-visible,
-    .scrubber:focus-visible {
+    .footer-link:focus-visible,
+    .back-top-float:focus-visible {
       outline: 1.5px solid var(--text);
       outline-offset: 4px;
       border-radius: 2px;
@@ -187,16 +166,15 @@
     .menu-overlay {
       position: fixed;
       inset: 0;
-      z-index: 150;
+      z-index: 180;
       background-color: var(--bg);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 96px 48px 48px;
+      padding: 96px 24px 48px;
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
-      transition: background-color 0.3s ease;
     }
 
     .menu-overlay.is-open {
@@ -207,13 +185,13 @@
     .menu-nav {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       max-width: 720px;
     }
 
     .menu-link {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5.5vw, 4.6rem);
+      font-size: clamp(2.25rem, 8.5vw, 3.6rem);
       font-weight: 400;
       line-height: 1.24;
       letter-spacing: -0.02em;
@@ -229,29 +207,22 @@
     }
 
     .menu-link:hover {
-      transform: translateX(10px);
+      transform: translateX(8px);
     }
 
-    .exhibition {
+    .exhibition-section.is-hidden,
+    .archive-section.is-hidden {
+      display: none;
+    }
+
+    .exhibition-pin {
       width: 100%;
       height: 100vh;
       height: 100dvh;
-      padding-top: 76px;
+      padding-top: var(--header-h);
       display: grid;
       grid-template-rows: 1fr auto;
       overflow: hidden;
-      cursor: grab;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .exhibition.is-dragging {
-      cursor: grabbing;
-    }
-
-    .exhibition.is-hidden,
-    .archive.is-hidden {
-      display: none;
     }
 
     .stage-viewport {
@@ -265,68 +236,101 @@
     .stage-track {
       display: flex;
       align-items: center;
-      gap: clamp(28px, 3.8vw, 60px);
+      gap: clamp(32px, 4vw, 64px);
+      padding-left: 44px;
+      padding-right: 26vw;
+      will-change: transform;
+    }
+
+    .intro-slide {
+      flex-shrink: 0;
+      width: clamp(300px, 34vw, 520px);
+      padding-right: clamp(12px, 2vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      will-change: transform, opacity;
+    }
+
+    .intro-heading {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6.2vw, 5.8rem);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      overflow: visible;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .intro-heading .char {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .intro-heading .char-space {
+      display: inline-block;
+      width: 0.26em;
+    }
+
+    .intro-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84375rem;
+      color: var(--muted);
+    }
+
+    .intro-cue svg {
       will-change: transform;
     }
 
     .plate {
       flex-shrink: 0;
-      height: clamp(220px, 48vh, 460px);
+      height: clamp(230px, 48vh, 450px);
       aspect-ratio: 4 / 3;
       max-width: 78vw;
       border-radius: 3px;
       background-color: var(--surface);
       overflow: hidden;
       position: relative;
-      opacity: 0.28;
-      transform: scale(0.9);
-      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: transform, opacity, clip-path;
-    }
-
-    .plate.is-focused {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .plate:hover {
-      opacity: 0.72;
-    }
-
-    .plate.is-focused:hover {
-      opacity: 1;
+      will-change: transform, opacity;
     }
 
     .plate-img {
-      width: 112%;
+      width: 114%;
       height: 100%;
-      margin-left: -6%;
+      margin-left: -7%;
       object-fit: cover;
       display: block;
-      pointer-events: none;
       will-change: transform;
     }
 
+    .plate-mobile-meta {
+      display: none;
+    }
+
     .stage-bottom {
-      padding: 12px 48px 30px;
+      padding: 12px 44px 28px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      cursor: default;
+      gap: 16px;
     }
 
     .bottom-row {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 32px;
+      gap: 28px;
     }
 
     .active-project {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      max-width: min(760px, 78vw);
+      max-width: min(760px, 76vw);
       transition: opacity 0.2s ease;
     }
 
@@ -336,7 +340,7 @@
 
     .active-title {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.3vw, 3.1rem);
+      font-size: clamp(1.75rem, 3.2vw, 3rem);
       font-weight: 400;
       line-height: 1.26;
       letter-spacing: -0.02em;
@@ -360,9 +364,22 @@
       will-change: transform, opacity;
     }
 
-    .scrubber {
+    .mode-text-btn {
+      font-size: 0.875rem;
+      color: var(--muted);
+      padding: 4px 0;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .mode-text-btn:hover {
+      color: var(--text);
+    }
+
+    .scrubber-hit {
       width: 100%;
-      height: 24px;
+      height: 22px;
       display: flex;
       align-items: center;
       cursor: pointer;
@@ -373,11 +390,10 @@
       width: 100%;
       height: 1px;
       background-color: var(--border);
-      transform-origin: left center;
-      transition: height 0.2s ease, background-color 0.3s ease;
+      transition: height 0.2s ease;
     }
 
-    .scrubber:hover .scrubber-rail {
+    .scrubber-hit:hover .scrubber-rail {
       height: 2px;
     }
 
@@ -389,11 +405,11 @@
       transform: scaleX(0);
     }
 
-    .archive {
+    .archive-section {
       width: 100%;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 112px 48px 104px;
+      padding: 112px 44px 0;
     }
 
     .archive-head {
@@ -409,7 +425,7 @@
       font-family: var(--font-display);
       font-size: clamp(2.4rem, 5vw, 4.4rem);
       font-weight: 400;
-      line-height: 1.26;
+      line-height: 1.24;
       letter-spacing: -0.02em;
       color: var(--text);
       overflow: visible;
@@ -435,7 +451,7 @@
       gap: 24px;
       padding: 18px 2px;
       border-bottom: 1px solid var(--border);
-      transition: opacity 0.22s ease, border-color 0.3s ease;
+      transition: opacity 0.22s ease;
     }
 
     @media (hover: hover) {
@@ -520,6 +536,72 @@
       color: var(--muted);
     }
 
+    .footer-shell {
+      width: 100%;
+      padding: 0 44px;
+    }
+
+    .site-footer {
+      margin-top: 64px;
+      padding: 24px 0 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .footer-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-link {
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--text);
+    }
+
+    .back-top-float {
+      position: fixed;
+      right: 32px;
+      bottom: 28px;
+      z-index: 160;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: rgba(13, 27, 27, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+    }
+
+    .back-top-float.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-top-float:hover {
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+    }
+
     @media (max-width: 900px) {
       .archive-layout {
         grid-template-columns: 1fr;
@@ -530,36 +612,109 @@
       }
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 768px) {
+      :root {
+        --header-h: 60px;
+      }
+
       .site-header {
-        padding: 20px 22px;
+        padding: 0 20px;
       }
 
       .brand-link svg,
       .brand-img {
-        height: 19px;
+        height: 18px;
       }
 
-      .menu-overlay {
-        padding: 88px 22px 40px;
+      .desktop-nav {
+        display: none;
       }
 
-      .exhibition {
-        padding-top: 64px;
+      .menu-trigger {
+        display: inline-flex;
+      }
+
+      .exhibition-pin {
+        height: auto;
+        padding-top: var(--header-h);
+        display: block;
+        overflow: visible;
+      }
+
+      .stage-viewport {
+        display: block;
+        overflow: visible;
+        padding: 28px 16px 0;
+      }
+
+      .stage-track {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 32px;
+        padding: 0 !important;
+        transform: none !important;
+      }
+
+      .intro-slide {
+        width: 100%;
+        padding: 8px 0 12px;
+        gap: 12px;
+      }
+
+      .intro-heading {
+        font-size: clamp(2.4rem, 11vw, 3.4rem);
+      }
+
+      .intro-cue {
+        display: none;
       }
 
       .plate {
+        width: 100%;
         height: auto;
-        width: 82vw;
+        max-width: none;
+        aspect-ratio: auto;
+        opacity: 1 !important;
+        transform: none !important;
+        background: transparent;
+        border-radius: 0;
+        overflow: visible;
+      }
+
+      .plate-img {
+        width: 100%;
+        margin-left: 0;
+        aspect-ratio: 4 / 3;
+        border-radius: 3px;
+        background-color: var(--surface);
+        transform: none !important;
+      }
+
+      .plate-mobile-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding-top: 10px;
+      }
+
+      .plate-mobile-title {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        line-height: 1.26;
+        color: var(--text);
+      }
+
+      .plate-mobile-sub {
+        font-size: 0.84375rem;
+        color: var(--muted);
       }
 
       .stage-bottom {
-        padding: 8px 22px 24px;
-        gap: 14px;
+        display: none;
       }
 
-      .archive {
-        padding: 92px 22px 72px;
+      .archive-section {
+        padding: 88px 20px 0;
       }
 
       .archive-row {
@@ -571,80 +726,102 @@
       .archive-sub {
         text-align: left;
       }
+
+      .footer-shell {
+        padding: 0 16px;
+      }
+
+      .site-footer {
+        margin-top: 48px;
+        padding: 20px 0 24px;
+        gap: 12px;
+      }
+
+      .footer-right {
+        gap: 16px;
+      }
+
+      .back-top-float {
+        right: 18px;
+        bottom: 18px;
+        width: 38px;
+        height: 38px;
+      }
     }
   </style>
 </head>
-<body class="is-exhibition">
-  <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
-    <defs>
-      <filter id="teal-logo-filter" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values="
-          0 0 0 0 0.141
-          0 0 0 0 0.263
-          0 0 0 0 0.263
-          0 0 0 1 0" />
-      </filter>
-    </defs>
-  </svg>
-
-  <header class="site-header" id="site-header">
+<body>
+  <header class="site-header">
     <a class="brand-link" id="brand-link" href="/" aria-label="Ayaan Ahmed home">
       <img
         class="brand-img"
-        src="https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg"
+        src="https://res.cloudinary.com/df3r2ffqp/image/upload/v1774636264/white_logo_transparent_background_limz7z.png"
         alt="Ayaan Ahmed"
+        onerror="this.onerror=null;this.src='https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg';"
       >
     </a>
 
-    <div class="header-actions">
-      <button type="button" class="menu-trigger" id="menu-trigger" aria-expanded="false" aria-controls="menu-overlay">Menu</button>
-      <button type="button" class="icon-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
-        <i class="ph ph-sun" id="theme-icon" aria-hidden="true"></i>
-      </button>
-    </div>
+    <nav class="desktop-nav" aria-label="Portfolio sections">
+      <a class="nav-link is-active" href="/portfolio/graphic-design" aria-current="page">Graphic Design</a>
+      <a class="nav-link" href="/portfolio/photography">Photography</a>
+      <a class="nav-link" href="/portfolio/videography">Videography</a>
+    </nav>
+
+    <button type="button" class="menu-trigger" id="menu-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
+      <i class="ph ph-list" id="menu-icon" aria-hidden="true"></i>
+    </button>
   </header>
 
   <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
-    <nav class="menu-nav" aria-label="Primary navigation">
+    <nav class="menu-nav" aria-label="Mobile navigation">
       <a class="menu-link" href="/">Home</a>
-      <a class="menu-link is-active" href="/graphic-design" aria-current="page">Graphic Design</a>
-      <a class="menu-link" href="/photography">Photography</a>
-      <a class="menu-link" href="/videography">Videography</a>
+      <a class="menu-link is-active" href="/portfolio/graphic-design" aria-current="page">Graphic Design</a>
+      <a class="menu-link" href="/portfolio/photography">Photography</a>
+      <a class="menu-link" href="/portfolio/videography">Videography</a>
     </nav>
   </div>
 
   <main>
-    <section class="exhibition" id="exhibition" aria-label="Graphic design exhibition">
-      <div class="stage-viewport">
-        <div class="stage-track" id="stage-track"></div>
-      </div>
-
-      <div class="stage-bottom">
-        <div class="bottom-row">
-          <a class="active-project" id="active-project" href="/projects/ayaan-ahmed">
-            <h1 class="active-title" id="active-title">Ayaan Ahmed</h1>
-            <p class="active-subtitle" id="active-subtitle">Brand Identity</p>
-          </a>
-
-          <button type="button" class="icon-toggle" id="mode-toggle-exhibition" aria-label="Switch to archive view" title="Archive view">
-            <i class="ph ph-list" aria-hidden="true"></i>
-          </button>
+    <section class="exhibition-section" id="exhibition-section" aria-label="Graphic design exhibition">
+      <div class="exhibition-pin" id="exhibition-pin">
+        <div class="stage-viewport">
+          <div class="stage-track" id="stage-track">
+            <div class="intro-slide" id="intro-slide">
+              <h1 class="intro-heading" id="intro-heading">Graphic<br>Design</h1>
+              <span class="intro-cue" id="intro-cue">
+                <span>Scroll to explore</span>
+                <svg width="28" height="12" viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="1" y1="6" x2="26" y2="6"></line>
+                  <polyline points="21 1.5 26 6 21 10.5"></polyline>
+                </svg>
+              </span>
+            </div>
+          </div>
         </div>
 
-        <div class="scrubber" id="scrubber" role="slider" aria-label="Scroll through projects" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-          <div class="scrubber-rail" id="scrubber-rail">
-            <div class="scrubber-fill" id="scrubber-fill"></div>
+        <div class="stage-bottom">
+          <div class="bottom-row">
+            <a class="active-project" id="active-project" href="/projects/ayaan-ahmed">
+              <h2 class="active-title" id="active-title">Ayaan Ahmed</h2>
+              <p class="active-subtitle" id="active-subtitle">Brand Identity</p>
+            </a>
+
+            <button type="button" class="mode-text-btn" id="mode-to-archive">Index</button>
+          </div>
+
+          <div class="scrubber-hit" id="scrubber-hit" role="slider" aria-label="Scroll through projects" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="scrubber-rail">
+              <div class="scrubber-fill" id="scrubber-fill"></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="archive is-hidden" id="archive" aria-label="Graphic design archive">
+    <section class="archive-section is-hidden" id="archive-section" aria-label="Graphic design index">
       <div class="archive-head">
-        <h1 class="archive-heading">Graphic Design</h1>
-        <button type="button" class="icon-toggle" id="mode-toggle-archive" aria-label="Switch to exhibition view" title="Exhibition view">
-          <i class="ph ph-columns" aria-hidden="true"></i>
-        </button>
+        <h2 class="archive-heading">Graphic Design</h2>
+        <button type="button" class="mode-text-btn" id="mode-to-exhibition">Exhibition</button>
       </div>
 
       <div class="archive-layout">
@@ -652,7 +829,7 @@
 
         <aside class="archive-preview-col" aria-label="Selected project preview">
           <a class="archive-preview-link" id="archive-preview-link" href="/projects/ayaan-ahmed">
-            <div class="archive-preview-frame" id="archive-preview-frame">
+            <div class="archive-preview-frame">
               <img class="archive-preview-img" id="archive-preview-base" src="" alt="">
               <img class="archive-preview-img" id="archive-preview-top" src="" alt="">
             </div>
@@ -664,10 +841,33 @@
         </aside>
       </div>
     </section>
+
+    <div class="footer-shell">
+      <footer class="site-footer">
+        <div>&copy; <span id="year"></span> Ayaan Ahmed</div>
+        <div class="footer-right">
+          <a class="footer-link" href="/portfolio/photography">Photography</a>
+          <a class="footer-link" href="/portfolio/videography">Videography</a>
+          <a class="footer-link" href="https://www.instagram.com/bluetigerincstudios/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </footer>
+    </div>
   </main>
+
+  <button type="button" class="back-top-float" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="8" y1="13" x2="8" y2="3"></line>
+      <polyline points="3.5 7.5 8 3 12.5 7.5"></polyline>
+    </svg>
+  </button>
 
   <script>
     (function () {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.config({ force3D: true });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
       const PROJECTS = [
         { title: "Ayaan Ahmed", slug: "ayaan-ahmed", subtitle: "Brand Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403660/Ayaan_Ahmed_Graphic_Design_Portfolio_3_ggabfb.webp" },
         { title: "Blue Tiger Inc Studios", slug: "blue-tiger-inc-studios", subtitle: "Brand Identity", image: "https://res.cloudinary.com/ayaanahmed/image/upload/v1782403661/Ayaan_Ahmed_Graphic_Design_Portfolio_6_qg5shm.webp" },
@@ -709,67 +909,60 @@
 
       const SVG_LOGO_URL = 'https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg';
 
-      const rootHtml = document.documentElement;
       const body = document.body;
       const brandLink = document.getElementById('brand-link');
       const menuTrigger = document.getElementById('menu-trigger');
+      const menuIcon = document.getElementById('menu-icon');
       const menuOverlay = document.getElementById('menu-overlay');
       const menuLinks = Array.from(menuOverlay.querySelectorAll('.menu-link'));
-      const themeToggleBtn = document.getElementById('theme-toggle');
-      const themeIcon = document.getElementById('theme-icon');
-      const exhibition = document.getElementById('exhibition');
+      const introHeading = document.getElementById('intro-heading');
+      const introCue = document.getElementById('intro-cue');
+      const exhibitionSection = document.getElementById('exhibition-section');
+      const exhibitionPin = document.getElementById('exhibition-pin');
       const stageTrack = document.getElementById('stage-track');
       const activeProjectLink = document.getElementById('active-project');
       const activeTitleEl = document.getElementById('active-title');
       const activeSubtitleEl = document.getElementById('active-subtitle');
-      const scrubber = document.getElementById('scrubber');
-      const scrubberRail = document.getElementById('scrubber-rail');
+      const scrubberHit = document.getElementById('scrubber-hit');
       const scrubberFill = document.getElementById('scrubber-fill');
-      const archive = document.getElementById('archive');
+      const archiveSection = document.getElementById('archive-section');
       const archiveList = document.getElementById('archive-list');
       const archivePreviewLink = document.getElementById('archive-preview-link');
       const archivePreviewBase = document.getElementById('archive-preview-base');
       const archivePreviewTop = document.getElementById('archive-preview-top');
       const archivePreviewTitle = document.getElementById('archive-preview-title');
       const archivePreviewSub = document.getElementById('archive-preview-sub');
+      const backToTopBtn = document.getElementById('back-to-top');
 
-      function applyTheme(theme) {
-        rootHtml.setAttribute('data-theme', theme);
-        themeIcon.className = theme === 'dark' ? 'ph ph-sun' : 'ph ph-moon';
-        try {
-          localStorage.setItem('ayaan-theme', theme);
-        } catch (err) {}
-      }
+      const lines = ['Graphic', 'Design'];
+      introHeading.innerHTML = lines.map(function (word) {
+        return word.split('').map(function (ch) {
+          return '<span class="char">' + ch + '</span>';
+        }).join('');
+      }).join('<br>');
 
-      const savedTheme = (function () {
-        try {
-          return localStorage.getItem('ayaan-theme');
-        } catch (err) {
-          return null;
-        }
-      })();
-      applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+      gsap.fromTo(
+        introHeading.querySelectorAll('.char'),
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.85, stagger: 0.026, delay: 0.1, ease: 'expo.out' }
+      );
 
-      themeToggleBtn.addEventListener('click', function () {
-        const next = rootHtml.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-        if (window.gsap) {
-          gsap.fromTo(themeIcon, { rotate: -90, scale: 0.72 }, { rotate: 0, scale: 1, duration: 0.38, ease: 'power3.out' });
-        }
+      const cueSvg = introCue.querySelector('svg');
+      gsap.to(cueSvg, {
+        x: 6,
+        duration: 1.3,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
       });
 
       function initSVGLogo() {
         fetch(SVG_LOGO_URL)
-          .then(function (res) {
-            if (!res.ok) throw new Error('logo fetch failed');
-            return res.text();
-          })
+          .then(function (res) { if (!res.ok) throw new Error(); return res.text(); })
           .then(function (svgText) {
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(svgText, 'image/svg+xml');
+            const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
             const svg = doc.querySelector('svg');
             if (!svg) return;
-
             svg.removeAttribute('width');
             svg.removeAttribute('height');
             svg.setAttribute('aria-hidden', 'true');
@@ -778,78 +971,44 @@
               el.setAttribute('fill', 'currentColor');
               el.setAttribute('stroke', 'currentColor');
               el.setAttribute('stroke-width', '0');
-            });
-
-            brandLink.innerHTML = '';
-            brandLink.appendChild(svg);
-
-            if (!window.gsap || !shapes.length) return;
-
-            shapes.forEach(function (el) {
               if (typeof el.getTotalLength === 'function') {
                 const len = el.getTotalLength();
                 el.dataset.len = String(len);
-                gsap.set(el, {
-                  strokeDasharray: len,
-                  strokeDashoffset: len,
-                  strokeWidth: 1.5,
-                  fillOpacity: 0
-                });
+                gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, strokeWidth: 1.5, fillOpacity: 0 });
               }
             });
+            brandLink.innerHTML = '';
+            brandLink.appendChild(svg);
+            if (!shapes.length) return;
 
-            gsap.timeline({ delay: 0.1 })
-              .to(shapes, {
-                strokeDashoffset: 0,
-                duration: 0.75,
-                stagger: 0.03,
-                ease: 'power2.inOut'
-              })
-              .to(shapes, {
-                fillOpacity: 1,
-                strokeWidth: 0,
-                duration: 0.35,
-                stagger: 0.02,
-                ease: 'power2.out'
-              }, '-=0.35');
+            gsap.timeline({ delay: 0.08 })
+              .to(shapes, { strokeDashoffset: 0, duration: 0.75, stagger: 0.03, ease: 'power2.inOut' })
+              .to(shapes, { fillOpacity: 1, strokeWidth: 0, duration: 0.35, stagger: 0.02, ease: 'power2.out' }, '-=0.35');
 
-            let hoverTl = null;
+            let isTracing = false;
             brandLink.addEventListener('mouseenter', function () {
-              if (hoverTl) hoverTl.kill();
-              hoverTl = gsap.timeline();
-              hoverTl
-                .to(shapes, {
-                  y: -3,
-                  opacity: 0.42,
-                  duration: 0.22,
-                  stagger: 0.02,
-                  ease: 'power2.out'
-                })
-                .to(shapes, {
-                  y: 0,
-                  opacity: 1,
-                  duration: 0.36,
-                  stagger: 0.02,
-                  ease: 'expo.out'
-                }, 0.12);
+              if (isTracing) return;
+              isTracing = true;
+              shapes.forEach(function (el) {
+                const len = Number(el.dataset.len || 0);
+                if (len) {
+                  gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, strokeWidth: 1.35, fillOpacity: 0.12 });
+                }
+              });
+              gsap.timeline({
+                onComplete: function () { isTracing = false; }
+              })
+                .to(shapes, { strokeDashoffset: 0, duration: 0.5, stagger: 0.022, ease: 'power2.inOut' })
+                .to(shapes, { fillOpacity: 1, strokeWidth: 0, duration: 0.3, stagger: 0.018, ease: 'power2.out' }, '-=0.22');
             });
 
             brandLink.addEventListener('click', function (e) {
               e.preventDefault();
               const dest = brandLink.getAttribute('href');
-              if (hoverTl) hoverTl.kill();
-              gsap.timeline({
-                onComplete: function () {
-                  window.location.href = dest;
-                }
-              })
-                .to(shapes, {
-                  y: -6,
-                  opacity: 0,
-                  duration: 0.26,
-                  stagger: 0.015,
-                  ease: 'power2.in'
-                });
+              gsap.to(shapes, {
+                y: -6, opacity: 0, duration: 0.24, stagger: 0.015, ease: 'power2.in',
+                onComplete: function () { window.location.href = dest; }
+              });
             });
           })
           .catch(function () {});
@@ -862,53 +1021,40 @@
         if (next === menuOpen) return;
         menuOpen = next;
         body.classList.toggle('menu-open', menuOpen);
-        menuTrigger.textContent = menuOpen ? 'Close' : 'Menu';
+        menuIcon.className = menuOpen ? 'ph ph-x' : 'ph ph-list';
+        menuTrigger.setAttribute('aria-label', menuOpen ? 'Close menu' : 'Open menu');
         menuTrigger.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
         menuOverlay.setAttribute('aria-hidden', menuOpen ? 'false' : 'true');
-
-        if (window.gsap) {
-          gsap.killTweensOf([menuOverlay, menuLinks]);
-          if (menuOpen) {
-            menuOverlay.classList.add('is-open');
-            gsap.to(menuOverlay, { opacity: 1, duration: 0.32, ease: 'power2.out' });
-            gsap.fromTo(menuLinks, { y: 18, opacity: 0 }, {
-              y: 0,
-              opacity: 1,
-              duration: 0.55,
-              stagger: 0.055,
-              delay: 0.06,
-              ease: 'expo.out',
-              clearProps: 'transform'
-            });
-          } else {
-            gsap.to(menuLinks, { y: -10, opacity: 0, duration: 0.2, stagger: 0.02, ease: 'power2.in' });
-            gsap.to(menuOverlay, {
-              opacity: 0,
-              duration: 0.26,
-              delay: 0.06,
-              ease: 'power2.inOut',
-              onComplete: function () {
-                menuOverlay.classList.remove('is-open');
-              }
-            });
-          }
+        gsap.killTweensOf([menuOverlay, menuLinks]);
+        if (menuOpen) {
+          menuOverlay.classList.add('is-open');
+          gsap.to(menuOverlay, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+          gsap.fromTo(menuLinks, { y: 18, opacity: 0 }, {
+            y: 0, opacity: 1, duration: 0.5, stagger: 0.05, delay: 0.05, ease: 'expo.out', clearProps: 'transform'
+          });
         } else {
-          menuOverlay.classList.toggle('is-open', menuOpen);
-          menuOverlay.style.opacity = menuOpen ? '1' : '0';
+          gsap.to(menuLinks, { y: -10, opacity: 0, duration: 0.18, stagger: 0.02, ease: 'power2.in' });
+          gsap.to(menuOverlay, {
+            opacity: 0, duration: 0.24, delay: 0.05, ease: 'power2.inOut',
+            onComplete: function () { menuOverlay.classList.remove('is-open'); }
+          });
         }
       }
+      menuTrigger.addEventListener('click', function () { toggleMenu(); });
 
-      menuTrigger.addEventListener('click', function () {
-        toggleMenu();
-      });
-
-      stageTrack.innerHTML = PROJECTS.map(function (project, i) {
+      const platesHTML = PROJECTS.map(function (project, i) {
         return (
           '<a class="plate" href="/projects/' + project.slug + '" data-idx="' + i + '" aria-label="' + project.title + ' — ' + project.subtitle + '">' +
             '<img class="plate-img" src="' + project.image + '" alt="' + project.title + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async">' +
+            '<div class="plate-mobile-meta">' +
+              '<span class="plate-mobile-title">' + project.title + '</span>' +
+              '<span class="plate-mobile-sub">' + project.subtitle + '</span>' +
+            '</div>' +
           '</a>'
         );
       }).join('');
+
+      stageTrack.insertAdjacentHTML('beforeend', platesHTML);
 
       const plates = Array.from(stageTrack.querySelectorAll('.plate'));
       const plateImgs = plates.map(function (el) { return el.querySelector('.plate-img'); });
@@ -934,7 +1080,7 @@
         archivePreviewTitle.textContent = p.title;
         archivePreviewSub.textContent = p.subtitle;
 
-        if (animate && window.gsap) {
+        if (animate) {
           archivePreviewBase.src = prevSrc;
           archivePreviewTop.src = p.image;
           archivePreviewTop.alt = p.title;
@@ -963,48 +1109,7 @@
         });
       });
 
-      let mode = 'exhibition';
-      let isTransitioning = false;
-      let currentX = 0;
-      let targetX = 0;
-      let maxX = 0;
-      let stepSize = 500;
       let focusedIdx = -1;
-      let rafId = null;
-      let snapTimer = null;
-      let isDragging = false;
-      let dragMoved = false;
-      let dragStartX = 0;
-      let dragOriginTarget = 0;
-      let isScrubbing = false;
-
-      function measureStage() {
-        if (!plates.length) return;
-        const firstW = plates[0].offsetWidth;
-        const sidePad = Math.max(24, (window.innerWidth - firstW) / 2);
-        stageTrack.style.paddingLeft = sidePad + 'px';
-        stageTrack.style.paddingRight = sidePad + 'px';
-
-        const gap = parseFloat(getComputedStyle(stageTrack).gap) || 40;
-        stepSize = firstW + gap;
-        maxX = Math.max(0, stepSize * (PROJECTS.length - 1));
-        if (focusedIdx >= 0) {
-          targetX = focusedIdx * stepSize;
-          currentX = targetX;
-        }
-        renderFrame();
-      }
-
-      function scheduleSnap() {
-        clearTimeout(snapTimer);
-        if (isDragging || isScrubbing) return;
-        snapTimer = setTimeout(function () {
-          const nearest = Math.min(PROJECTS.length - 1, Math.max(0, Math.round(targetX / stepSize)));
-          targetX = nearest * stepSize;
-          startLoop();
-        }, 140);
-      }
-
       function renderSplitTitle(text) {
         activeTitleEl.innerHTML = text.split(' ').map(function (word) {
           return '<span class="title-word">' + word + '</span>';
@@ -1015,13 +1120,7 @@
       function setFocusedProject(idx, animate) {
         if (idx === focusedIdx) return;
         const prevIdx = focusedIdx;
-        if (focusedIdx >= 0 && plates[focusedIdx]) {
-          plates[focusedIdx].classList.remove('is-focused');
-        }
         focusedIdx = idx;
-        if (plates[focusedIdx]) {
-          plates[focusedIdx].classList.add('is-focused');
-        }
 
         const p = PROJECTS[focusedIdx];
         if (!p) return;
@@ -1029,251 +1128,171 @@
         const words = renderSplitTitle(p.title);
         activeSubtitleEl.textContent = p.subtitle;
 
-        if (animate && window.gsap) {
+        if (animate) {
           const dir = idx > prevIdx ? 1 : -1;
           gsap.killTweensOf([words, activeSubtitleEl]);
           gsap.fromTo(
             words,
             { x: dir * 16, y: 6, opacity: 0 },
-            { x: 0, y: 0, opacity: 1, duration: 0.48, stagger: 0.032, ease: 'expo.out' }
+            { x: 0, y: 0, opacity: 1, duration: 0.44, stagger: 0.028, ease: 'expo.out' }
           );
           gsap.fromTo(
             activeSubtitleEl,
             { x: dir * 10, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.4, delay: 0.05, ease: 'power3.out' }
+            { x: 0, opacity: 1, duration: 0.36, delay: 0.04, ease: 'power3.out' }
           );
         }
       }
+      setFocusedProject(0, false);
 
-      function renderFrame() {
-        stageTrack.style.transform = 'translate3d(' + (-currentX).toFixed(2) + 'px, 0, 0)';
-        const ratio = maxX > 0 ? currentX / maxX : 0;
-        scrubberFill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
-        scrubber.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+      let horizontalCtx = null;
+      let mainST = null;
+      let mode = 'exhibition';
+      const skewSetter = gsap.quickTo(plates, 'skewX', { duration: 0.35, ease: 'power3.out' });
 
-        const centerIdx = currentX / stepSize;
-        const nearest = Math.min(PROJECTS.length - 1, Math.max(0, Math.round(centerIdx)));
-        setFocusedProject(nearest, focusedIdx !== -1);
+      function updatePlateVisuals() {
+        if (mode !== 'exhibition' || window.innerWidth <= 768) return;
+        const vpCenter = window.innerWidth / 2;
+        let closestIdx = 0;
+        let minDist = Infinity;
 
-        const startIdx = Math.max(0, nearest - 2);
-        const endIdx = Math.min(PROJECTS.length - 1, nearest + 2);
-        for (let i = startIdx; i <= endIdx; i++) {
-          const offset = Math.max(-1.5, Math.min(1.5, i - centerIdx));
-          plateImgs[i].style.transform = 'translate3d(' + (-offset * 24).toFixed(2) + 'px, 0, 0)';
+        for (let i = 0; i < plates.length; i++) {
+          const rect = plates[i].getBoundingClientRect();
+          const center = rect.left + rect.width / 2;
+          const dist = Math.abs(center - vpCenter);
+          if (dist < minDist) {
+            minDist = dist;
+            closestIdx = i;
+          }
+
+          if (rect.right < -200 || rect.left > window.innerWidth + 200) continue;
+
+          const norm = Math.min(1, dist / (window.innerWidth * 0.55));
+          const scale = 1 - norm * 0.085;
+          const opacity = 1 - norm * 0.68;
+          const signed = Math.max(-1, Math.min(1, (center - vpCenter) / (window.innerWidth * 0.6)));
+
+          plates[i].style.opacity = opacity.toFixed(3);
+          plates[i].style.transform = 'scale(' + scale.toFixed(4) + ')';
+          plateImgs[i].style.transform = 'translate3d(' + (-signed * 26).toFixed(2) + 'px, 0, 0)';
         }
+
+        setFocusedProject(closestIdx, true);
       }
 
-      function startLoop() {
-        if (rafId !== null) return;
-        rafId = requestAnimationFrame(loop);
-      }
-
-      function loop() {
-        rafId = null;
-        if (mode !== 'exhibition') return;
-        const diff = targetX - currentX;
-        if (Math.abs(diff) > 0.15) {
-          currentX += diff * 0.12;
-          renderFrame();
-          rafId = requestAnimationFrame(loop);
-        } else {
-          currentX = targetX;
-          renderFrame();
+      function buildHorizontalScroll() {
+        if (horizontalCtx) {
+          horizontalCtx.revert();
+          horizontalCtx = null;
+          mainST = null;
         }
-      }
-
-      function goToIndex(idx) {
-        clearTimeout(snapTimer);
-        const clamped = Math.min(PROJECTS.length - 1, Math.max(0, idx));
-        targetX = clamped * stepSize;
-        startLoop();
-      }
-
-      window.addEventListener('wheel', function (e) {
-        if (mode !== 'exhibition' || menuOpen) return;
-        e.preventDefault();
-        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-        targetX = Math.min(maxX, Math.max(0, targetX + delta * 1.1));
-        startLoop();
-        scheduleSnap();
-      }, { passive: false });
-
-      exhibition.addEventListener('pointerdown', function (e) {
-        if (mode !== 'exhibition' || menuOpen) return;
-        if (e.target.closest('.stage-bottom')) return;
-        clearTimeout(snapTimer);
-        isDragging = true;
-        dragMoved = false;
-        dragStartX = e.clientX;
-        dragOriginTarget = targetX;
-        exhibition.classList.add('is-dragging');
-      });
-
-      window.addEventListener('pointermove', function (e) {
-        if (isDragging) {
-          const dx = e.clientX - dragStartX;
-          if (Math.abs(dx) > 6) dragMoved = true;
-          targetX = Math.min(maxX, Math.max(0, dragOriginTarget - dx * 1.3));
-          startLoop();
-        }
-        if (isScrubbing) {
-          scrubToClientX(e.clientX);
-        }
-      });
-
-      window.addEventListener('pointerup', function () {
-        if (isDragging || isScrubbing) {
-          isDragging = false;
-          isScrubbing = false;
-          exhibition.classList.remove('is-dragging');
-          scheduleSnap();
-        }
-      });
-
-      stageTrack.addEventListener('click', function (e) {
-        if (dragMoved) {
-          e.preventDefault();
-          dragMoved = false;
+        if (mode !== 'exhibition' || window.innerWidth <= 768) {
+          gsap.set([stageTrack, plates, plateImgs], { clearProps: 'all' });
           return;
         }
-        const plate = e.target.closest('.plate');
-        if (!plate) return;
-        const idx = Number(plate.getAttribute('data-idx'));
-        if (idx !== focusedIdx) {
-          e.preventDefault();
-          goToIndex(idx);
-        }
-      });
 
-      function scrubToClientX(clientX) {
-        const rect = scrubber.getBoundingClientRect();
-        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-        targetX = ratio * maxX;
-        startLoop();
+        horizontalCtx = gsap.context(function () {
+          const getDistance = function () {
+            return Math.max(0, stageTrack.scrollWidth - window.innerWidth);
+          };
+
+          const tween = gsap.to(stageTrack, {
+            x: function () { return -getDistance(); },
+            ease: 'none',
+            scrollTrigger: {
+              trigger: exhibitionPin,
+              start: 'top top',
+              end: function () { return '+=' + Math.round(getDistance() * 0.72); },
+              pin: true,
+              scrub: 0.65,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+              onUpdate: function (self) {
+                scrubberFill.style.transform = 'scaleX(' + self.progress.toFixed(4) + ')';
+                scrubberHit.setAttribute('aria-valuenow', String(Math.round(self.progress * 100)));
+                const vel = gsap.utils.clamp(-2.2, 2.2, self.getVelocity() / -950);
+                skewSetter(vel);
+                updatePlateVisuals();
+              }
+            }
+          });
+
+          mainST = tween.scrollTrigger;
+          updatePlateVisuals();
+        });
       }
 
-      scrubber.addEventListener('pointerdown', function (e) {
-        clearTimeout(snapTimer);
-        isScrubbing = true;
-        scrubToClientX(e.clientX);
+      scrubberHit.addEventListener('click', function (e) {
+        if (!mainST) return;
+        const rect = scrubberHit.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        const targetY = mainST.start + (mainST.end - mainST.start) * ratio;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      });
+
+      function updateBackTop() {
+        const show = mode === 'archive' && window.scrollY > window.innerHeight * 1.1;
+        backToTopBtn.classList.toggle('is-visible', show);
+      }
+
+      function switchMode(next) {
+        if (next === mode) return;
+        mode = next;
+        const isExh = next === 'exhibition';
+        exhibitionSection.classList.toggle('is-hidden', !isExh);
+        archiveSection.classList.toggle('is-hidden', isExh);
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        updateBackTop();
+
+        if (isExh) {
+          buildHorizontalScroll();
+          ScrollTrigger.refresh();
+        } else {
+          if (horizontalCtx) {
+            horizontalCtx.revert();
+            horizontalCtx = null;
+            mainST = null;
+          }
+          setArchivePreview(Math.max(0, focusedIdx), false);
+          gsap.fromTo('.archive-heading', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'expo.out' });
+          gsap.fromTo('.archive-row', { opacity: 0, y: 10 }, {
+            opacity: 1, y: 0, duration: 0.42, stagger: 0.012, ease: 'power3.out', clearProps: 'transform,opacity'
+          });
+        }
+      }
+
+      document.getElementById('mode-to-archive').addEventListener('click', function () {
+        switchMode('archive');
+      });
+
+      document.getElementById('mode-to-exhibition').addEventListener('click', function () {
+        switchMode('exhibition');
+      });
+
+      window.addEventListener('scroll', updateBackTop, { passive: true });
+      updateBackTop();
+
+      backToTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       window.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && menuOpen) {
           toggleMenu(false);
-          return;
-        }
-        if (mode !== 'exhibition' || menuOpen) return;
-        if (e.key === 'ArrowRight') {
-          goToIndex(focusedIdx + 1);
-        } else if (e.key === 'ArrowLeft') {
-          goToIndex(focusedIdx - 1);
-        } else if (e.key === 'Enter' && document.activeElement === document.body) {
-          window.location.href = '/projects/' + PROJECTS[focusedIdx].slug;
         }
       });
 
-      function switchMode(next) {
-        if (isTransitioning || next === mode) return;
-        isTransitioning = true;
-        const outgoing = mode === 'exhibition' ? exhibition : archive;
-        const incoming = next === 'exhibition' ? exhibition : archive;
-
-        if (window.gsap) {
-          gsap.to(outgoing, {
-            opacity: 0,
-            duration: 0.22,
-            ease: 'power2.in',
-            onComplete: function () {
-              mode = next;
-              body.classList.toggle('is-exhibition', next === 'exhibition');
-              outgoing.classList.add('is-hidden');
-              gsap.set(outgoing, { opacity: 1 });
-              incoming.classList.remove('is-hidden');
-
-              if (next === 'exhibition') {
-                window.scrollTo(0, 0);
-                measureStage();
-                gsap.fromTo(exhibition, { opacity: 0 }, {
-                  opacity: 1,
-                  duration: 0.38,
-                  ease: 'power2.out',
-                  onComplete: function () { isTransitioning = false; }
-                });
-              } else {
-                setArchivePreview(Math.max(0, focusedIdx), false);
-                gsap.set(archive, { opacity: 1 });
-                gsap.fromTo('.archive-heading', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'expo.out' });
-                gsap.fromTo('.archive-row', { opacity: 0, y: 12 }, {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.45,
-                  stagger: 0.012,
-                  ease: 'power3.out',
-                  clearProps: 'transform,opacity'
-                });
-                gsap.fromTo('.archive-preview-col', { opacity: 0, y: 14 }, {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.5,
-                  delay: 0.08,
-                  ease: 'expo.out',
-                  onComplete: function () { isTransitioning = false; }
-                });
-              }
-            }
-          });
-        } else {
-          mode = next;
-          body.classList.toggle('is-exhibition', next === 'exhibition');
-          outgoing.classList.add('is-hidden');
-          incoming.classList.remove('is-hidden');
-          if (next === 'exhibition') measureStage();
-          else setArchivePreview(Math.max(0, focusedIdx), false);
-          isTransitioning = false;
-        }
-      }
-
-      document.getElementById('mode-toggle-exhibition').addEventListener('click', function () {
-        switchMode('archive');
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          buildHorizontalScroll();
+          ScrollTrigger.refresh();
+        }, 160);
       });
 
-      document.getElementById('mode-toggle-archive').addEventListener('click', function () {
-        switchMode('exhibition');
-      });
-
-      window.addEventListener('resize', measureStage);
-      measureStage();
-
-      if (window.gsap) {
-        gsap.config({ force3D: true });
-        const initialPlates = plates.slice(0, 4);
-        const initialImgs = plateImgs.slice(0, 4);
-        const initialWords = activeTitleEl.querySelectorAll('.title-word');
-
-        gsap.set(initialPlates, { clipPath: 'inset(100% 0% 0% 0%)' });
-        gsap.set(initialImgs, { scale: 1.12 });
-        gsap.set(scrubberRail, { scaleX: 0 });
-        gsap.set(initialWords, { y: 14, opacity: 0 });
-        gsap.set(activeSubtitleEl, { y: 8, opacity: 0 });
-
-        gsap.timeline({ defaults: { ease: 'expo.out' } })
-          .to(initialPlates, {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            duration: 1.05,
-            stagger: 0.08,
-            clearProps: 'clipPath'
-          }, 0.06)
-          .to(initialImgs, {
-            scale: 1,
-            duration: 1.15,
-            stagger: 0.08,
-            clearProps: 'scale'
-          }, 0.06)
-          .to(scrubberRail, { scaleX: 1, duration: 0.9 }, 0.2)
-          .to(initialWords, { y: 0, opacity: 1, duration: 0.7, stagger: 0.05 }, 0.24)
-          .to(activeSubtitleEl, { y: 0, opacity: 1, duration: 0.6 }, 0.34);
-      }
+      buildHorizontalScroll();
     })();
   </script>
 </body>
