@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noimageindex">
   <title>Bhopali Bold</title>
-  <meta name="description" content="Ayaan Ahmed — Graphic designer and photographer based in Toronto.">
+  <meta name="description" content="Bhopali Bold — Custom display typeface incorporating organic leaf and water-drop motifs by Ayaan Ahmed.">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +13,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Geist:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
   <style>
     @font-face {
       font-family: 'Bhopali';
@@ -33,7 +35,9 @@
       --muted: #8AA3A1;
       --border: rgb(36, 67, 67);
       --surface: rgb(13, 27, 27);
+      --backdrop: rgba(8, 18, 18, 0.92);
       --header-h: 72px;
+      --bhopal-scale: 1;
     }
 
     ::selection {
@@ -70,7 +74,8 @@
       overflow-x: hidden;
     }
 
-    body.menu-open {
+    body.menu-open,
+    body.modal-open {
       overflow: hidden;
     }
 
@@ -143,12 +148,12 @@
       transition: color 0.2s ease;
     }
 
-    .nav-link:hover,
-    .nav-link.is-active {
+    .nav-link:hover {
       color: var(--text);
     }
 
     .nav-link.is-active {
+      color: var(--text);
       font-weight: 500;
     }
 
@@ -168,9 +173,11 @@
     .nav-link:focus-visible,
     .menu-trigger:focus-visible,
     .menu-link:focus-visible,
-    .realm-tile:focus-visible,
+    .back-link:focus-visible,
+    .mobile-dock-link:focus-visible,
+    .pager-link:focus-visible,
     .social-link:focus-visible,
-    .footer-email-trigger:focus-visible {
+    .modal-close:focus-visible {
       outline: 1.5px solid var(--text);
       outline-offset: 4px;
       border-radius: 2px;
@@ -226,174 +233,167 @@
     .page-shell {
       width: 100%;
       max-width: 1280px;
-      min-height: 100vh;
-      min-height: 100dvh;
       margin: 0 auto;
-      padding: var(--header-h) 44px 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding: calc(var(--header-h) + 44px) 44px 0;
     }
 
-    .home-main {
-      flex: 1;
-      display: grid;
-      grid-template-columns: minmax(320px, 460px) minmax(0, 580px);
-      justify-content: space-between;
+    .project-head {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .back-link {
+      display: inline-flex;
       align-items: center;
-      gap: clamp(40px, 6vw, 88px);
-      padding: 20px 0 24px;
+      gap: 7px;
+      width: fit-content;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--secondary);
+      transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .intro-col {
+    .back-link:hover {
+      color: var(--text);
+      transform: translateX(-3px);
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.65rem, 6.2vw, 5.4rem);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      min-height: 1.18em;
+      max-width: 20ch;
+      text-wrap: balance;
+      overflow: visible;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 0.8em;
+      background-color: var(--text);
+      margin-left: 0.08em;
+      vertical-align: -0.06em;
+      animation: cursorBlink 0.95s step-end infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 50% { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+
+    .head-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--border);
+      transform-origin: left center;
+      margin-top: 8px;
+    }
+
+    .project-intro {
+      display: grid;
+      grid-template-columns: minmax(280px, 400px) minmax(0, 1fr);
+      gap: clamp(28px, 5vw, 84px);
+      padding: 32px 0 56px;
+      align-items: start;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 28px;
+    }
+
+    .spec-item {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 3px;
+      min-width: 0;
     }
 
-    .meta-line {
-      font-size: 0.84375rem;
+    .spec-label {
+      font-size: 0.75rem;
       color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      will-change: transform, opacity;
     }
 
-    .hero-heading {
-      font-family: var(--font-display);
-      font-size: clamp(2.25rem, 3.7vw, 3.25rem);
-      font-weight: 400;
-      line-height: 1.26;
-      letter-spacing: -0.022em;
-      color: var(--text);
-      cursor: default;
-      will-change: transform, opacity;
-    }
-
-    .hl-line-one {
-      display: block;
-    }
-
-    .line-two {
-      display: block;
-      margin-top: 0.04em;
-    }
-
-    .hl-token {
-      display: inline-grid;
-      vertical-align: baseline;
-      white-space: nowrap;
-      position: relative;
-    }
-
-    #token-gd {
-      margin-left: -0.16em;
-    }
-
-    .word-and {
-      display: inline-block;
-      padding: 0 0.14em 0 0;
+    .spec-value {
+      font-size: 0.875rem;
+      line-height: 1.45;
       color: var(--text);
     }
 
-    #token-ph {
-      margin-left: 0.05em;
+    .intro-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 58ch;
     }
 
-    .hl-base,
-    .hl-fill {
-      grid-area: 1 / 1;
-      display: inline-block;
-      padding: 0.02em 0.16em;
-      margin: -0.02em 0;
-      border-radius: 6px;
-      pointer-events: none;
-    }
-
-    .hl-base {
-      color: var(--text);
-    }
-
-    .hl-fill {
-      background-color: var(--text);
-      color: var(--bg);
-      clip-path: inset(0% 100% 0% 0% round 6px);
-      will-change: clip-path;
-      transform: translateZ(0);
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-
-    .bio-copy {
-      font-size: 0.985rem;
-      line-height: 1.7;
+    .intro-copy p {
+      font-size: 1rem;
+      line-height: 1.72;
       color: var(--body);
-      max-width: 43ch;
-      will-change: transform, opacity;
     }
 
-    .bio-name {
-      color: var(--text);
-      font-weight: 500;
+    .essay-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 64px;
     }
 
-    .visual-grid {
-      width: 100%;
+    .plate-pair {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
-    .realm-tile {
+    .plate-figure {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: opacity 0.28s ease;
       will-change: transform, opacity;
     }
 
-    .realm-tile.is-wide {
-      grid-column: span 2;
-    }
-
-    @media (hover: hover) {
-      .visual-grid:hover .realm-tile {
-        opacity: 0.44;
-      }
-
-      .visual-grid .realm-tile:hover,
-      .visual-grid .realm-tile:focus-visible {
-        opacity: 1;
-      }
-    }
-
-    .tile-frame {
+    .plate-slot {
       position: relative;
       width: 100%;
       border-radius: 10px;
+      background-color: var(--surface);
+    }
+
+    .plate-slot.ratio-16x9 { aspect-ratio: 16 / 9; }
+    .plate-slot.ratio-16x10 { aspect-ratio: 16 / 10; }
+    .plate-slot.ratio-4x5 { aspect-ratio: 4 / 5; }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
       overflow: hidden;
       background-color: var(--surface);
-      border: 1px solid var(--border);
+      cursor: zoom-in;
     }
 
-    .tile-frame.ratio-wide {
-      aspect-ratio: 2 / 1;
-    }
-
-    .tile-frame.ratio-half {
-      aspect-ratio: 16 / 10;
-    }
-
-    .tile-frame img {
+    .flip-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform;
     }
 
-    .realm-tile:hover .tile-frame img {
-      transform: scale(1.03);
+    .flip-card:hover img {
+      transform: scale(1.025);
     }
 
     .img-shield {
@@ -403,38 +403,105 @@
       background: transparent;
     }
 
-    .tile-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    .plate-caption {
+      font-size: 0.8125rem;
+      color: var(--muted);
       padding: 0 2px;
     }
 
-    .tile-label {
-      font-size: 0.875rem;
+    .editorial-note {
+      display: grid;
+      grid-template-columns: minmax(280px, 400px) minmax(0, 1fr);
+      gap: clamp(28px, 5vw, 84px);
+      padding: 40px 0;
+      align-items: baseline;
+      will-change: transform, opacity;
+    }
+
+    .note-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 1.8vw, 1.55rem);
       font-weight: 400;
+      line-height: 1.28;
       color: var(--text);
     }
 
-    .realm-tile:first-child .tile-label {
-      font-family: var(--font-bhopal);
-      font-size: 1rem;
-      letter-spacing: -0.01em;
+    .note-body {
+      font-size: 0.975rem;
+      line-height: 1.72;
+      color: var(--body);
+      max-width: 58ch;
     }
 
-    .tile-arrow {
-      font-size: 0.95rem;
+    .specimen-strip {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--surface);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      will-change: transform, opacity;
+    }
+
+    .specimen-kicker {
+      font-size: 0.75rem;
       color: var(--muted);
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
     }
 
-    .realm-tile:hover .tile-arrow {
+    .specimen-sample {
+      font-family: var(--font-bhopal);
+      font-size: calc(clamp(1.75rem, 3.8vw, 3rem) * var(--bhopal-scale));
+      line-height: 1.18;
+      letter-spacing: -0.012em;
       color: var(--text);
-      transform: translate(2px, -2px);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      font-synthesis-weight: none;
+    }
+
+    .project-pager {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      padding: 28px 0 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pager-link {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .pager-link.is-next {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .pager-link:hover {
+      opacity: 0.72;
+    }
+
+    .pager-dir {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78125rem;
+      color: var(--muted);
+    }
+
+    .pager-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2vw, 1.8rem);
+      line-height: 1.24;
+      color: var(--text);
     }
 
     .site-footer {
+      margin-top: 48px;
       padding: 20px 0 24px;
       border-top: 1px solid var(--border);
       display: flex;
@@ -470,65 +537,77 @@
       display: block;
     }
 
-    .footer-email-trigger {
-      position: relative;
-      display: inline-grid;
-      place-items: center;
-      padding: 4px;
-      color: var(--muted);
-      font-size: 1.15rem;
-      line-height: 1;
-      transition: color 0.2s ease;
+    .mobile-pager-dock {
+      display: none;
     }
 
-    .footer-email-trigger:hover {
-      color: var(--text);
-    }
-
-    .footer-email-icon,
-    .footer-email-copied {
-      grid-area: 1 / 1;
-      justify-self: end;
-      display: inline-flex;
+    .flip-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
       align-items: center;
       justify-content: center;
-      white-space: nowrap;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .footer-email-copied {
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--text);
-      opacity: 0;
-      transform: translateY(3px);
+      padding: 48px;
+      visibility: hidden;
       pointer-events: none;
     }
 
-    .footer-email-trigger.copied .footer-email-icon {
+    .flip-modal.is-active {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .flip-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: var(--backdrop);
       opacity: 0;
-      transform: translateY(-3px);
     }
 
-    .footer-email-trigger.copied .footer-email-copied {
-      opacity: 1;
-      transform: translateY(0);
+    .flip-target {
+      position: relative;
+      z-index: 2;
+      width: min(1160px, 90vw);
+      aspect-ratio: 16 / 9;
+      max-height: 84vh;
     }
 
-    @media (max-width: 960px) {
-      .page-shell {
-        padding: var(--header-h) 24px 0;
-      }
+    .flip-target .flip-card {
+      cursor: zoom-out;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
 
-      .home-main {
+    .flip-target .flip-card img {
+      transform: none !important;
+    }
+
+    .modal-close {
+      position: fixed;
+      top: 24px;
+      right: 44px;
+      z-index: 1010;
+      font-size: 0.875rem;
+      color: #F6F8F8;
+      opacity: 0;
+      padding: 6px 2px;
+    }
+
+    .modal-close:hover {
+      opacity: 1 !important;
+    }
+
+    @media (max-width: 900px) {
+      .project-intro,
+      .editorial-note {
         grid-template-columns: 1fr;
-        align-content: center;
-        gap: 36px;
-        padding: 24px 0 36px;
+        gap: 24px;
       }
 
-      .intro-col {
-        gap: 16px;
+      .editorial-note {
+        padding: 24px 0;
+        gap: 8px;
       }
     }
 
@@ -555,46 +634,153 @@
       }
 
       .page-shell {
-        padding: var(--header-h) 18px 0;
+        padding: calc(var(--header-h) + 18px) 18px 0;
       }
 
-      .home-main {
-        gap: 28px;
-        padding: 18px 0 32px;
+      .project-head {
+        gap: 10px;
       }
 
-      .meta-line {
-        font-size: 0.8125rem;
+      .project-title {
+        font-size: clamp(2.15rem, 10.5vw, 3rem);
+        max-width: 100%;
       }
 
-      .hero-heading {
-        font-size: clamp(2.05rem, 9.2vw, 2.75rem);
-        line-height: 1.24;
+      .head-rule {
+        margin-top: 4px;
       }
 
-      .bio-copy {
-        font-size: 0.95rem;
-        line-height: 1.66;
+      .project-intro {
+        padding: 18px 0 22px;
+        gap: 16px;
       }
 
-      .visual-grid {
+      .specs-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .spec-item {
+        padding-right: 6px;
+      }
+
+      .spec-item:last-child {
+        padding-right: 0;
+      }
+
+      .spec-label {
+        font-size: 0.6875rem;
+      }
+
+      .spec-value {
+        font-size: 0.78125rem;
+      }
+
+      .intro-copy p {
+        font-size: 0.9375rem;
+        line-height: 1.62;
+      }
+
+      .specimen-strip {
+        padding: 20px;
+      }
+
+      .plate-pair {
+        grid-template-columns: 1fr;
         gap: 12px;
       }
 
-      .tile-frame.ratio-wide {
-        aspect-ratio: 16 / 10;
+      .essay-stream {
+        gap: 12px;
+        padding-bottom: 44px;
       }
 
-      .tile-frame.ratio-half {
-        aspect-ratio: 4 / 3;
+      .project-pager {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding: 22px 0 8px;
       }
 
-      .tile-label {
-        font-size: 0.84375rem;
+      .pager-title {
+        font-size: 1rem;
+        line-height: 1.26;
+      }
+
+      .mobile-pager-dock {
+        position: fixed;
+        left: 50%;
+        bottom: max(18px, env(safe-area-inset-bottom, 18px));
+        z-index: 165;
+        transform: translate(-50%, 12px);
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 5px 6px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background-color: rgba(13, 27, 27, 0.92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .mobile-pager-dock.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        pointer-events: auto;
+      }
+
+      .mobile-dock-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--secondary);
+        white-space: nowrap;
+        transition: color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .mobile-dock-link.is-center {
+        color: var(--text);
+        padding: 7px 12px;
+      }
+
+      .mobile-dock-link:hover,
+      .mobile-dock-link:active {
+        color: var(--text);
+        background-color: rgba(246, 248, 248, 0.08);
+      }
+
+      .mobile-dock-sep {
+        width: 1px;
+        height: 14px;
+        background-color: var(--border);
+      }
+
+      .flip-modal {
+        padding: 16px;
+      }
+
+      .flip-target {
+        width: 100%;
+      }
+
+      .modal-close {
+        top: 18px;
+        right: 18px;
       }
 
       .site-footer {
-        padding: 18px 0 24px;
+        margin-top: 36px;
+        padding: 20px 0 24px;
+        gap: 12px;
       }
     }
   </style>
@@ -611,7 +797,7 @@
     </a>
 
     <nav class="desktop-nav" aria-label="Portfolio sections">
-      <a class="nav-link" href="/portfolio/graphic-design">Graphic Design</a>
+      <a class="nav-link is-active" href="/portfolio/graphic-design" aria-current="page">Graphic Design</a>
       <a class="nav-link" href="/portfolio/photography">Photography</a>
       <a class="nav-link" href="/portfolio/videography">Videography</a>
     </nav>
@@ -623,73 +809,122 @@
 
   <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
     <nav class="menu-nav" aria-label="Mobile navigation">
-      <a class="menu-link is-active" href="/" aria-current="page">Home</a>
-      <a class="menu-link" href="/portfolio/graphic-design">Graphic Design</a>
+      <a class="menu-link" href="/">Home</a>
+      <a class="menu-link is-active" href="/portfolio/graphic-design" aria-current="page">Graphic Design</a>
       <a class="menu-link" href="/portfolio/photography">Photography</a>
       <a class="menu-link" href="/portfolio/videography">Videography</a>
     </nav>
   </div>
 
-  <div class="page-shell">
-    <main class="home-main">
-      <section class="intro-col" aria-label="Introduction">
-        <div class="meta-line" id="meta-line">Toronto &middot; <span id="est-time-val" aria-label="Current EST time">EST --:--:--</span></div>
+  <main class="page-shell">
+    <section class="project-head">
+      <a class="back-link" href="/portfolio/graphic-design">
+        <i class="ph ph-arrow-left" aria-hidden="true"></i>
+        <span>Graphic Design</span>
+      </a>
 
-        <h1 class="hero-heading" id="hero-heading" aria-label="Graphic Designer and Photographer.">
-          <span class="hl-line-one">
-            <span class="hl-token" id="token-gd">
-              <span class="hl-base">Graphic Designer</span>
-              <span class="hl-fill" id="fill-gd" aria-hidden="true">Graphic Designer</span>
-            </span>
-          </span>
-          <span class="line-two">
-            <span class="word-and">and</span><span class="hl-token" id="token-ph">
-              <span class="hl-base">Photographer.</span>
-              <span class="hl-fill" id="fill-ph" aria-hidden="true">Photographer.</span>
-            </span>
-          </span>
-        </h1>
+      <h1 class="project-title" id="project-title" data-text="Bhopali Bold" aria-label="Bhopali Bold">
+        <span id="type-output"></span><span class="type-cursor" aria-hidden="true"></span>
+      </h1>
 
-        <p class="bio-copy" id="bio-copy">
-          Hi, I'm <span class="bio-name">Ayaan Ahmed</span> — a final-year Graphic Design student at OCAD University and RGD Student Member, working across identity systems, print, photography, and film.
-        </p>
-      </section>
+      <div class="head-rule" id="head-rule"></div>
+    </section>
 
-      <section class="visual-grid" id="visual-grid" aria-label="Portfolio sections">
-        <a class="realm-tile is-wide" href="/portfolio/graphic-design">
-          <div class="tile-frame ratio-wide">
-            <img src="https://res.cloudinary.com/ayaanahmed/image/upload/f_auto,q_auto,w_1600/v1798705893/finite-grids-1_kfjdxf.webp" alt="Graphic Design" draggable="false">
+    <section class="project-intro" id="project-intro">
+      <div class="specs-grid">
+        <div class="spec-item">
+          <span class="spec-label">Client</span>
+          <span class="spec-value">Type Specimen</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Medium</span>
+          <span class="spec-value">Display Typeface</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Tools</span>
+          <span class="spec-value">FontLab, Glyphs</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Year</span>
+          <span class="spec-value">2026</span>
+        </div>
+      </div>
+
+      <div class="intro-copy">
+        <p>Bhopali Bold is a custom display typeface that folds organic leaf and water-drop motifs directly into heavy structural letterforms. Drafted for headline presence, it balances botanical terminals with disciplined stem rhythm.</p>
+      </div>
+    </section>
+
+    <section class="essay-stream" aria-label="Project gallery">
+      <figure class="plate-figure">
+        <div class="plate-slot ratio-16x9">
+          <div class="flip-card">
+            <img src="https://res.cloudinary.com/ayaanahmed/image/upload/f_auto,q_auto,w_1600/v1798705910/bhopali-bold_b1h2o3.webp" alt="Bhopali Bold Type Specimen" draggable="false" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bhopali-bold-01/1600/900';">
             <div class="img-shield" aria-hidden="true"></div>
           </div>
-          <div class="tile-meta">
-            <span class="tile-label">Graphic Design</span>
-            <i class="ph ph-arrow-up-right tile-arrow" aria-hidden="true"></i>
-          </div>
-        </a>
+        </div>
+      </figure>
 
-        <a class="realm-tile" href="/portfolio/photography">
-          <div class="tile-frame ratio-half">
-            <img src="https://res.cloudinary.com/ayaanahmed/image/upload/f_auto,q_auto,w_1200/v1798705897/japan-by-ayaan_x0alfv.webp" alt="Photography" draggable="false" onerror="this.onerror=null;this.src='https://picsum.photos/seed/ayaan-photo-tile/1200/750';">
+      <div class="specimen-strip">
+        <span class="specimen-kicker">Live Specimen &mdash; /fonts/Bhopali.otf</span>
+        <div class="specimen-sample" id="specimen-sample">Bhopali Bold &mdash; Monsoon, Canopy &amp; Form</div>
+      </div>
+
+      <div class="editorial-note">
+        <h2 class="note-heading">Botanical Terminals</h2>
+        <p class="note-body">Rather than treating curves as surface ornament, ink traps and tapered teardrop counters carry the weight of the glyph so large display settings stay open and legible.</p>
+      </div>
+
+      <div class="plate-pair">
+        <figure class="plate-figure">
+          <div class="plate-slot ratio-4x5">
+            <div class="flip-card">
+              <img src="https://picsum.photos/seed/bhopali-bold-02/1000/1250" alt="Glyph Construction & Bezier Notes" draggable="false" loading="lazy" decoding="async">
+              <div class="img-shield" aria-hidden="true"></div>
+            </div>
+          </div>
+          <figcaption class="plate-caption">Glyph Construction &amp; Bezier Notes</figcaption>
+        </figure>
+
+        <figure class="plate-figure">
+          <div class="plate-slot ratio-4x5">
+            <div class="flip-card">
+              <img src="https://picsum.photos/seed/bhopali-bold-03/1000/1250" alt="Spacing & Kerning Proofs" draggable="false" loading="lazy" decoding="async">
+              <div class="img-shield" aria-hidden="true"></div>
+            </div>
+          </div>
+          <figcaption class="plate-caption">Spacing &amp; Kerning Proofs</figcaption>
+        </figure>
+      </div>
+
+      <figure class="plate-figure">
+        <div class="plate-slot ratio-16x10">
+          <div class="flip-card">
+            <img src="https://picsum.photos/seed/bhopali-bold-04/1600/1000" alt="Display Poster Applications" draggable="false" loading="lazy" decoding="async">
             <div class="img-shield" aria-hidden="true"></div>
           </div>
-          <div class="tile-meta">
-            <span class="tile-label">Photography</span>
-            <i class="ph ph-arrow-up-right tile-arrow" aria-hidden="true"></i>
-          </div>
-        </a>
+        </div>
+        <figcaption class="plate-caption">Display Poster Applications</figcaption>
+      </figure>
+    </section>
 
-        <a class="realm-tile" href="/portfolio/videography">
-          <div class="tile-frame ratio-half">
-            <img src="https://res.cloudinary.com/ayaanahmed/image/upload/f_auto,q_auto,w_1200/v1798705896/foonotes-for-the-toronto-sky_bp6qhi.webp" alt="Videography" draggable="false">
-            <div class="img-shield" aria-hidden="true"></div>
-          </div>
-          <div class="tile-meta">
-            <span class="tile-label">Videography</span>
-            <i class="ph ph-arrow-up-right tile-arrow" aria-hidden="true"></i>
-          </div>
-        </a>
-      </section>
-    </main>
+    <nav class="project-pager" id="project-pager" aria-label="Adjacent projects">
+      <a class="pager-link" href="/portfolio/projects/film-by-adnan">
+        <span class="pager-dir">
+          <i class="ph ph-arrow-left" aria-hidden="true"></i>
+          <span>Previous</span>
+        </span>
+        <span class="pager-title">Film By Adnan</span>
+      </a>
+
+      <a class="pager-link is-next" href="/portfolio/projects/typography-along-yonge">
+        <span class="pager-dir">
+          <span>Next</span>
+          <i class="ph ph-arrow-right" aria-hidden="true"></i>
+        </span>
+        <span class="pager-title">Typography Along Yonge</span>
+      </a>
+    </nav>
 
     <footer class="site-footer" id="site-footer">
       <div>&copy; <span id="year-val"></span> Ayaan Ahmed</div>
@@ -704,19 +939,117 @@
             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
           </svg>
         </a>
-        <button type="button" class="footer-email-trigger" id="footer-email-btn" aria-label="Copy email address" title="Copy email address">
-          <span class="footer-email-icon" aria-hidden="true"><i class="ph ph-envelope-simple"></i></span>
-          <span class="footer-email-copied" aria-live="polite">Copied</span>
-        </button>
       </div>
     </footer>
+  </main>
+
+  <nav class="mobile-pager-dock" id="mobile-pager-dock" aria-label="Project navigation">
+    <a class="mobile-dock-link" href="/portfolio/projects/film-by-adnan">
+      <i class="ph ph-arrow-left" aria-hidden="true"></i>
+      <span>Prev</span>
+    </a>
+    <span class="mobile-dock-sep" aria-hidden="true"></span>
+    <a class="mobile-dock-link is-center" href="/portfolio/graphic-design">Projects</a>
+    <span class="mobile-dock-sep" aria-hidden="true"></span>
+    <a class="mobile-dock-link" href="/portfolio/projects/typography-along-yonge">
+      <span>Next</span>
+      <i class="ph ph-arrow-right" aria-hidden="true"></i>
+    </a>
+  </nav>
+
+  <div class="flip-modal" id="flip-modal" role="dialog" aria-modal="true" aria-label="Expanded image view">
+    <div class="flip-overlay" id="flip-overlay"></div>
+    <button type="button" class="modal-close" id="modal-close">Close</button>
+    <div class="flip-target" id="flip-target"></div>
   </div>
 
   <script>
     window.addEventListener('DOMContentLoaded', function () {
+      gsap.registerPlugin(ScrollTrigger, Flip);
       gsap.config({ force3D: true });
+      ScrollTrigger.config({ ignoreMobileResize: true });
 
       document.getElementById('year-val').textContent = String(new Date().getFullYear());
+
+      const specimenSample = document.getElementById('specimen-sample');
+      const specimenStrip = specimenSample ? specimenSample.closest('.specimen-strip') : null;
+
+      function calibrateBhopaliScale() {
+        if (!specimenSample || !specimenStrip) return;
+        const probe = document.createElement('span');
+        probe.textContent = 'Hg';
+        probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;font-family:Bhopali,serif;font-size:100px;line-height:1;';
+        document.body.appendChild(probe);
+        const bhopaliHeight = probe.getBoundingClientRect().height;
+
+        probe.style.fontFamily = "'Faculty Glyphic', serif";
+        const refHeight = probe.getBoundingClientRect().height;
+        document.body.removeChild(probe);
+
+        if (bhopaliHeight > 0 && refHeight > 0) {
+          const ratio = refHeight / bhopaliHeight;
+          const clampedScale = Math.min(1.25, Math.max(0.68, ratio));
+          document.documentElement.style.setProperty('--bhopal-scale', clampedScale.toFixed(3));
+        }
+
+        const innerWidth = specimenStrip.clientWidth - (window.innerWidth <= 768 ? 40 : 64);
+        if (innerWidth > 0) {
+          specimenSample.style.fontSize = '';
+          const currentSize = parseFloat(getComputedStyle(specimenSample).fontSize) || 40;
+          if (specimenSample.scrollWidth > innerWidth) {
+            const fitSize = Math.max(20, Math.floor(currentSize * (innerWidth / specimenSample.scrollWidth)));
+            specimenSample.style.fontSize = fitSize + 'px';
+          }
+        }
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(calibrateBhopaliScale);
+      }
+      calibrateBhopaliScale();
+
+      const PROJECT_ORDER = [
+        { slug: "ayaan-ahmed", title: "Ayaan Ahmed" },
+        { slug: "blue-tiger-inc-studios", title: "Blue Tiger Inc Studios" },
+        { slug: "ayaan-was-here", title: "Ayaan Was Here" },
+        { slug: "finite-grids", title: "Finite Grids" },
+        { slug: "small-world", title: "It's a Small World" },
+        { slug: "film-by-adnan", title: "Film By Adnan" },
+        { slug: "bhopali-bold", title: "Bhopali Bold" },
+        { slug: "typography-along-yonge", title: "Typography Along Yonge" },
+        { slug: "japan-by-ayaan", title: "Japan by Ayaan" },
+        { slug: "footnotes-for-the-toronto-sky", title: "Footnotes for the Toronto Sky" },
+        { slug: "rhymes-with-video", title: "Rhymes with Video" },
+        { slug: "confounding-tools", title: "Confounding Tools" },
+        { slug: "flying-colors", title: "Flying Colors" },
+        { slug: "id-of-the-future", title: "ID of the Future" },
+        { slug: "designed-for-good", title: "Designed for Good" },
+        { slug: "book-of-designer-quotes", title: "Book of Designer Quotes" },
+        { slug: "jrews-creations", title: "Jrew's Creations" },
+        { slug: "kinetic-typography", title: "Kinetic Typography" },
+        { slug: "magazines-and-posters", title: "Magazines & Posters" },
+        { slug: "the-backyard-boys", title: "The Backyard Boys" },
+        { slug: "mesh-bag-system", title: "Mesh Bag System" },
+        { slug: "motion-studies", title: "Motion Studies" },
+        { slug: "paper-superstructures", title: "Paper Superstructures" },
+        { slug: "ambassadors-secret-sauce", title: "Clients on behalf of Film by Adnan" },
+        { slug: "high-school-work", title: "High School Work" }
+      ];
+
+      const CURRENT_SLUG = "bhopali-bold";
+      const curIdx = Math.max(0, PROJECT_ORDER.findIndex(function (p) { return p.slug === CURRENT_SLUG; }));
+      const prevProject = PROJECT_ORDER[(curIdx - 1 + PROJECT_ORDER.length) % PROJECT_ORDER.length];
+      const nextProject = PROJECT_ORDER[(curIdx + 1) % PROJECT_ORDER.length];
+
+      document.querySelectorAll('a[href$="/film-by-adnan"]').forEach(function (a) {
+        a.href = "/portfolio/projects/" + prevProject.slug;
+      });
+      document.querySelectorAll('a[href$="/typography-along-yonge"]').forEach(function (a) {
+        a.href = "/portfolio/projects/" + nextProject.slug;
+      });
+      const pagerTitles = document.querySelectorAll('#project-pager .pager-title');
+      if (pagerTitles[0]) pagerTitles[0].textContent = prevProject.title;
+      if (pagerTitles[1]) pagerTitles[1].textContent = nextProject.title;
 
       const SVG_LOGO_URL = 'https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg';
 
@@ -726,68 +1059,56 @@
       const menuIcon = document.getElementById('menu-icon');
       const menuOverlay = document.getElementById('menu-overlay');
       const menuLinks = Array.from(menuOverlay.querySelectorAll('.menu-link'));
-      const clockValEl = document.getElementById('est-time-val');
-      const fillGd = document.getElementById('fill-gd');
-      const fillPh = document.getElementById('fill-ph');
+      const titleEl = document.getElementById('project-title');
+      const typeOutput = document.getElementById('type-output');
+      const headRule = document.getElementById('head-rule');
+      const projectPager = document.getElementById('project-pager');
+      const mobileDock = document.getElementById('mobile-pager-dock');
+      const flipModal = document.getElementById('flip-modal');
+      const flipOverlay = document.getElementById('flip-overlay');
+      const flipTarget = document.getElementById('flip-target');
+      const modalClose = document.getElementById('modal-close');
 
       document.addEventListener('contextmenu', function (e) {
-        if (e.target.closest('.tile-frame, img')) e.preventDefault();
+        if (e.target.closest('.flip-card, .flip-modal, img')) e.preventDefault();
       });
 
       document.addEventListener('dragstart', function (e) {
-        if (e.target.tagName === 'IMG') e.preventDefault();
+        if (e.target.tagName === 'IMG' || e.target.closest('.flip-card')) e.preventDefault();
       });
 
-      const timeFormatter = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/Toronto',
-        hour: 'numeric',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true
+      const fullText = titleEl.getAttribute('data-text') || '';
+      let charIdx = 0;
+
+      function typeNext() {
+        if (charIdx <= fullText.length) {
+          typeOutput.textContent = fullText.slice(0, charIdx);
+          charIdx++;
+          const delay = charIdx === 1 ? 140 : 58 + Math.random() * 32;
+          setTimeout(typeNext, delay);
+        }
+      }
+      typeNext();
+
+      gsap.set(headRule, { scaleX: 0 });
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .fromTo('.back-link', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.55 }, 0.04)
+        .to(headRule, { scaleX: 1, duration: 0.85 }, 0.16)
+        .fromTo('#project-intro > *', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 }, 0.22);
+
+      document.querySelectorAll('.plate-figure, .editorial-note, .specimen-strip').forEach(function (el) {
+        gsap.fromTo(el, { y: 20, opacity: 0 }, {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: 'expo.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            once: true
+          }
+        });
       });
-
-      function updateClock() {
-        clockValEl.textContent = 'EST ' + timeFormatter.format(new Date());
-      }
-      updateClock();
-      setInterval(updateClock, 1000);
-
-      const gdProxy = { l: 0, r: 100 };
-      const phProxy = { l: 0, r: 100 };
-
-      function renderGdClip() {
-        fillGd.style.clipPath = 'inset(0% ' + gdProxy.r.toFixed(2) + '% 0% ' + gdProxy.l.toFixed(2) + '% round 6px)';
-      }
-
-      function renderPhClip() {
-        fillPh.style.clipPath = 'inset(0% ' + phProxy.r.toFixed(2) + '% 0% ' + phProxy.l.toFixed(2) + '% round 6px)';
-      }
-
-      renderGdClip();
-      renderPhClip();
-
-      gsap.timeline({
-        defaults: { ease: 'expo.out' },
-        onComplete: initHighlightSweepLoop
-      })
-        .fromTo('#meta-line', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6 }, 0.04)
-        .fromTo('#hero-heading', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.78 }, 0.1)
-        .fromTo('#bio-copy', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.72 }, 0.2)
-        .fromTo('.realm-tile', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, clearProps: 'transform,opacity' }, 0.22);
-
-      function initHighlightSweepLoop() {
-        const hlTl = gsap.timeline({ repeat: -1 });
-        hlTl
-          .set(gdProxy, { l: 0, r: 100, onUpdate: renderGdClip })
-          .set(phProxy, { l: 0, r: 100, onUpdate: renderPhClip })
-          .to(gdProxy, { r: 0, duration: 0.85, ease: 'expo.inOut', onUpdate: renderGdClip })
-          .to({}, { duration: 1.3 })
-          .to(gdProxy, { l: 100, duration: 0.75, ease: 'expo.inOut', onUpdate: renderGdClip })
-          .to(phProxy, { r: 0, duration: 0.85, ease: 'expo.inOut', onUpdate: renderPhClip }, '-=0.42')
-          .to({}, { duration: 1.3 })
-          .to(phProxy, { l: 100, duration: 0.75, ease: 'expo.inOut', onUpdate: renderPhClip })
-          .to({}, { duration: 0.5 });
-      }
 
       function initSVGLogo() {
         fetch(SVG_LOGO_URL)
@@ -825,6 +1146,16 @@
                 .to(shapes, { x: 2.5, opacity: 0.48, duration: 0.18, stagger: 0.018, ease: 'power2.out' })
                 .to(shapes, { x: 0, opacity: 1, duration: 0.34, stagger: 0.018, ease: 'expo.out' }, 0.1);
             });
+
+            brandLink.addEventListener('click', function (e) {
+              e.preventDefault();
+              const dest = brandLink.getAttribute('href');
+              if (hoverTl) hoverTl.kill();
+              gsap.to(shapes, {
+                y: -6, opacity: 0, duration: 0.24, stagger: 0.015, ease: 'power2.in',
+                onComplete: function () { window.location.href = dest; }
+              });
+            });
           })
           .catch(function () {});
       }
@@ -857,53 +1188,100 @@
       }
       menuTrigger.addEventListener('click', function () { toggleMenu(); });
 
-      window.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && menuOpen) toggleMenu(false);
+      let activeCard = null;
+      let activeParent = null;
+      let isFlipping = false;
+
+      function openFlipModal(card) {
+        if (isFlipping || activeCard) return;
+        isFlipping = true;
+        activeCard = card;
+        activeParent = card.parentElement;
+
+        const img = card.querySelector('img');
+        if (img && img.naturalWidth && img.naturalHeight) {
+          flipTarget.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+        } else {
+          flipTarget.style.aspectRatio = '16 / 9';
+        }
+
+        const state = Flip.getState(card);
+        flipTarget.appendChild(card);
+
+        body.classList.add('modal-open');
+        flipModal.classList.add('is-active');
+        gsap.to(flipOverlay, { opacity: 1, duration: 0.32, ease: 'power2.out' });
+        gsap.to(modalClose, { opacity: 0.85, duration: 0.3, ease: 'power2.out' });
+
+        Flip.from(state, {
+          duration: 0.6,
+          ease: 'power2.inOut',
+          absolute: true,
+          onComplete: function () { isFlipping = false; }
+        });
+      }
+
+      function closeFlipModal() {
+        if (isFlipping || !activeCard || !activeParent) return;
+        isFlipping = true;
+        const card = activeCard;
+        const parent = activeParent;
+        activeCard = null;
+        activeParent = null;
+
+        const state = Flip.getState(card);
+        parent.appendChild(card);
+        gsap.set(card, { zIndex: 1002 });
+
+        gsap.to([flipOverlay, modalClose], {
+          opacity: 0,
+          duration: 0.32,
+          ease: 'power2.inOut'
+        });
+
+        Flip.from(state, {
+          duration: 0.58,
+          ease: 'power2.inOut',
+          absolute: true,
+          onComplete: function () {
+            gsap.set(card, { clearProps: 'zIndex' });
+            flipModal.classList.remove('is-active');
+            body.classList.remove('modal-open');
+            isFlipping = false;
+          }
+        });
+      }
+
+      document.querySelectorAll('.flip-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          if (activeCard === card) closeFlipModal();
+          else openFlipModal(card);
+        });
       });
 
-      const cipherBytes = [40, 48, 40, 40, 39, 40, 33, 36, 44, 45, 58, 61, 60, 45, 32, 38, 58, 9, 46, 36, 40, 32, 37, 103, 42, 38, 36];
-      const cipherKey = 73;
+      flipOverlay.addEventListener('click', closeFlipModal);
+      modalClose.addEventListener('click', closeFlipModal);
 
-      function decodeProtectedAddress() {
-        let output = '';
-        for (let i = 0; i < cipherBytes.length; i++) {
-          output += String.fromCharCode(cipherBytes[i] ^ cipherKey);
-        }
-        return output;
+      function updateFloatingUI() {
+        const vh = window.innerHeight;
+        const pagerTop = projectPager.getBoundingClientRect().top;
+        const beforePager = pagerTop > vh - 24;
+
+        mobileDock.classList.toggle('is-visible', beforePager);
       }
 
-      function fallbackCopy(value) {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = value;
-        tempInput.setAttribute('readonly', '');
-        tempInput.style.position = 'fixed';
-        tempInput.style.top = '-9999px';
-        tempInput.style.opacity = '0';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try { document.execCommand('copy'); } catch (err) {}
-        document.body.removeChild(tempInput);
-      }
+      window.addEventListener('scroll', updateFloatingUI, { passive: true });
+      window.addEventListener('resize', function () {
+        updateFloatingUI();
+        calibrateBhopaliScale();
+      }, { passive: true });
+      updateFloatingUI();
 
-      const footerEmailBtn = document.getElementById('footer-email-btn');
-      let footerResetTimer = null;
-
-      footerEmailBtn.addEventListener('click', function (e) {
-        if (!e.isTrusted) return;
-        const resolved = decodeProtectedAddress();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(resolved).catch(function () { fallbackCopy(resolved); });
-        } else {
-          fallbackCopy(resolved);
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (menuOpen) toggleMenu(false);
+          else if (activeCard) closeFlipModal();
         }
-
-        footerEmailBtn.classList.add('copied');
-        footerEmailBtn.setAttribute('aria-label', 'Email address copied');
-        if (footerResetTimer) clearTimeout(footerResetTimer);
-        footerResetTimer = setTimeout(function () {
-          footerEmailBtn.classList.remove('copied');
-          footerEmailBtn.setAttribute('aria-label', 'Copy email address');
-        }, 2000);
       });
     });
   </script>
