@@ -270,6 +270,7 @@
       overflow: visible;
       user-select: text;
       -webkit-user-select: text;
+      font-synthesis-weight: none;
     }
 
     .type-cursor {
@@ -422,6 +423,7 @@
       font-weight: 400;
       line-height: 1.28;
       color: var(--text);
+      font-synthesis-weight: none;
     }
 
     .note-body {
@@ -469,6 +471,7 @@
       font-size: clamp(1.2rem, 2vw, 1.8rem);
       line-height: 1.24;
       color: var(--text);
+      font-synthesis-weight: none;
     }
 
     .site-footer {
@@ -567,12 +570,6 @@
 
     .modal-close:hover {
       opacity: 1 !important;
-    }
-
-    .bhopal-fit-box {
-      display: inline-block;
-      transform-origin: left bottom;
-      font-synthesis-weight: none;
     }
 
     @media (max-width: 900px) {
@@ -1000,57 +997,45 @@
       const flipTarget = document.getElementById('flip-target');
       const modalClose = document.getElementById('modal-close');
 
-      // Match Bhopali glyph box bounds to Faculty Glyphic's rendered box so spacing & wrapping stay identical.
-      function matchDisplayMetrics(el) {
-        if (!el || el.dataset.skipMatch === '1') return;
-        const text = (el.getAttribute('data-text') || el.textContent || '').trim();
-        if (!text) return;
-
+      // Uniformly match Bhopali font-size to Faculty Glyphic's bounding box without squishing or skewing.
+      function calibrateFontSizeToFaculty(el) {
+        if (!el) return;
+        const sample = (el.getAttribute('data-text') || el.textContent || '').trim() || 'Hg';
+        el.style.fontSize = '';
         const cs = getComputedStyle(el);
-        const fontSize = parseFloat(cs.fontSize) || 24;
-        const letterSpacing = cs.letterSpacing;
-        const lineHeight = cs.lineHeight;
-        const maxW = el.parentElement ? el.parentElement.clientWidth : 0;
+        const baseSize = parseFloat(cs.fontSize) || 24;
 
         const probe = document.createElement('span');
-        probe.textContent = text;
+        probe.textContent = sample;
         probe.style.cssText = [
           'position:fixed',
           'left:-99999px',
           'top:-99999px',
           'visibility:hidden',
           'white-space:nowrap',
-          'font-size:' + fontSize + 'px',
-          'letter-spacing:' + letterSpacing,
-          'line-height:' + lineHeight,
+          'font-size:' + baseSize + 'px',
+          'line-height:' + cs.lineHeight,
+          'letter-spacing:' + cs.letterSpacing,
           'font-synthesis-weight:none'
         ].join(';');
         document.body.appendChild(probe);
 
         probe.style.fontFamily = "'Faculty Glyphic', serif";
-        const refRect = probe.getBoundingClientRect();
+        const refBox = probe.getBoundingClientRect();
 
         probe.style.fontFamily = "'Bhopali', 'Faculty Glyphic', serif";
-        const bhopRect = probe.getBoundingClientRect();
+        const bhopBox = probe.getBoundingClientRect();
         document.body.removeChild(probe);
 
-        if (!bhopRect.width || !bhopRect.height || !refRect.width || !refRect.height) return;
-
-        const scaleX = refRect.width / bhopRect.width;
-        const scaleY = refRect.height / bhopRect.height;
-        const uniformScale = Math.min(scaleX, scaleY);
-        const sx = maxW && (bhopRect.width * scaleX > maxW) ? (maxW / bhopRect.width) : scaleX;
-        const sy = Math.min(1.35, Math.max(0.55, uniformScale));
-
-        el.style.display = 'inline-block';
-        el.style.transformOrigin = 'left center';
-        el.style.transform = 'scale(' + sx.toFixed(4) + ', ' + sy.toFixed(4) + ')';
-        el.style.marginRight = Math.round(bhopRect.width * (sx - 1)) + 'px';
-        el.style.marginBottom = Math.round(bhopRect.height * (sy - 1)) + 'px';
+        if (!bhopBox.height || !refBox.height) return;
+        const ratio = refBox.height / bhopBox.height;
+        if (Math.abs(ratio - 1) > 0.02) {
+          el.style.fontSize = (baseSize * ratio).toFixed(2) + 'px';
+        }
       }
 
-      function matchAllDisplayFonts() {
-        document.querySelectorAll('.project-title, .note-heading, .pager-title, .menu-link').forEach(matchDisplayMetrics);
+      function calibrateAllDisplayFonts() {
+        document.querySelectorAll('.project-title, .note-heading, .pager-title, .menu-link').forEach(calibrateFontSizeToFaculty);
       }
 
       document.addEventListener('contextmenu', function (e) {
@@ -1071,14 +1056,14 @@
           const delay = charIdx === 1 ? 140 : 58 + Math.random() * 32;
           setTimeout(typeNext, delay);
         } else {
-          matchDisplayMetrics(titleEl);
+          calibrateFontSizeToFaculty(titleEl);
         }
       }
       typeNext();
 
-      matchAllDisplayFonts();
+      calibrateAllDisplayFonts();
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(matchAllDisplayFonts);
+        document.fonts.ready.then(calibrateAllDisplayFonts);
       }
 
       gsap.set(headRule, { scaleX: 0 });
@@ -1264,7 +1249,7 @@
       window.addEventListener('scroll', updateFloatingUI, { passive: true });
       window.addEventListener('resize', function () {
         updateFloatingUI();
-        matchAllDisplayFonts();
+        calibrateAllDisplayFonts();
       }, { passive: true });
       updateFloatingUI();
 
