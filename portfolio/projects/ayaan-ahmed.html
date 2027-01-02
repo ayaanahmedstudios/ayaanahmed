@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noimageindex">
-  <title>Ayaan Ahmed / Ayaan Ahmed</title>
+  <title>Ayaan Ahmed</title>
   <meta name="description" content="Ayaan Ahmed — Personal brand identity system by Ayaan Ahmed.">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -164,9 +164,9 @@
     .menu-trigger:focus-visible,
     .menu-link:focus-visible,
     .back-link:focus-visible,
+    .mobile-dock-link:focus-visible,
     .pager-link:focus-visible,
     .social-link:focus-visible,
-    .back-top-float:focus-visible,
     .modal-close:focus-visible {
       outline: 1.5px solid var(--text);
       outline-offset: 4px;
@@ -253,13 +253,27 @@
       font-family: var(--font-display);
       font-size: clamp(2.65rem, 6.2vw, 5.4rem);
       font-weight: 400;
-      line-height: 1.2;
+      line-height: 1.18;
       letter-spacing: -0.025em;
       color: var(--text);
-      min-height: 1.2em;
+      min-height: 1.18em;
+      max-width: 20ch;
+      text-wrap: balance;
       overflow: visible;
       user-select: text;
       -webkit-user-select: text;
+    }
+
+    .project-title.is-long {
+      font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+      line-height: 1.22;
+      letter-spacing: -0.018em;
+    }
+
+    .project-title.is-very-long {
+      font-size: clamp(1.75rem, 3.5vw, 2.95rem);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
     }
 
     .type-cursor {
@@ -287,7 +301,7 @@
 
     .project-intro {
       display: grid;
-      grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+      grid-template-columns: minmax(280px, 400px) minmax(0, 1fr);
       gap: clamp(28px, 5vw, 84px);
       padding: 32px 0 56px;
       align-items: start;
@@ -296,13 +310,14 @@
     .specs-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px 24px;
+      gap: 20px 28px;
     }
 
     .spec-item {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
+      min-width: 0;
     }
 
     .spec-label {
@@ -399,7 +414,7 @@
 
     .editorial-note {
       display: grid;
-      grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+      grid-template-columns: minmax(280px, 400px) minmax(0, 1fr);
       gap: clamp(28px, 5vw, 84px);
       padding: 40px 0;
       align-items: baseline;
@@ -498,37 +513,8 @@
       display: block;
     }
 
-    .back-top-float {
-      position: fixed;
-      right: 32px;
-      bottom: 28px;
-      z-index: 160;
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background-color: rgba(13, 27, 27, 0.86);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
-    }
-
-    .back-top-float.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .back-top-float:hover {
-      border-color: var(--secondary);
-      transform: translateY(-2px);
+    .mobile-pager-dock {
+      display: none;
     }
 
     .flip-modal {
@@ -633,6 +619,15 @@
 
       .project-title {
         font-size: clamp(2.15rem, 10.5vw, 3rem);
+        max-width: 100%;
+      }
+
+      .project-title.is-long {
+        font-size: clamp(1.75rem, 8.2vw, 2.4rem);
+      }
+
+      .project-title.is-very-long {
+        font-size: clamp(1.48rem, 6.8vw, 2rem);
       }
 
       .head-rule {
@@ -646,9 +641,17 @@
 
       .specs-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 10px 8px;
+        gap: 0;
         padding-bottom: 14px;
         border-bottom: 1px solid var(--border);
+      }
+
+      .spec-item {
+        padding-right: 6px;
+      }
+
+      .spec-item:last-child {
+        padding-right: 0;
       }
 
       .spec-label {
@@ -685,11 +688,60 @@
         line-height: 1.26;
       }
 
-      .back-top-float {
-        right: 18px;
-        bottom: 18px;
-        width: 38px;
-        height: 38px;
+      .mobile-pager-dock {
+        position: fixed;
+        left: 50%;
+        bottom: max(18px, env(safe-area-inset-bottom, 18px));
+        z-index: 165;
+        transform: translate(-50%, 12px);
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 5px 6px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background-color: rgba(13, 27, 27, 0.92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .mobile-pager-dock.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        pointer-events: auto;
+      }
+
+      .mobile-dock-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--secondary);
+        white-space: nowrap;
+        transition: color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .mobile-dock-link.is-center {
+        color: var(--text);
+        padding: 7px 12px;
+      }
+
+      .mobile-dock-link:hover,
+      .mobile-dock-link:active {
+        color: var(--text);
+        background-color: rgba(246, 248, 248, 0.08);
+      }
+
+      .mobile-dock-sep {
+        width: 1px;
+        height: 14px;
+        background-color: var(--border);
       }
 
       .flip-modal {
@@ -707,7 +759,7 @@
 
       .site-footer {
         margin-top: 36px;
-        padding: 18px 0 22px;
+        padding: 20px 0 24px;
         gap: 12px;
       }
     }
@@ -831,7 +883,7 @@
       </figure>
     </section>
 
-    <nav class="project-pager" aria-label="Adjacent projects">
+    <nav class="project-pager" id="project-pager" aria-label="Adjacent projects">
       <a class="pager-link" href="/portfolio/projects/high-school-work">
         <span class="pager-dir">
           <i class="ph ph-arrow-left" aria-hidden="true"></i>
@@ -849,7 +901,7 @@
       </a>
     </nav>
 
-    <footer class="site-footer">
+    <footer class="site-footer" id="site-footer">
       <div>&copy; <span id="year-val"></span> Ayaan Ahmed</div>
       <div class="footer-right">
         <a class="social-link" href="https://www.linkedin.com/in/ayaanahmedstudios/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
@@ -866,12 +918,19 @@
     </footer>
   </main>
 
-  <button type="button" class="back-top-float" id="back-to-top" aria-label="Back to top" title="Back to top">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <line x1="8" y1="13" x2="8" y2="3"></line>
-      <polyline points="3.5 7.5 8 3 12.5 7.5"></polyline>
-    </svg>
-  </button>
+  <nav class="mobile-pager-dock" id="mobile-pager-dock" aria-label="Project navigation">
+    <a class="mobile-dock-link" href="/portfolio/projects/high-school-work">
+      <i class="ph ph-arrow-left" aria-hidden="true"></i>
+      <span>Prev</span>
+    </a>
+    <span class="mobile-dock-sep" aria-hidden="true"></span>
+    <a class="mobile-dock-link is-center" href="/portfolio/graphic-design">Projects</a>
+    <span class="mobile-dock-sep" aria-hidden="true"></span>
+    <a class="mobile-dock-link" href="/portfolio/projects/blue-tiger-inc-studios">
+      <span>Next</span>
+      <i class="ph ph-arrow-right" aria-hidden="true"></i>
+    </a>
+  </nav>
 
   <div class="flip-modal" id="flip-modal" role="dialog" aria-modal="true" aria-label="Expanded image view">
     <div class="flip-overlay" id="flip-overlay"></div>
@@ -898,7 +957,8 @@
       const titleEl = document.getElementById('project-title');
       const typeOutput = document.getElementById('type-output');
       const headRule = document.getElementById('head-rule');
-      const backToTopBtn = document.getElementById('back-to-top');
+      const projectPager = document.getElementById('project-pager');
+      const mobileDock = document.getElementById('mobile-pager-dock');
       const flipModal = document.getElementById('flip-modal');
       const flipOverlay = document.getElementById('flip-overlay');
       const flipTarget = document.getElementById('flip-target');
@@ -915,12 +975,32 @@
       const fullText = titleEl.getAttribute('data-text') || '';
       let charIdx = 0;
 
+      function fitProjectTitle() {
+        const len = fullText.length;
+        titleEl.classList.remove('is-long', 'is-very-long');
+        if (len >= 34) {
+          titleEl.classList.add('is-very-long');
+        } else if (len >= 20) {
+          titleEl.classList.add('is-long');
+        }
+
+        const lineHeight = parseFloat(getComputedStyle(titleEl).lineHeight) || 64;
+        const height = titleEl.getBoundingClientRect().height;
+        if (height > lineHeight * 2.4 && !titleEl.classList.contains('is-very-long')) {
+          titleEl.classList.add('is-very-long');
+        }
+      }
+
+      fitProjectTitle();
+
       function typeNext() {
         if (charIdx <= fullText.length) {
           typeOutput.textContent = fullText.slice(0, charIdx);
           charIdx++;
           const delay = charIdx === 1 ? 140 : 58 + Math.random() * 32;
           setTimeout(typeNext, delay);
+        } else {
+          fitProjectTitle();
         }
       }
       typeNext();
@@ -1097,16 +1177,20 @@
       flipOverlay.addEventListener('click', closeFlipModal);
       modalClose.addEventListener('click', closeFlipModal);
 
-      function updateBackTop() {
-        backToTopBtn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.8);
+      function updateFloatingUI() {
+        const vh = window.innerHeight;
+        const pagerTop = projectPager.getBoundingClientRect().top;
+        const beforePager = pagerTop > vh - 24;
+
+        mobileDock.classList.toggle('is-visible', beforePager);
       }
 
-      window.addEventListener('scroll', updateBackTop, { passive: true });
-      updateBackTop();
-
-      backToTopBtn.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      window.addEventListener('scroll', updateFloatingUI, { passive: true });
+      window.addEventListener('resize', function () {
+        fitProjectTitle();
+        updateFloatingUI();
+      }, { passive: true });
+      updateFloatingUI();
 
       window.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
