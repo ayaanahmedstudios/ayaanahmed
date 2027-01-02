@@ -25,8 +25,7 @@
     }
 
     :root {
-      --font-display: 'Faculty Glyphic', serif;
-      --font-bhopal: 'Bhopali', 'Faculty Glyphic', serif;
+      --font-display: 'Bhopali', 'Faculty Glyphic', serif;
       --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
       --bg: rgb(18, 36, 36);
       --text: #F6F8F8;
@@ -37,7 +36,6 @@
       --surface: rgb(13, 27, 27);
       --backdrop: rgba(8, 18, 18, 0.92);
       --header-h: 72px;
-      --bhopal-scale: 1;
     }
 
     ::selection {
@@ -433,33 +431,6 @@
       max-width: 58ch;
     }
 
-    .specimen-strip {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background-color: var(--surface);
-      padding: 28px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      will-change: transform, opacity;
-    }
-
-    .specimen-kicker {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .specimen-sample {
-      font-family: var(--font-bhopal);
-      font-size: calc(clamp(1.75rem, 3.8vw, 3rem) * var(--bhopal-scale));
-      line-height: 1.18;
-      letter-spacing: -0.012em;
-      color: var(--text);
-      max-width: 100%;
-      overflow-wrap: anywhere;
-      font-synthesis-weight: none;
-    }
-
     .project-pager {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -598,6 +569,12 @@
       opacity: 1 !important;
     }
 
+    .bhopal-fit-box {
+      display: inline-block;
+      transform-origin: left bottom;
+      font-synthesis-weight: none;
+    }
+
     @media (max-width: 900px) {
       .project-intro,
       .editorial-note {
@@ -681,10 +658,6 @@
       .intro-copy p {
         font-size: 0.9375rem;
         line-height: 1.62;
-      }
-
-      .specimen-strip {
-        padding: 20px;
       }
 
       .plate-pair {
@@ -865,11 +838,6 @@
         </div>
       </figure>
 
-      <div class="specimen-strip">
-        <span class="specimen-kicker">Live Specimen &mdash; /fonts/Bhopali.otf</span>
-        <div class="specimen-sample" id="specimen-sample">Bhopali Bold &mdash; Monsoon, Canopy &amp; Form</div>
-      </div>
-
       <div class="editorial-note">
         <h2 class="note-heading">Botanical Terminals</h2>
         <p class="note-body">Rather than treating curves as surface ornament, ink traps and tapered teardrop counters carry the weight of the glyph so large display settings stay open and legible.</p>
@@ -971,43 +939,6 @@
 
       document.getElementById('year-val').textContent = String(new Date().getFullYear());
 
-      const specimenSample = document.getElementById('specimen-sample');
-      const specimenStrip = specimenSample ? specimenSample.closest('.specimen-strip') : null;
-
-      function calibrateBhopaliScale() {
-        if (!specimenSample || !specimenStrip) return;
-        const probe = document.createElement('span');
-        probe.textContent = 'Hg';
-        probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;font-family:Bhopali,serif;font-size:100px;line-height:1;';
-        document.body.appendChild(probe);
-        const bhopaliHeight = probe.getBoundingClientRect().height;
-
-        probe.style.fontFamily = "'Faculty Glyphic', serif";
-        const refHeight = probe.getBoundingClientRect().height;
-        document.body.removeChild(probe);
-
-        if (bhopaliHeight > 0 && refHeight > 0) {
-          const ratio = refHeight / bhopaliHeight;
-          const clampedScale = Math.min(1.25, Math.max(0.68, ratio));
-          document.documentElement.style.setProperty('--bhopal-scale', clampedScale.toFixed(3));
-        }
-
-        const innerWidth = specimenStrip.clientWidth - (window.innerWidth <= 768 ? 40 : 64);
-        if (innerWidth > 0) {
-          specimenSample.style.fontSize = '';
-          const currentSize = parseFloat(getComputedStyle(specimenSample).fontSize) || 40;
-          if (specimenSample.scrollWidth > innerWidth) {
-            const fitSize = Math.max(20, Math.floor(currentSize * (innerWidth / specimenSample.scrollWidth)));
-            specimenSample.style.fontSize = fitSize + 'px';
-          }
-        }
-      }
-
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(calibrateBhopaliScale);
-      }
-      calibrateBhopaliScale();
-
       const PROJECT_ORDER = [
         { slug: "ayaan-ahmed", title: "Ayaan Ahmed" },
         { slug: "blue-tiger-inc-studios", title: "Blue Tiger Inc Studios" },
@@ -1069,6 +1000,59 @@
       const flipTarget = document.getElementById('flip-target');
       const modalClose = document.getElementById('modal-close');
 
+      // Match Bhopali glyph box bounds to Faculty Glyphic's rendered box so spacing & wrapping stay identical.
+      function matchDisplayMetrics(el) {
+        if (!el || el.dataset.skipMatch === '1') return;
+        const text = (el.getAttribute('data-text') || el.textContent || '').trim();
+        if (!text) return;
+
+        const cs = getComputedStyle(el);
+        const fontSize = parseFloat(cs.fontSize) || 24;
+        const letterSpacing = cs.letterSpacing;
+        const lineHeight = cs.lineHeight;
+        const maxW = el.parentElement ? el.parentElement.clientWidth : 0;
+
+        const probe = document.createElement('span');
+        probe.textContent = text;
+        probe.style.cssText = [
+          'position:fixed',
+          'left:-99999px',
+          'top:-99999px',
+          'visibility:hidden',
+          'white-space:nowrap',
+          'font-size:' + fontSize + 'px',
+          'letter-spacing:' + letterSpacing,
+          'line-height:' + lineHeight,
+          'font-synthesis-weight:none'
+        ].join(';');
+        document.body.appendChild(probe);
+
+        probe.style.fontFamily = "'Faculty Glyphic', serif";
+        const refRect = probe.getBoundingClientRect();
+
+        probe.style.fontFamily = "'Bhopali', 'Faculty Glyphic', serif";
+        const bhopRect = probe.getBoundingClientRect();
+        document.body.removeChild(probe);
+
+        if (!bhopRect.width || !bhopRect.height || !refRect.width || !refRect.height) return;
+
+        const scaleX = refRect.width / bhopRect.width;
+        const scaleY = refRect.height / bhopRect.height;
+        const uniformScale = Math.min(scaleX, scaleY);
+        const sx = maxW && (bhopRect.width * scaleX > maxW) ? (maxW / bhopRect.width) : scaleX;
+        const sy = Math.min(1.35, Math.max(0.55, uniformScale));
+
+        el.style.display = 'inline-block';
+        el.style.transformOrigin = 'left center';
+        el.style.transform = 'scale(' + sx.toFixed(4) + ', ' + sy.toFixed(4) + ')';
+        el.style.marginRight = Math.round(bhopRect.width * (sx - 1)) + 'px';
+        el.style.marginBottom = Math.round(bhopRect.height * (sy - 1)) + 'px';
+      }
+
+      function matchAllDisplayFonts() {
+        document.querySelectorAll('.project-title, .note-heading, .pager-title, .menu-link').forEach(matchDisplayMetrics);
+      }
+
       document.addEventListener('contextmenu', function (e) {
         if (e.target.closest('.flip-card, .flip-modal, img')) e.preventDefault();
       });
@@ -1086,9 +1070,16 @@
           charIdx++;
           const delay = charIdx === 1 ? 140 : 58 + Math.random() * 32;
           setTimeout(typeNext, delay);
+        } else {
+          matchDisplayMetrics(titleEl);
         }
       }
       typeNext();
+
+      matchAllDisplayFonts();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(matchAllDisplayFonts);
+      }
 
       gsap.set(headRule, { scaleX: 0 });
       gsap.timeline({ defaults: { ease: 'expo.out' } })
@@ -1096,7 +1087,7 @@
         .to(headRule, { scaleX: 1, duration: 0.85 }, 0.16)
         .fromTo('#project-intro > *', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 }, 0.22);
 
-      document.querySelectorAll('.plate-figure, .editorial-note, .specimen-strip').forEach(function (el) {
+      document.querySelectorAll('.plate-figure, .editorial-note').forEach(function (el) {
         gsap.fromTo(el, { y: 20, opacity: 0 }, {
           y: 0,
           opacity: 1,
@@ -1273,7 +1264,7 @@
       window.addEventListener('scroll', updateFloatingUI, { passive: true });
       window.addEventListener('resize', function () {
         updateFloatingUI();
-        calibrateBhopaliScale();
+        matchAllDisplayFonts();
       }, { passive: true });
       updateFloatingUI();
 
